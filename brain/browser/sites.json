@@ -1,0 +1,46 @@
+{
+  "_comment": "站点配方。要改选择器先 reset --source webchat.<site> --yes，再重新 collect。选择器留空会退回整页正文（role=unknown，正文不丢）。",
+  "deepseek": {
+    "platform": "DeepSeek",
+    "url": "https://chat.deepseek.com/",
+    "link_regex": "/a/chat/s/([A-Za-z0-9_-]{6,})",
+    "user_selectors": [".fbb737a4"],
+    "assistant_selectors": [".ds-markdown.ds-assistant-message-main-content"],
+    "title_selectors": [],
+    "expand_texts": ["加载更多", "查看更多", "Load more", "Show more"],
+    "settle_ms": 4000,
+    "scroll_rounds": 12,
+    "ready_timeout_ms": 5000,
+    "click_fallback": true,
+    "click_fallback_timeout_ms": 12000,
+    "require_url_regex": "/a/chat/s/",
+    "nav_delay_ms": 1500
+  },
+  "gemini": {
+    "platform": "Gemini",
+    "url": "https://gemini.google.com/app",
+    "link_regex": "/app/([0-9a-f]{8,})",
+    "prep_selectors": [".side-nav-menu-button button", "[data-test-id='side-nav-menu-button']"],
+    "user_selectors": ["user-query"],
+    "assistant_selectors": ["model-response"],
+    "title_selectors": [".conversation-title"],
+    "expand_texts": ["Show more", "展开", "显示更多"],
+    "settle_ms": 5000,
+    "detail_wait_ms": 6000,
+    "ready_timeout_ms": 12000,
+    "scroll_rounds": 12
+  },
+  "chatgpt": {
+    "platform": "ChatGPT",
+    "url": "https://chatgpt.com/",
+    "link_regex": "/c/([0-9a-f-]{8,})",
+    "user_selectors": [".bg-user-message"],
+    "assistant_selectors": [".group.flex.min-w-0.flex-col"],
+    "title_selectors": [],
+    "expand_texts": ["Show more", "Load more"],
+    "settle_ms": 4500,
+    "detail_wait_ms": 8000,
+    "ready_timeout_ms": 8000,
+    "scroll_rounds": 12
+  }
+}

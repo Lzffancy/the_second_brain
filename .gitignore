@@ -1,0 +1,23 @@
+# 运行期与生成物
+__pycache__/
+*.pyc
+.venv/
+data/
+vault/
+!data/.gitkeep
+!vault/.gitkeep
+
+# 敏感内容：微信密钥与解密副本、浏览器登录态
+data/wechat/
+data/chrome-profile/
+
+# 私有/会话/配置
+.workbuddy/
+inbox/
+config.toml
+
+# 实验产物可能含个人原文，不入库
+experiments/**/*.jsonl
+experiments/**/pilot_results.json
+*.log
+*.bundle

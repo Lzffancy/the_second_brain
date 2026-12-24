@@ -1,0 +1,72 @@
+# 个人知识库 配置样例
+# 用法：复制为 config.toml 后按本机路径修改；config.toml 已被 .gitignore 忽略，不会进仓库。
+#   cp config.example.toml config.toml
+
+[project]
+data_dir = "data"          # 原始归档 + SQLite + 报告（gitignored）
+vault_dir = "vault"        # Obsidian 可直接打开的 Markdown 库（gitignored）
+inbox_dir = "inbox"        # 手动投递：inbox/*.md/.txt 笔记；inbox/web/*.jsonl 网页对话
+
+[files]
+# 扫描哪些目录（只记录路径 + 摘要 + 摘录，不复制原文件）
+roots = ["~/Desktop", "~/Documents", "~/Downloads"]
+# 目录名含糊排除：版本库、依赖、缓存、工具链、以及本库自身
+exclude_dirs = [".git", "node_modules", ".venv", "venv", "__pycache__", ".workbuddy", "the_second_brain",
+                ".idea", ".vscode", "dist", "build", "target", "cache", "Cache", "thumbnails", "thumbnail",
+                "tmp", "temp", ".next", ".cache", "site-packages"]
+exclude_names = ["desktop.ini", "Thumbs.db", ".DS_Store"]
+max_size_mb = 50
+max_files = 20000
+# 会提取正文的文档类型
+doc_extensions = ["pdf", "docx", "doc", "xlsx", "xls", "pptx", "ppt", "md", "txt", "csv", "html", "htm"]
+# 图片/视频/压缩包默认只登记不提取
+media_extensions = []
+
+[adapters.codex]
+enabled = true
+path = "~/.codex/sessions"
+
+[adapters.claude_code]
+enabled = true
+path = "~/.claude/projects"
+
+[adapters.workbuddy]
+enabled = true
+path = "~/.workbuddy/projects"
+
+[adapters.inbox]
+enabled = true
+
+# agent 用真实浏览器抓来的对话：inbox/web/*.jsonl，协议见 docs/AGENT_INGEST.md
+[adapters.webingest]
+enabled = true
+
+[adapters.local_files]
+enabled = true
+
+[adapters.webchat]
+enabled = true
+# 可采站点见 brain/browser/sites.json
+sites = ["deepseek", "gemini", "chatgpt"]
+limit_per_site = 20      # 每站每次最多新采多少条对话；再跑 collect 会继续
+timeout_sec = 900
+
+[adapters.wechat]
+enabled = true
+data_dir = ""            # 留空自动探测（如 E:\xwechat_files）；没有微信可设 enabled = false
+limit_recent = 300       # 每个会话最多取最近 N 条消息
+max_chats = 300          # 最多取多少个会话
+# 取密钥需要微信正在运行（复用本机已装 wx_key）；拿不到会跳过并提示
+
+[browser]
+chrome = ""              # 留空自动探测 Chrome / Edge
+# 独立配置目录：与日常 Chrome 隔离；首次 `python run.py login <site>` 登录一次
+profile_dir = "data/chrome-profile"
+headless = true
+debug_port = 9222
+
+[search]
+limit = 10
+
+[review]
+days = 7

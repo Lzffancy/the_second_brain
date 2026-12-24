@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实体层小批审查 · 第二大脑</title>
+<style>
+  :root {
+    --bg:#07131b; --panel:#0d202c; --panel2:#122c3a; --ink:#edf6f8; --muted:#91aab6; --dim:#5d7784;
+    --line:rgba(142,201,213,.16); --cyan:#6fe4dc; --green:#67e0a2; --amber:#f3c36b; --coral:#ff7f88; --violet:#baa6ff;
+    --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace; --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--ink); font-family:var(--sans); line-height:1.65; background:
+    radial-gradient(1100px 600px at 88% -10%,rgba(87,207,202,.14),transparent 65%),
+    radial-gradient(900px 600px at -15% 25%,rgba(186,166,255,.10),transparent 60%),
+    linear-gradient(180deg,#07131b,#081721 50%,#071018); }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.34; z-index:-1;
+    background-image:linear-gradient(rgba(147,204,214,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(147,204,214,.045) 1px,transparent 1px);
+    background-size:52px 52px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
+  .wrap { width:min(1320px,calc(100% - 44px)); margin:0 auto; }
+  .eyebrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font:600 11px/1.4 var(--mono); letter-spacing:.13em; color:var(--cyan); text-transform:uppercase; }
+  .eyebrow .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 5px rgba(103,224,162,.11); }
+  header.hero { padding:42px 0 22px; }
+  h1 { margin:18px 0 12px; font-size:clamp(32px,5vw,62px); line-height:1.08; letter-spacing:-.04em; max-width:1040px; }
+  h1 em { font-style:normal; color:var(--cyan); }
+  .lede { max-width:880px; color:var(--muted); margin:0; font-size:17px; }
+  .hero-note { margin-top:14px; padding:12px 16px; border-left:3px solid var(--amber); background:rgba(243,195,107,.08); color:#d8d4bb; font-size:13px; border-radius:0 10px 10px 0; max-width:880px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:26px; }
+  .stat { border:1px solid var(--line); border-radius:14px; padding:15px 16px; background:rgba(13,32,44,.78); }
+  .stat b { display:block; font:700 30px/1.05 var(--mono); color:var(--ink); letter-spacing:-.04em; }
+  .stat b small { font:500 14px var(--sans); color:var(--muted); letter-spacing:0; }
+  .stat span { display:block; color:var(--muted); font-size:12px; margin-top:6px; }
+  .stat.cyan b { color:var(--cyan); } .stat.violet b { color:var(--violet); } .stat.amber b { color:var(--amber); }
+
+  .toolbar { position:sticky; top:0; z-index:40; margin:0 calc(50% - 50vw); padding:9px calc(50vw - 50% + 22px); background:rgba(7,19,27,.9); backdrop-filter:blur(14px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .toolbar-inner { width:min(1320px,calc(100% - 44px)); margin:0 auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .progress { font:600 12px/1.3 var(--mono); color:var(--cyan); }
+  .toolbar .spacer { flex:1; }
+  button { font-family:var(--sans); }
+  .btn { border:1px solid var(--line); background:rgba(15,40,53,.92); color:var(--ink); border-radius:9px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .btn:hover { border-color:rgba(111,228,220,.5); color:var(--cyan); }
+  .btn.primary { background:var(--cyan); color:#052029; border-color:var(--cyan); }
+  .btn.danger { color:var(--coral); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .quicknav { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 4px; font-size:13px; }
+  .quicknav a { color:var(--muted); text-decoration:none; border:1px solid var(--line); padding:4px 10px; border-radius:99px; }
+  .quicknav a:hover { color:var(--cyan); border-color:rgba(111,228,220,.4); }
+  section { padding-top:42px; }
+  .sec-head { display:flex; align-items:baseline; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+  .sec-head .num { font:600 12px var(--mono); letter-spacing:.12em; color:var(--cyan); }
+  .sec-head h2 { margin:0; font-size:clamp(23px,2.9vw,34px); letter-spacing:-.025em; line-height:1.25; }
+  .sec-head .hint { color:var(--muted); font-size:13px; margin-left:auto; }
+  .subhead { font-size:17px; margin:26px 0 12px; display:flex; align-items:center; gap:10px; }
+  .subhead:first-of-type { margin-top:10px; }
+  .subhead .pill { font:600 10px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:3px 8px; letter-spacing:.05em; font-weight:500; }
+
+  .cand-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .cand { --tone:var(--cyan); border:1px solid var(--line); border-top:2px solid var(--tone); border-radius:15px; padding:16px 16px 13px; background:linear-gradient(155deg,rgba(17,43,56,.92),rgba(8,23,33,.93)); display:flex; flex-direction:column; gap:7px; }
+  .cand.boundary { --tone:var(--amber); }
+  .cand.project { --tone:var(--violet); }
+  .cand.alias { --tone:var(--violet); }
+  .cand-head { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+  .mini { font:600 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--tone); }
+  .conf { font-size:11px; border:1px solid currentColor; border-radius:99px; padding:2px 8px; opacity:.85; }
+  .conf.high { color:var(--green); } .conf.medium { color:var(--amber); } .conf.low { color:var(--coral); }
+  .cand h3 { margin:2px 0 0; font-size:20px; line-height:1.28; letter-spacing:-.01em; }
+  .members { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0; }
+  .chip { display:inline-flex; align-items:center; gap:5px; border:1px solid rgba(145,170,182,.25); background:rgba(142,201,213,.06); color:#d1e0e4; border-radius:7px; padding:2px 7px; font-size:12px; line-height:1.55; }
+  .chip b { color:var(--dim); font:500 10px var(--mono); margin-left:2px; }
+  .chip.canon { border-color:rgba(111,228,220,.38); background:rgba(111,228,220,.09); color:var(--cyan); }
+  .chip.cand { border-color:rgba(186,166,255,.32); color:#d9d0ff; background:rgba(186,166,255,.08); }
+  .chip.pending { color:var(--muted); }
+  .cand p { margin:0; font-size:13px; color:#c0d1d7; }
+  .cand .rationale { color:var(--muted); font-size:12.5px; }
+  .cand .recommend { color:var(--amber); font-size:12px; }
+  .cand .examples { font-size:11.5px; color:var(--dim); line-height:1.55; }
+  .cand .examples button { appearance:none; padding:0; border:0; background:none; color:var(--muted); text-decoration:underline dotted; cursor:pointer; font-size:11.5px; }
+  .cand .examples button:hover { color:var(--cyan); }
+  .decision-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:7px; }
+  .decision { border:1px solid var(--line); background:rgba(5,19,27,.55); color:var(--muted); border-radius:8px; padding:5px 9px; font-size:12px; cursor:pointer; }
+  .decision:hover { color:var(--ink); border-color:rgba(111,228,220,.45); }
+  .decision.active.accept { background:rgba(103,224,162,.17); border-color:rgba(103,224,162,.6); color:var(--green); }
+  .decision.active.reject { background:rgba(255,127,136,.14); border-color:rgba(255,127,136,.55); color:var(--coral); }
+  .decision.active.unsure { background:rgba(243,195,107,.13); border-color:rgba(243,195,107,.5); color:var(--amber); }
+  textarea { width:100%; resize:vertical; min-height:32px; border:1px solid var(--line); border-radius:8px; background:rgba(5,17,25,.55); color:var(--ink); padding:6px 8px; font:12px/1.5 var(--sans); }
+  textarea:focus, input:focus { outline:1px solid rgba(111,228,220,.6); outline-offset:1px; }
+  .all-labels { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; max-height:260px; overflow:auto; padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(8,23,33,.55); }
+  details.allbox { margin-top:14px; border:1px solid var(--line); border-radius:12px; background:rgba(10,27,39,.58); }
+  details.allbox > summary { cursor:pointer; padding:12px 15px; font-size:14px; font-weight:600; color:#d7e5e9; }
+  details.allbox[open] > summary { border-bottom:1px solid var(--line); }
+  details.allbox > .all-labels { border:0; border-radius:0 0 12px 12px; background:transparent; }
+  .suspects { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .suspect { font-size:12px; border:1px dashed rgba(243,195,107,.36); color:#e3d6b5; padding:4px 9px; border-radius:8px; background:rgba(243,195,107,.06); }
+  .suspect small { color:var(--muted); }
+
+  .person-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .person-card { border:1px solid var(--line); border-radius:13px; padding:12px 14px; background:rgba(10,28,40,.66); }
+  .person-card h3 { margin:0 0 1px; font-size:16px; }
+  .person-card code { color:var(--dim); font:11px var(--mono); }
+  .person-card p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  .person-card .titles { color:#b5c8cf; font-size:11.5px; }
+  .excluded { border:1px dashed rgba(255,127,136,.25); border-radius:12px; padding:11px 14px; color:var(--muted); font-size:12.5px; margin-top:12px; background:rgba(255,127,136,.03); }
+  .excluded b { color:#ffc1c5; }
+
+  .thread-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .thread-controls input { flex:1; min-width:220px; border:1px solid var(--line); background:rgba(7,20,29,.7); color:var(--ink); border-radius:9px; padding:8px 11px; font-size:13px; }
+  .tfilter { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:99px; padding:4px 11px; font-size:12px; cursor:pointer; }
+  .tfilter.active { background:var(--cyan); color:#052029; border-color:var(--cyan); }
+  .thread-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+  .thread-card { border:1px solid var(--line); border-radius:13px; background:rgba(11,29,41,.74); padding:14px 15px; }
+  .thread-card .tmeta { display:flex; gap:7px; align-items:center; flex-wrap:wrap; font-size:11px; color:var(--muted); margin-bottom:5px; }
+  .st { color:var(--cyan); border:1px solid rgba(111,228,220,.26); border-radius:5px; padding:1px 6px; font:600 10px var(--mono); }
+  .st.direct { color:var(--green); border-color:rgba(103,224,162,.3); }
+  .st.group { color:var(--violet); border-color:rgba(186,166,255,.3); }
+  .thread-card h3 { margin:0 0 4px; font-size:17px; line-height:1.35; }
+  .thread-card .from { color:var(--dim); font-size:11px; margin-bottom:7px; }
+  .thread-card .line { display:flex; gap:5px; flex-wrap:wrap; margin:4px 0; align-items:center; }
+  .thread-card .line > .lbl { font:600 9px var(--mono); color:var(--dim); letter-spacing:.05em; width:36px; flex:0 0 auto; }
+  .rawarrow { font:10px var(--mono); color:var(--amber); margin:0 4px; }
+  .thread-card details { margin-top:8px; border-top:1px dashed rgba(147,186,197,.2); padding-top:6px; }
+  .thread-card summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  .ass-list { list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:7px; }
+  .ass-list li { border-left:2px solid rgba(111,228,220,.28); padding-left:8px; }
+  .ass-list .atype { font:600 10px var(--mono); color:var(--cyan); margin-right:5px; }
+  .ass-list .ameta { color:var(--dim); font-size:10.5px; }
+  .ass-list .atext { font-size:12.5px; color:#d2e0e5; }
+  .ass-list blockquote { margin:4px 0 0; color:var(--muted); font-size:11.5px; padding-left:8px; border-left:1px solid rgba(145,170,182,.26); }
+  .empty { color:var(--muted); padding:20px; text-align:center; border:1px dashed var(--line); border-radius:12px; }
+  .info-note { color:var(--muted); font-size:12.5px; border-left:2px solid var(--line); padding-left:10px; margin:12px 0; }
+  .rel-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+  .rel-grid .stat b { font-size:26px; }
+  .rel-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .rel-table th { text-align:left; color:var(--dim); font:600 10px var(--mono); padding:8px 9px; border-bottom:1px solid var(--line); }
+  .rel-table td { padding:8px 9px; border-bottom:1px solid rgba(142,201,213,.08); color:#c5d6dc; vertical-align:top; }
+  .rel-table td.pred { color:var(--cyan); font:11px var(--mono); white-space:nowrap; }
+  .rel-wrap { overflow:auto; border:1px solid var(--line); border-radius:12px; background:rgba(8,23,33,.5); }
+  footer { margin-top:48px; padding:22px 0 36px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; line-height:1.7; }
+  footer b { color:var(--muted); }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px); padding:10px 16px; border-radius:99px; background:var(--cyan); color:#052029; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.22s; z-index:100; }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+  .global-note { border:1px solid var(--line); border-radius:13px; padding:14px; background:rgba(10,27,39,.58); margin-top:22px; }
+  .global-note label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .global-note textarea { min-height:70px; font-size:13px; }
+  @media(max-width:1080px){ .cand-grid,.person-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stats,.rel-grid{grid-template-columns:repeat(2,1fr);} .thread-list{grid-template-columns:1fr;} }
+  @media(max-width:650px){ .wrap,.toolbar-inner{width:calc(100% - 28px);} .cand-grid,.person-grid,.stats,.rel-grid{grid-template-columns:1fr;} .toolbar{padding-left:14px;padding-right:14px;} .sec-head .hint{margin-left:0;width:100%;} }
+  @media print { body{background:#fff;color:#16212a;} body::before,.toolbar,.decision-row,textarea,.thread-controls{display:none!important;} .wrap{width:100%;} .cand,.person-card,.thread-card,.stat,.rel-wrap{background:#fff;color:#16212a;break-inside:avoid;} .cand p,.lede,.stat span,.thread-card .from,.thread-card .tmeta,.ass-list .ameta,.ass-list blockquote,.cand .rationale{color:#42545d;} .decision-row{display:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span> SECOND BRAIN / ENTITY REVIEW · PILOT V1 <span id="gen-time"></span></div>
+    <h1>先别做全量。<br><em>用 64 条记忆，审一遍实体层。</em></h1>
+    <p class="lede">这是 Person / Topic / Project 规范化的小批候选。原始抽取和证据没有被改写；候选归并、边界题、人物别名都等你点选。所有点击只保存在本浏览器，导出反馈文件后再交给我调整。</p>
+    <div class="hero-note">审查范围：<b>2026-12-15 全部 TopicThread</b>（38 条）∪ <b>2026-12-14 ~ 12-21 带 Project 的 TopicThread</b>（28 条），去重后 <b>64 条</b>。这是有目的的一个切片，不是随机抽样，也不代表全库比例。</div>
+    <div class="stats" id="hero-stats"></div>
+    <nav class="quicknav" aria-label="快速跳转">
+      <a href="#topics">① Topic 归并</a><a href="#projects">② Project 归并</a><a href="#people">③ Person / 群聊</a><a href="#threads">④ 线程与映射</a><a href="#relations">⑤ 关系边</a>
+    </nav>
+  </header>
+</div>
+<div class="toolbar" role="status">
+  <div class="toolbar-inner">
+    <span class="progress" id="progress">已判 0 / 0 · 待判 0</span>
+    <span class="spacer"></span>
+    <button class="btn" id="btn-reset" type="button">清空我的标记</button>
+    <button class="btn primary" id="btn-export" type="button">导出反馈 JSON</button>
+  </div>
+</div>
+<main class="wrap">
+  <section id="topics">
+    <div class="sec-head"><span class="num">01 / TOPIC</span><h2>把 177 个原始标签，变成可控的主题</h2><span class="hint">先审「建议合并」14 组，再看边界题</span></div>
+    <p class="info-note">这里只做了受控词表的第一批：先给明确的同义/全称简称变体归并候选；其余标签保持原样（<b>pending</b>），不强行归并。每个候选卡里都写有理由与原始出现次数。模型只是提议，点选才是决定。</p>
+    <div class="cand-grid" id="topic-candidates"></div>
+    <h3 class="subhead"><span class="pill">边界题</span> 7 组看着像、但建议先不合并</h3>
+    <div class="cand-grid" id="topic-boundaries"></div>
+    <details class="allbox"><summary>全部 177 个原始 Topic 标签（含已映射 / 边界 / 未动）</summary><div class="all-labels" id="topic-all-labels"></div></details>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="num">02 / PROJECT</span><h2>Project：先收明显别名，不做语义扩编</h2><span class="hint">4 组候选；类型存疑的单独列出</span></div>
+    <div class="cand-grid" id="project-candidates"></div>
+    <h3 class="subhead"><span class="pill">类型存疑</span> 这些词出现在 Project 字段，但可能不是项目</h3>
+    <div class="suspects" id="project-suspects"></div>
+    <h3 class="subhead"><span class="pill">跨类型冲突</span> 同一名词同时当过 Topic 和 Project</h3>
+    <div class="all-labels" id="cross-type"></div>
+    <details class="allbox"><summary>全部原始 Project 标签</summary><div class="all-labels" id="project-all-labels"></div></details>
+  </section>
+
+  <section id="people">
+    <div class="sec-head"><span class="num">03 / PERSON</span><h2>Person：wxid 是身份，备注只是显示名</h2><span class="hint">13 个候选真人 + self；群聊和 filehelper 不进 Person</span></div>
+    <p class="info-note">本批是单日 + 项目切片的 <b>64 条线程</b>，不是全库联系人。这里先验证「同名不合并、同 wxid 归并、群聊不是人」的规则；显示名来自微信备注，可能混合了组织/身份后缀。<b>所有未列入别名候选的人都还没有确认真实姓名。</b></p>
+    <div id="person-self"></div>
+    <h3 class="subhead"><span class="pill">候选 Person</span> 按 wxid 分组（暂无同名冲突）</h3>
+    <div class="person-grid" id="person-candidates"></div>
+    <div id="alias-candidates"></div>
+    <h3 class="subhead"><span class="pill">非 Person</span> 这些是会话/工具，不是真人</h3>
+    <div class="excluded" id="non-person"></div>
+    <details class="allbox"><summary>11 个群聊 Session（不是 Person）</summary><div class="all-labels" id="group-sessions"></div></details>
+  </section>
+
+  <section id="threads">
+    <div class="sec-head"><span class="num">04 / THREADS</span><h2>64 条样本：把候选映射放回原线程里看</h2><span class="hint">搜索标题 / 标签 / 断言文本；展开看证据原文</span></div>
+    <div class="thread-controls">
+      <input id="thread-search" type="search" placeholder="搜标题、来源名、Topic、断言文本…" aria-label="搜索线程">
+      <button class="tfilter active" data-tfilter="all" type="button">全部</button>
+      <button class="tfilter" data-tfilter="ai_chat" type="button">AI 对话</button>
+      <button class="tfilter" data-tfilter="wechat_direct" type="button">微信私聊</button>
+      <button class="tfilter" data-tfilter="wechat_group" type="button">微信群</button>
+      <span class="small" id="thread-count" style="color:var(--muted);font-size:12px"></span>
+    </div>
+    <div class="thread-list" id="thread-list"></div>
+  </section>
+
+  <section id="relations">
+    <div class="sec-head"><span class="num">05 / RELATIONS</span><h2>关系层：先看结构边，人人的关系只放明说的</h2><span class="hint">本轮不自动推断 Person→Person</span></div>
+    <div class="rel-grid" id="rel-stats"></div>
+    <p class="info-note">结构边来自现有实例的字段：Thread→Topic、Thread→Project、Person→Thread、Assertion→Evidence。Person→Person 的关系边（家人/同事/朋友等）需要明确证据或用户确认；本批只出现 1 条关系断言，放在下面供你判断，绝不自动定关系。</p>
+    <div class="rel-wrap"><table class="rel-table"><thead><tr><th>主语</th><th>关系</th><th>宾语</th><th>依据</th></tr></thead><tbody id="rel-examples"></tbody></table></div>
+    <h3 class="subhead"><span class="pill">关系断言样例</span> 唯一的 relation 断言：需要你确认是否足够</h3>
+    <div id="rel-assertions"></div>
+  </section>
+
+  <div class="global-note">
+    <label for="global-note">整体备注 / 你希望我怎么调整粒度（可选，会一起导出）</label>
+    <textarea id="global-note" placeholder="例如：Topic 只按同义词合并，不要做上下位归并；/ 姓名要单独确认；/ 这些候选太多，先只保留 high……"></textarea>
+  </div>
+</main>
+<footer class="wrap">
+  <b>数据来源：</b>data/ontology/entity_review_v1/review_data.json（本页数据 inline 嵌入，无需联网）；sample_threads.jsonl（64 条原始 TopicThread 快照）；data/ontology/full_v1/threads.jsonl。<br>
+  <b>使用：</b>所有候选都要你确认；点「导出反馈 JSON」把 decisions + notes 下载后交给我。页面不写任何后端/数据库，刷新后标记从 localStorage 恢复。
+</footer>
+<div class="toast" id="toast"></div>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('review-data').textContent);
+  const KEY = 'sb_entity_review_v1_feedback';
+  const $ = (s,el=document)=>el.querySelector(s);
+  const esc = (v)=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let state = {decisions:{}, notes:{}, global_note:''};
+  try { const old=localStorage.getItem(KEY); if(old) state=Object.assign(state,JSON.parse(old)); } catch(e){}
+  const threadById={}; DATA.threads.forEach(t=>threadById[t.id]=t);
+  let toastTimer=null;
+  function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800); }
+  function persist(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+  function decisionOf(rid){ return (state.decisions[rid]||{}).decision || ''; }
+  function updateProgress(){
+    const all=document.querySelectorAll('.decision[data-rid]').length/3; // 3 buttons per decision
+    const rids=[...new Set([...document.querySelectorAll('.decision[data-rid]')].map(b=>b.getAttribute('data-rid')))];
+    const decided=rids.filter(r=>decisionOf(r)).length;
+    $('#progress').textContent='已判 '+decided+' / '+rids.length+' · 待判 '+(rids.length-decided);
+  }
+  function paintDecisions(){
+    document.querySelectorAll('.decision[data-rid]').forEach(b=>{
+      b.classList.toggle('active', decisionOf(b.getAttribute('data-rid'))===b.getAttribute('data-decision'));
+    });
+  }
+  document.addEventListener('click',function(ev){
+    const d=ev.target.closest('.decision[data-rid]');
+    if(d){
+      const rid=d.getAttribute('data-rid');
+      state.decisions[rid]=Object.assign({},state.decisions[rid]||{},{decision:d.getAttribute('data-decision')});
+      persist(); paintDecisions(); updateProgress(); return;
+    }
+    const ref=ev.target.closest('[data-thread-ref]');
+    if(ref){
+      const id=ref.getAttribute('data-thread-ref'); const card=document.getElementById('thread-'+id);
+      if(card){ document.getElementById('thread-search').value=''; currentThreadFilter='all'; document.querySelectorAll('.tfilter').forEach(x=>x.classList.toggle('active',x.getAttribute('data-tfilter')==='all')); renderThreads(); document.getElementById('thread-'+id).scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+  });
+  document.addEventListener('input',function(ev){
+    if(ev.target.matches('textarea[data-note-for]')){
+      const rid=ev.target.getAttribute('data-note-for');
+      state.notes[rid]=ev.target.value; persist();
+    }
+    if(ev.target.id==='global-note'){ state.global_note=ev.target.value; persist(); }
+    if(ev.target.id==='thread-search'){ renderThreads(); }
+  });
+  document.querySelectorAll('.tfilter').forEach(b=>b.addEventListener('click',()=>{
+    currentThreadFilter=b.getAttribute('data-tfilter');
+    document.querySelectorAll('.tfilter').forEach(x=>x.classList.toggle('active',x===b));
+    renderThreads();
+  }));
+  let currentThreadFilter='all';
+
+  function decisionRow(rid, opts){
+    opts=opts||[['accept','✓ 应合并'],['reject','✗ 不合并'],['unsure','? 待定']];
+    return '<div class="decision-row">'+opts.map(o=>'<button type="button" class="decision" data-rid="'+esc(rid)+'" data-decision="'+o[0]+'">'+esc(o[1])+'</button>').join('')+'</div><textarea data-note-for="'+esc(rid)+'" placeholder="备注（可选）"></textarea>';
+  }
+  function titleForThread(id){ const t=threadById[id]; return t ? t.title : id; }
+  function membersHTML(members){
+    return members.map(m=>'<span class="chip">'+esc(m.label)+' <b>×'+m.count+'</b></span>').join('<span class="rawarrow">+</span>');
+  }
+  function examplesHTML(ids){
+    const arr=(ids||[]).slice(0,3).map(id=>'<button type="button" data-thread-ref="'+esc(id)+'">'+esc(titleForThread(id))+'</button>');
+    return arr.length ? '出现于：'+arr.join(' · ') : '';
+  }
+  function renderMergeCard(c, kind){
+    return '<article class="cand '+(kind==='boundary'?'boundary':(kind==='project'?'project':''))+'" id="'+esc(c.rid)+'">'
+      +'<div class="cand-head"><span class="mini">'+(kind==='boundary'?'边界题 · 请拍板':(kind==='project'?'Project 候选':'Topic 候选 · 建议归并'))+'</span><span class="conf '+esc(c.confidence)+'">'+esc(c.confidence)+' 置信</span></div>'
+      +'<h3>'+esc(c.canonical)+'</h3>'
+      +'<div class="members">'+membersHTML(c.members)+'</div>'
+      +'<p class="rationale">'+esc(c.rationale)+'</p>'
+      +(c.recommendation?'<p class="recommend">'+esc(c.recommendation)+'</p>':'')
+      +'<div class="examples">'+examplesHTML(c.thread_ids)+'</div>'
+      +decisionRow(c.rid)+'</article>';
+  }
+
+  // stats
+  const b=DATA.batch;
+  $('#gen-time').textContent=b.generated_at.replace('T',' ').slice(0,16);
+  $('#hero-stats').innerHTML=[
+    ['cyan', b.thread_count, '条 TopicThread · '+b.assertion_count+' Assertion · '+b.evidence_count+' Evidence','本批审查样本'],
+    ['violet', b.raw_topic_count+' <small>→ '+b.topics_after_candidate_merges+'</small>', '原始 Topic → 候选归并后；'+b.topic_candidate_count+' 组归并 + '+b.topic_boundary_count+' 组边界题','Topic'],
+    ['amber', b.raw_project_count+' <small>→ '+b.projects_after_candidate_merges+'</small>', '原始 Project → 4 组候选归并后','Project'],
+    ['', b.person_candidates+' <small>+ self</small>', '候选真人；另有 '+b.group_sessions+' 个群聊 Session、'+b.non_person_direct+' 个 filehelper 不进 Person','Person']
+  ].map(x=>'<div class="stat '+x[0]+'"><b>'+x[1]+'</b><span>'+esc(x[2])+'</span></div>').join('');
+
+  // topics
+  $('#topic-candidates').innerHTML=DATA.topics.candidates.map(c=>renderMergeCard(c,'topic')).join('');
+  $('#topic-boundaries').innerHTML=DATA.topics.boundaries.map(c=>renderMergeCard(c,'boundary')).join('');
+  $('#topic-all-labels').innerHTML=DATA.topics.all_labels.map(x=>'<span class="chip '+(x.status==='candidate'?'cand':(x.status==='boundary'?'pending':''))+'" title="'+(x.status==='pending'?'未处理 / 保持原样':esc(x.status))+'">'+esc(x.label)+' <b>×'+x.count+'</b>'+(x.status==='candidate'&&x.canonical!==x.label?' → '+esc(x.canonical):'')+'</span>').join('');
+  // projects
+  $('#project-candidates').innerHTML=DATA.projects.candidates.map(c=>renderMergeCard(c,'project')).join('');
+  $('#project-suspects').innerHTML=DATA.projects.suspects.map(s=>'<span class="suspect">'+esc(s.label)+' <small>· '+esc(s.reason)+'</small></span>').join('');
+  $('#cross-type').innerHTML=DATA.batch.cross_type_overlap.map(x=>'<span class="chip pending">'+esc(x)+'</span>').join('');
+  $('#project-all-labels').innerHTML=DATA.projects.all_labels.map(x=>'<span class="chip '+(x.status==='candidate'?'cand':'pending')+'">'+esc(x.label)+' <b>×'+x.count+'</b>'+(x.status==='candidate'&&x.canonical!==x.label?' → '+esc(x.canonical):'')+'</span>').join('');
+
+  // people
+  $('#person-self').innerHTML='<div class="person-card"><span class="mini" style="color:var(--cyan)">FIXED ROOT</span><h3 style="margin-top:3px">'+esc(DATA.persons.self.display_name)+'</h3><code>person:self</code><p>'+esc(DATA.persons.self.note)+'</p></div>';
+  $('#person-candidates').innerHTML=DATA.persons.candidates.map(p=>'<article class="person-card"><span class="mini" style="color:var(--green)">PERSON 候选</span><h3 style="margin-top:2px">'+esc(p.display_name)+'</h3><code>'+esc(p.id)+'</code><p>'+p.thread_count+' 条线程'+(p.aliases.length?' · 别名 '+p.aliases.length:' · 暂无额外别名')+'</p><div class="titles">'+p.titles.slice(0,3).map(t=>esc(t)).join(' · ')+'</div></article>').join('');
+  $('#alias-candidates').innerHTML=DATA.persons.alias_candidates.map(a=>'<article class="cand alias" style="margin-top:15px">'
+    +'<div class="cand-head"><span class="mini">人物别名候选 · 需确认</span><span class="conf medium">待确认</span></div>'
+    +'<h3>'+esc(a.display_name)+'（'+esc(a.wxid)+'） → '+esc(a.proposed_name)+'?</h3>'
+    +'<p class="rationale">'+esc(a.basis)+'</p><p>“'+esc(a.assertion_text)+'”</p>'
+    +'<div class="examples">来自：<button type="button" data-thread-ref="'+esc(a.thread_id)+'">'+esc(a.thread_title)+'</button> · 原话：“'+esc(a.quote)+'”</div>'
+    +decisionRow(a.rid,[['accept','✓ 是同一人'],['reject','✗ 不是同一人'],['unsure','? 待定']])+'</article>').join('') || '';
+  const np=DATA.persons.non_person.slice();
+  const allNon=DATA.persons.non_person.concat(DATA.persons.group_sessions);
+  $('#non-person').innerHTML=allNon.map(x=>'<b>'+esc(x.name)+'</b> · '+esc(x.reason)).join('<br>');
+  $('#group-sessions').innerHTML=DATA.persons.group_sessions.map(g=>'<span class="chip pending">'+esc(g.name)+' <b>'+esc(g.id)+'</b></span>').join('');
+
+  // threads
+  function threadSearchText(t){ return [t.title,t.source_name,t.id,...t.topics.map(x=>x.raw+' '+x.canonical),...t.projects.map(x=>x.raw+' '+x.canonical),...t.assertions.map(a=>a.text)].join(' ').toLowerCase(); }
+  function topicChips(t){
+    return t.topics.map(x=>{
+      if(x.raw!==x.canonical) return '<span class="chip cand" title="原始标签：'+esc(x.raw)+'">'+esc(x.raw)+' <b>→</b> '+esc(x.canonical)+'</span>';
+      return '<span class="chip">'+esc(x.raw)+'</span>';
+    }).join('');
+  }
+  function renderThreads(){
+    const q=($('#thread-search')?.value||'').trim().toLowerCase();
+    const list=DATA.threads.filter(t=>(currentThreadFilter==='all'||t.source_type===currentThreadFilter) && (!q||threadSearchText(t).includes(q)));
+    $('#thread-count').textContent='显示 '+list.length+' / '+DATA.threads.length+' 条';
+    $('#thread-list').innerHTML=list.map(t=>{
+      const sl=t.source_type==='ai_chat'?'AI':(t.source_type==='wechat_direct'?'私聊':'群聊');
+      const cls=t.source_type==='wechat_direct'?'direct':(t.source_type==='wechat_group'?'group':'');
+      const topics=topicChips(t)||'<span class="chip pending">无 Topic 标签</span>';
+      const projects=t.projects.length?t.projects.map(x=>'<span class="chip '+(x.raw!==x.canonical?'cand':'pending')+'">'+esc(x.raw)+(x.raw!==x.canonical?' → '+esc(x.canonical):'')+'</span>').join(''):'<span class="chip pending">无 Project 标签</span>';
+      const asserts=t.assertions.map(a=>'<li><span class="atype">'+esc(a.type)+'</span><span class="ass-text">'+esc(a.text)+'</span><div class="ameta">'+esc(a.epistemic)+' · '+esc(a.confidence)+' · '+esc(a.status)+(a.has_informed_by?' · 有 ReferencePassage':'')+'</div>'+(a.quotes||[]).map(q=>'<blockquote>“'+esc(q.quote)+'” <span style="color:var(--dim)">— '+esc(q.speaker)+(q.time?' · '+esc(q.time.slice(0,10)):'')+'</span></blockquote>').join('')+'</li>').join('');
+      return '<article class="thread-card" id="thread-'+esc(t.id)+'">'
+        +'<div class="tmeta"><span class="st '+cls+'">'+sl+'</span><span>'+esc(t.date)+'</span><span>'+esc(t.source_name)+'</span></div>'
+        +'<h3>'+esc(t.title)+'</h3><div class="from">'+esc(t.id)+(t.person_id?' · '+esc(t.person_id):'')+'</div>'
+        +'<div class="line"><span class="lbl">TOPIC</span>'+topics+'</div>'
+        +'<div class="line"><span class="lbl">PROJECT</span>'+projects+'</div>'
+        +'<details><summary>'+t.assertion_count+' 条 Assertion · '+t.evidence_count+' Evidence · '+t.branch_count+' Branch</summary><ul class="ass-list">'+asserts+'</ul></details>'
+        +'</article>';
+    }).join('') || '<div class="empty">没有匹配的线程</div>';
+    paintDecisions();
+  }
+  // relations
+  const kc=DATA.relations.key_counts;
+  $('#rel-stats').innerHTML=[
+    [kc.thread_topic,'Thread → Topic 边（候选归一后）'], [kc.thread_project,'Thread → Project 边（候选归一后）'],
+    [kc.thread_person,'Person → Thread 参与边'], [kc.assertion_evidence,'Assertion → Evidence 证据边']
+  ].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  function pretty(id){
+    if(id==='person:self') return '我 (self)';
+    if(id.startsWith('thread:')){ const t=threadById[id.slice(7)]; return 'Thread · '+(t?t.title:id.slice(7)); }
+    if(id.startsWith('person:')){ const p=DATA.persons.candidates.find(x=>x.id===id); return p?p.display_name:id; }
+    return id;
+  }
+  $('#rel-examples').innerHTML=DATA.relations.examples.map(e=>'<tr><td>'+esc(pretty(e.subject))+'</td><td class="pred">'+esc(e.predicate)+'</td><td>'+esc(e.object)+'</td><td>'+esc(e.evidence)+'</td></tr>').join('');
+  $('#rel-assertions').innerHTML=DATA.relations.relation_assertions.map(r=>'<div class="cand alias"><div class="cand-head"><span class="mini">待确认 · relation 断言</span><span class="conf medium">'+esc(r.confidence)+'</span></div><p style="font-size:14px;color:var(--ink)">'+esc(r.text)+'</p><div class="examples">来自：<button type="button" data-thread-ref="'+esc(r.thread_id)+'">'+esc(r.title)+'</button></div></div>').join('') || '<div class="info-note">本批没有 relation 断言。</div>';
+
+  // restore notes and global note
+  document.querySelectorAll('textarea[data-note-for]').forEach(t=>{t.value=state.notes[t.getAttribute('data-note-for')]||'';});
+  $('#global-note').value=state.global_note||'';
+  $('#btn-export').addEventListener('click',()=>{
+    const payload={batch_id:DATA.batch.id, exported_at:new Date().toISOString(), decisions:state.decisions, notes:state.notes, global_note:state.global_note||''};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='entity-review-feedback.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    toast('已导出 entity-review-feedback.json');
+  });
+  $('#btn-reset').addEventListener('click',()=>{
+    if(confirm('清空本浏览器里所有标记和备注？')){ state={decisions:{},notes:{},global_note:''}; persist(); document.querySelectorAll('textarea[data-note-for]').forEach(t=>t.value=''); $('#global-note').value=''; paintDecisions(); updateProgress(); toast('已清空'); }
+  });
+  renderThreads(); paintDecisions(); updateProgress();
+})();
+</script>
+</body>
+</html>

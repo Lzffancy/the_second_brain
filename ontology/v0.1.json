@@ -1,0 +1,362 @@
+{
+  "name": "personal-memory-ontology",
+  "version": "0.1",
+  "description": "个人长期记忆最小本体：以真实的人、经历片段、思考片段与原子断言为核心；AI 助手不进入本体，其输出仅作为 ReferencePassage。",
+  "principles": [
+    "真实的人才能是 Person；AI 模型不是 Person，不建立人与模型的关系。",
+    "AI 对话的主体是“我在想什么”；assistant 内容只作 ReferencePassage。通过我的反应与后续话语判定采纳等级，不要求我明说“我同意”；没有后续回合不算采纳。",
+    "观点是带时间的快照：valid_from/valid_to/as_of + supersedes；允许改变、保留历史，不做永久人格标签。",
+    "原始证据只读；每条 Assertion 必须至少有一条 Evidence（含 user_confirmed 确认记录）；无证据只能进候选。",
+    "TopicThread 是主记忆单元：由滑窗主题信号产生，可由多个 spans 组成、可重叠、可跨时间间隔，窗口大小不是主题边界。",
+    "时间分 event_time（事情发生/计划）与 valid_from/valid_to（观点/状态成立/失效）。",
+    "TopicThread 以“谈话主线/议程”为边界：对方举例、补充经历、跑题旁支都留在同一 thread 的 branches；只有新议程才新建 thread。对方的故事是 other_stated context，不生成我的 Assertion；我的回应才生成我的 Assertion。"
+  ],
+  "classes": {
+    "Session": {
+      "description": "原始会话容器（微信私聊/群、AI 对话、文件、笔记）",
+      "fields": [
+        "id",
+        "source_type",
+        "platform",
+        "title",
+        "participants",
+        "start",
+        "end",
+        "raw_ref"
+      ]
+    },
+    "Person": {
+      "description": "真实的人（我、联系人、群成员）；不含 AI 模型",
+      "fields": [
+        "id",
+        "name",
+        "role",
+        "aliases",
+        "note"
+      ]
+    },
+    "Assertion": {
+      "description": "原子记忆（关于我的事件/偏好/计划/判断/决策/问题等）；带时间版本与证据；每条至少一条 Evidence",
+      "fields": [
+        "id",
+        "assertion_type",
+        "text",
+        "speaker",
+        "epistemic",
+        "adoption_level",
+        "adoption_signals",
+        "status",
+        "event_time",
+        "valid_from",
+        "valid_to",
+        "as_of",
+        "stability",
+        "confidence",
+        "evidence_ids",
+        "informed_by",
+        "branch_id",
+        "topics",
+        "notes"
+      ]
+    },
+    "Evidence": {
+      "description": "原文证据或用户确认记录；微信来自我或其他人，AI 对话只取我的发言；user_confirmed 用 user: 前缀 source_ref",
+      "fields": [
+        "id",
+        "source_ref",
+        "speaker",
+        "time",
+        "quote"
+      ]
+    },
+    "ReferencePassage": {
+      "description": "AI 助手/文档/网页参考文本；不是我的陈述；只在存在采纳信号时通过 Assertion.informed_by 关联",
+      "fields": [
+        "id",
+        "source_kind",
+        "model",
+        "source_ref",
+        "title",
+        "excerpt",
+        "time"
+      ]
+    },
+    "Topic": {
+      "description": "主题/概念/议题，可多标签、可扩展",
+      "fields": [
+        "name",
+        "aliases",
+        "parent"
+      ]
+    },
+    "Project": {
+      "description": "我正在推进的项目/事项",
+      "fields": [
+        "name",
+        "status",
+        "goal",
+        "time_window"
+      ]
+    },
+    "Artifact": {
+      "description": "附件：图片、文件、链接、语音",
+      "fields": [
+        "id",
+        "kind",
+        "path",
+        "time",
+        "episode_id"
+      ]
+    },
+    "TopicThread": {
+      "description": "主记忆单元 TopicThread（主题线，旧称 Episode）：由滑窗主题聚类产生，可由多个 spans 组成、可重叠、可跨时间间隔",
+      "fields": [
+        "id",
+        "type",
+        "thread_kind",
+        "source_type",
+        "session_id",
+        "source_name",
+        "spans",
+        "time_confidence",
+        "participants",
+        "topics",
+        "projects",
+        "branch_ids",
+        "assertion_ids",
+        "evidence_ids",
+        "reference_ids",
+        "confidence"
+      ],
+      "span_fields": [
+        "start_ref",
+        "end_ref",
+        "start",
+        "end"
+      ],
+      "branch_fields": [
+        "id",
+        "title",
+        "branch_type",
+        "owner",
+        "spans",
+        "summary",
+        "relation_to_main",
+        "evidence_ids"
+      ]
+    }
+  },
+  "assertion_types": [
+    "event",
+    "preference",
+    "open_loop",
+    "relation",
+    "claim",
+    "decision",
+    "question",
+    "profile_fact"
+  ],
+  "enums": {
+    "source_type": [
+      "wechat_direct",
+      "wechat_group",
+      "ai_chat",
+      "local_file",
+      "note",
+      "image",
+      "voice"
+    ],
+    "episode_kind": [
+      "experience",
+      "thought",
+      "mixed",
+      "note"
+    ],
+    "speaker": [
+      "self",
+      "other_human"
+    ],
+    "epistemic": [
+      "self_stated",
+      "implicit_adopted",
+      "other_stated",
+      "inferred",
+      "user_confirmed"
+    ],
+    "status": [
+      "occurred",
+      "planned",
+      "current",
+      "cancelled",
+      "hypothetical",
+      "superseded"
+    ],
+    "confidence": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "intent": [
+      "share",
+      "ask",
+      "decide",
+      "plan",
+      "reflect",
+      "joke",
+      "coordinate",
+      "seek_help",
+      "other"
+    ],
+    "time_confidence": [
+      "exact",
+      "inferred",
+      "unknown"
+    ],
+    "reference_source_kind": [
+      "assistant",
+      "document",
+      "web",
+      "other"
+    ],
+    "relation_type": [
+      "family",
+      "colleague",
+      "classmate",
+      "friend",
+      "ambiguous",
+      "acquaintance",
+      "service",
+      "other"
+    ],
+    "adoption_level": [
+      "context",
+      "endorsed",
+      "internalized"
+    ],
+    "stability": [
+      "volatile",
+      "contextual",
+      "recurring",
+      "settled"
+    ],
+    "thread_kind": [
+      "experience",
+      "thought",
+      "mixed"
+    ],
+    "evidence_prefix": [
+      "wechat",
+      "brain",
+      "user"
+    ],
+    "adoption_signal_examples": [
+      "affirm:对",
+      "continuation:那这一部分",
+      "deepening:缺哪些知识",
+      "self_ref:我决定",
+      "cross_context_repeat",
+      "action_taken",
+      "rebuttal:不是",
+      "clarify:我说的是",
+      "withdraw:算了"
+    ],
+    "branch_type": [
+      "anecdote",
+      "evidence",
+      "aside",
+      "joke",
+      "objection",
+      "elaboration",
+      "example"
+    ],
+    "branch_owner": [
+      "self",
+      "other"
+    ]
+  },
+  "relations": [
+    {
+      "name": "contains",
+      "from": "Session",
+      "to": "Episode"
+    },
+    {
+      "name": "participates_in",
+      "from": "Person",
+      "to": "Episode"
+    },
+    {
+      "name": "about",
+      "from": "Episode",
+      "to": [
+        "Topic",
+        "Project"
+      ]
+    },
+    {
+      "name": "contains_assertion",
+      "from": "Episode",
+      "to": "Assertion"
+    },
+    {
+      "name": "supported_by",
+      "from": "Assertion",
+      "to": "Evidence"
+    },
+    {
+      "name": "asserted_by",
+      "from": "Assertion",
+      "to": "Person"
+    },
+    {
+      "name": "about_topic",
+      "from": "Assertion",
+      "to": [
+        "Topic",
+        "Project"
+      ]
+    },
+    {
+      "name": "informed_by",
+      "from": "Assertion",
+      "to": "ReferencePassage",
+      "note": "仅当本人采纳/复述时记录，且需人工确认"
+    },
+    {
+      "name": "supersedes",
+      "from": "Assertion",
+      "to": "Assertion"
+    },
+    {
+      "name": "contradicts",
+      "from": "Assertion",
+      "to": "Assertion"
+    },
+    {
+      "name": "related_to",
+      "from": "Person",
+      "to": "Person",
+      "note": "必须有 relation_type、valid_from/valid_to、confidence"
+    },
+    {
+      "name": "attached_to",
+      "from": "Artifact",
+      "to": "Episode"
+    }
+  ],
+  "constraints": [
+    "每条 Assertion 至少 1 个 evidence_ids，且全部在同文件 evidence 中；quote 回源到 wechat.db / brain.db 或 user: 确认记录。",
+    "Assertion.epistemic ∈ self_stated / implicit_adopted / other_stated / inferred / user_confirmed；reference 只用于 ReferencePassage。",
+    "AI 对话 TopicThread 的 participants 只能是 [\"self\"]；evidence 只取 user 消息（speaker=self）；assistant 内容只能进 reference_passages。",
+    "判定采纳：用户未反驳且顺着 AI 前提继续问/推进（延续词、深化请求）→ implicit_adopted，adoption_level=context，confidence≤medium；第一人称认领 → self_stated/endorsed；跨会话重复/行动 → 升 internalized 但保留时间版本；AI 说完无用户后续 → 不判采纳。",
+    "关于我本人的评价性 AI 观点，仅“嗯/好/表情”不足以升 L2；需第一人称复述、跨场景重复或行动。",
+    "用户后续确认的事实（如关系定性）用 evidence source_ref=\"user:<ISO时间>#<slug>\"、epistemic=user_confirmed。",
+    "WeChat TopicThread 的 participants 含 self；evidence.speaker ∈ self/other_human；span ref 用 wechat:<message_id>。",
+    "观点/状态变化：新 Assertion 用 supersedes/contradicts 指向旧条，旧条 status=historical/superseded 或 valid_to 填时间，不删除。",
+    "TopicThread 可由多个 spans 组成、允许重叠；窗口大小是检索/抽取参数，不是主题边界。",
+    "branches 可选；每个 branch 必须有 id/title/branch_type/owner/spans/evidence_ids；branch_type 取枚举；owner=self/other。",
+    "分支内对方经历（other_human）只作 other_stated 背景；不得把对方故事抽成 speaker=self 的 Assertion；只有用户自己的回应/评价可抽为 self_stated。",
+    "主线延续判据：新内容若在回应/评价/例证当前议程 → 留在当前 TopicThread 并记 branch；引入新议程且独立推进 → 新 TopicThread。"
+  ],
+  "frozen_at": "2026-12-22T19:45:00+08:00"
+}

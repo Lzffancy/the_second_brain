@@ -1,0 +1,7 @@
+# 本机已装：zstandard, pycryptodome, psutil, wx_key（可选，微信取密钥）
+# 本次新增：pypdf（PDF 文本提取；已安装到托管 Python 环境）
+zstandard>=0.20
+pycryptodome>=3.0
+pypdf>=4.0
+psutil>=5.9
+# wx_key>=2.0  # 仅本机，PyPI 上一般没有；缺失时微信适配器跳过
