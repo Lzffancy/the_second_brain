@@ -169,7 +169,7 @@ HTML = r"""<!DOCTYPE html>
 <style>
   :root {
     --bg: #060912;
-    --panel: rgba(10, 16, 28, 0.82);
+    --panel: rgba(10, 16, 28, 0.94);
     --border: rgba(120, 180, 235, 0.2);
     --text: #e4eefc;
     --muted: #7f97b8;
@@ -182,8 +182,7 @@ HTML = r"""<!DOCTYPE html>
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
   canvas { display: block; width: 100%; height: 100%; cursor: grab; }
   canvas.dragging { cursor: grabbing; }
-  .panel { position: fixed; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   #top { top: 16px; left: 16px; padding: 14px 18px; min-width: 268px; }
   #top .brand { display: flex; align-items: center; gap: 9px; }
@@ -348,6 +347,8 @@ let visibleList = [], visibleEdges = [], flowList = [], baseLabels = [], focusLa
 let focusSet = null, focusNode = null, focusDirty = true, focusAlpha = 0, focusGrow = 0, frameCount = 0;
 let edgeCache = null, edgeCacheBox = null, edgeCacheDirty = true;
 const CACHE_K = 1.4;
+const HUB_EDGE_CAP = 140;       // 枢纽节点最多渲染的高权重边，避免中心边雾
+const FOCUS_NEIGHBOR_CAP = 32;  // 聚焦时最多点亮的高权重邻居
 
 let bgTile = null, twinkles = [];
 function resize() {
@@ -399,9 +400,21 @@ function applyFilter() {
     n.visible = active[n.kind] && n.degree >= minDeg && inMode(n);
     if (n.visible) visibleList.push(n);
   }
+  const selfNode = byId.get('person:self');
+  let hubKeep = null;
+  if (selfVisible && selfNode && selfNode.visible) {
+    const cand = [];
+    for (const e of selfNode.edges) {
+      if (e.a.visible && e.b.visible && (viewMode !== 'ai' || e.ai > 0)) cand.push(e);
+    }
+    cand.sort((a, b) => (b.w * 3 + b.ai * 2) - (a.w * 3 + a.ai * 2));
+    hubKeep = new Set(cand.slice(0, HUB_EDGE_CAP));
+  }
   visibleEdges = [];
   for (const e of edges) {
-    e.visible = e.a.visible && e.b.visible && (viewMode !== 'ai' || e.ai > 0);
+    const ok = e.a.visible && e.b.visible && (viewMode !== 'ai' || e.ai > 0);
+    const isHub = hubKeep && (e.a === selfNode || e.b === selfNode);
+    e.visible = ok && (!isHub || hubKeep.has(e));
     if (e.visible) visibleEdges.push(e);
   }
   flowList = [];
@@ -577,7 +590,14 @@ function buildEdgeCache() {
 
 function neighbours(n) {
   const s = new Set([n]);
-  for (const e of n.edges) if (e.visible) s.add(e.a === n ? e.b : e.a);
+  const es = [];
+  for (const e of n.edges) if (e.visible) es.push(e);
+  if (es.length <= FOCUS_NEIGHBOR_CAP) {
+    for (const e of es) s.add(e.a === n ? e.b : e.a);
+  } else {
+    es.sort((a, b) => (b.w * 3 + b.ai * 2) - (a.w * 3 + a.ai * 2));
+    for (let i = 0; i < FOCUS_NEIGHBOR_CAP; i++) s.add(es[i].a === n ? es[i].b : es[i].a);
+  }
   return s;
 }
 function rebuildFocus() {
@@ -823,7 +843,6 @@ function focusOn(n) {
   const k = Math.max(0.45, Math.min(2.2, Math.min(availW / bw, availH / bh)));
   target = { x: cx, y: cy, k };
   ripples.push({ n, life: 1, base: Math.max(4, n.r) });
-  alpha = Math.max(alpha, 0.16);
   focusDirty = true;
 }
 canvas.addEventListener('mousedown', e => {
@@ -937,9 +956,11 @@ for (const kind of ['person', 'project', 'topic']) {
   toggles.appendChild(el);
 }
 document.getElementById('selfToggle').onclick = function () {
+  const prevAlpha = alpha;
   selfVisible = !selfVisible;
   this.classList.toggle('on', selfVisible);
   applyFilter();
+  alpha = Math.min(alpha, prevAlpha);
 };
 document.getElementById('minDeg').oninput = e => {
   minDeg = Number(e.target.value);
