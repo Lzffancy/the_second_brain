@@ -174,6 +174,7 @@ HTML = r"""<!DOCTYPE html>
     --text: #e4eefc;
     --muted: #7f97b8;
     --person: #5aa9ff;
+    --self: #ff4d9d;
     --project: #f2b45c;
     --topic: #45d6c5;
   }
@@ -278,7 +279,7 @@ HTML = r"""<!DOCTYPE html>
     <button id="fit" title="重置视角">重置</button>
   </div>
   <div class="row toggles" id="toggles"></div>
-  <div class="row"><div class="chip" id="selfToggle"><span class="dot" style="background:var(--person)"></span><label>显示「我」</label></div></div>
+  <div class="row"><div class="chip" id="selfToggle"><span class="dot" style="background:var(--self)"></span><label>显示「我」</label></div></div>
   <div class="row slider">
     <div style="width:100%">最小关联线程 <span id="minDegVal">1</span>
       <input id="minDeg" type="range" min="1" max="30" value="1">
@@ -293,6 +294,7 @@ HTML = r"""<!DOCTYPE html>
 <div id="detail" class="panel"></div>
 
 <div id="legend" class="panel">
+  <div><span class="dot" style="background:var(--self)"></span>我 · 枢纽</div>
   <div><span class="dot" style="background:var(--person)"></span>人物 · 561</div>
   <div><span class="dot" style="background:var(--project)"></span>项目 · 559</div>
   <div><span class="dot" style="background:var(--topic)"></span>高频主题 · 400</div>
@@ -309,6 +311,8 @@ HTML = r"""<!DOCTYPE html>
 <script>
 const DATA = __GRAPH_DATA__;
 const COLOR = { person: '#5aa9ff', project: '#f2b45c', topic: '#45d6c5' };
+const PALETTE = [COLOR.person, COLOR.project, COLOR.topic, '#ff4d9d'];
+function cidOf(n) { return n.id === 'person:self' ? 3 : KIND_ID[n.kind]; }
 const STATUS = { raw: '自动归并 · 未审', wxid_grouped: '微信身份分组', normalized_merge: '规范化合并',
                  reviewed_merge: '人工复核合并', fixed: '人工固定' };
 const canvas = document.getElementById('graph');
@@ -349,6 +353,9 @@ let focusSet = null, focusNode = null, focusDirty = true, focusAlpha = 0, focusG
 let staticLayer = null, staticDirty = true, lastStaticView = null, lastFrameView = null, idleTicks = 0;
 const HUB_EDGE_CAP = 140;       // 枢纽节点最多渲染的高权重边，避免中心边雾
 const FOCUS_NEIGHBOR_CAP = 32;  // 聚焦时最多点亮的高权重邻居
+const DRAG_PULL = 0.045;        // 拖拽时弹簧拉扯强度（常规 0.018）
+const DRAG_DAMP = 0.76;         // 拖拽时粘滞阻尼（常规 0.82，越小越粘）
+const DRAG_ALPHA = 0.55;        // 拖拽期维持的布局推进强度
 
 let bgTile = null, twinkles = [];
 function resize() {
@@ -483,6 +490,7 @@ function physicsStep(now, full) {
   const list = visibleList;
   if (list.length < 2) return;
   if (full) {
+    const dragging = dragNode !== null;
     const k = Math.min(78, 560 / Math.sqrt(list.length));
     const tree = buildQuad(list);
     for (const n of list) {
@@ -491,17 +499,19 @@ function physicsStep(now, full) {
       n.vx += Math.sin(now * 0.00035 + n.phase) * 0.015;
       n.vy += Math.cos(now * 0.00031 + n.phase * 1.3) * 0.015;
     }
+    // 拖拽时保留弹簧力，但只作用于非拖拽端：拉扯沿边一路传导，形成粘滞的整图牵引
     for (const e of visibleEdges) {
-      if (dragNode === e.a || dragNode === e.b) continue;
       const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.hypot(dx, dy) + 0.001;
       const rest = 46 + Math.min(46, (e.a.degree + e.b.degree) * 0.5);
-      const f = (d - rest) * 0.018 * (1 + Math.min(e.w, 4) * 0.12);
+      const stiff = dragging ? DRAG_PULL : 0.018 * (1 + Math.min(e.w, 4) * 0.12);
+      const f = (d - rest) * stiff;
       const fx = dx / d * f, fy = dy / d * f;
-      e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy;
+      if (e.a !== dragNode) { e.a.vx += fx; e.a.vy += fy; }
+      if (e.b !== dragNode) { e.b.vx -= fx; e.b.vy -= fy; }
     }
     for (const n of list) {
-      if (n === dragNode) continue;
-      n.vx *= 0.82; n.vy *= 0.82;
+      if (n === dragNode) { n.vx = n.vy = 0; continue; }
+      n.vx *= dragging ? DRAG_DAMP : 0.82; n.vy *= dragging ? DRAG_DAMP : 0.82;
       const speed = Math.hypot(n.vx, n.vy);
       if (speed > 14) { n.vx *= 14 / speed; n.vy *= 14 / speed; }
       n.x += n.vx * alpha; n.y += n.vy * alpha;
@@ -523,6 +533,7 @@ function tick(now, dt) {
   if (focusAlpha > 0.998) focusAlpha = 1;
   if (targetFocus) focusGrow = Math.min(1, focusGrow + dt / 280);
   else focusGrow = Math.max(0, focusGrow - dt / 180);
+  if (dragNode) alpha = Math.max(alpha, DRAG_ALPHA);
   physicsStep(now, alpha > 0.065 || dragNode !== null);
   alpha = Math.max(0.04, alpha * 0.985);
   if (target) {
@@ -545,19 +556,19 @@ function tick(now, dt) {
 }
 
 const glow = new Map(), KIND_ID = { person: 0, project: 1, topic: 2 };
-function sprite(kind, r, big) {
-  const key = (KIND_ID[kind] * 2 + (big ? 1 : 0)) * 64 + r;
+function sprite(cid, r, big) {
+  const key = (cid * 2 + (big ? 1 : 0)) * 64 + r;
   const hit = glow.get(key);
   if (hit) return hit;
   const s = Math.ceil(r * (big ? 3.6 : 2.6)), c = document.createElement('canvas');
   c.width = s; c.height = s;
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-  grad.addColorStop(0, COLOR[kind] + 'dd');
-  grad.addColorStop(0.35, COLOR[kind] + '55');
-  grad.addColorStop(1, COLOR[kind] + '00');
+  grad.addColorStop(0, PALETTE[cid] + 'dd');
+  grad.addColorStop(0.35, PALETTE[cid] + '55');
+  grad.addColorStop(1, PALETTE[cid] + '00');
   g.fillStyle = grad; g.fillRect(0, 0, s, s);
-  g.fillStyle = COLOR[kind];
+  g.fillStyle = PALETTE[cid];
   g.beginPath(); g.arc(s / 2, s / 2, r, 0, Math.PI * 2); g.fill();
   const sp = { canvas: c, size: s };
   glow.set(key, sp);
@@ -585,7 +596,7 @@ function paintScene(g, kk, ox, oy, sk, drawEdges = true) {
     const x = n.x * kk + ox, y = n.y * kk + oy;
     if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
     const sr = Math.max(4, Math.round(Math.max(2.2, n.r * sk)));
-    const sp = sprite(n.kind, sr, n.degree >= 5 || n.ai >= 3);
+    const sp = sprite(cidOf(n), sr, n.degree >= 5 || n.ai >= 3);
     g.drawImage(sp.canvas, x - sp.size / 2, y - sp.size / 2, sp.size, sp.size);
   }
   g.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
@@ -759,7 +770,7 @@ function draw(now) {
   for (const r of ripples) {
     const x = r.n.x * kk + ox, y = r.n.y * kk + oy;
     const rad = (r.base + (1 - r.life) * 52) * kk;
-    ctx.strokeStyle = COLOR[r.n.kind];
+    ctx.strokeStyle = PALETTE[cidOf(r.n)];
     ctx.globalAlpha = Math.max(0, r.life) * 0.55;
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.stroke();
@@ -773,7 +784,7 @@ function draw(now) {
       if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
       const r = Math.max(2.2, n.r * sk * (1 + 0.065 * Math.sin(ts * n.freq + n.phase)));
       const sr = Math.max(4, Math.round(r));
-      const sp = sprite(n.kind, sr, n.degree >= 5 || n.ai >= 3);
+      const sp = sprite(cidOf(n), sr, n.degree >= 5 || n.ai >= 3);
       ctx.globalAlpha = focusAlpha;
       ctx.drawImage(sp.canvas, x - sp.size / 2, y - sp.size / 2, sp.size, sp.size);
     }
@@ -786,7 +797,7 @@ function draw(now) {
     const x = n.x * kk + ox, y = n.y * kk + oy;
     if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
     const r = Math.max(2.2, n.r * sk);
-    ctx.strokeStyle = COLOR[n.kind];
+    ctx.strokeStyle = PALETTE[cidOf(n)];
     ctx.globalAlpha = (focus && !focus.has(n)) ? 0.05 : (0.28 * (1 - focusAlpha) + 0.1 * focusAlpha);
     ctx.beginPath(); ctx.arc(x, y, r + 5 + Math.sin(ts * 0.8 + n.phase) * 1.8, 0, Math.PI * 2); ctx.stroke();
   }
@@ -883,7 +894,7 @@ canvas.addEventListener('mousedown', e => {
   moved = false; target = null; panV.x = panV.y = 0;
   last = { x: e.clientX, y: e.clientY };
   const n = pick(e.clientX, e.clientY);
-  if (n) { dragNode = n; n.vx = n.vy = 0; alpha = Math.max(alpha, 0.25); }
+  if (n) { dragNode = n; n.vx = n.vy = 0; alpha = Math.max(alpha, DRAG_ALPHA); }
   else { panning = true; canvas.classList.add('dragging'); }
 });
 window.addEventListener('mousemove', e => {
@@ -907,6 +918,7 @@ window.addEventListener('mousemove', e => {
 window.addEventListener('mouseup', () => {
   if (!moved && dragNode) { selected = dragNode; showDetail(selected); focusOn(selected); focusDirty = true; }
   else if (panning && !moved) { selected = null; showDetail(null); focusDirty = true; }
+  if (moved && dragNode) alpha = Math.max(alpha, 0.35);
   dragNode = null; panning = false; canvas.classList.remove('dragging');
   clearTimeout(restoreTimer);
   restoreTimer = setTimeout(() => { if (!autoLow) applyDpr(DPR); }, 200);
@@ -926,7 +938,7 @@ function showDetail(n) {
   const el = document.getElementById('detail');
   if (!n) { el.style.display = 'none'; return; }
   el.style.display = 'block';
-  const color = COLOR[n.kind];
+  const color = PALETTE[cidOf(n)];
   const aliasHtml = n.aliases.length ? '<div class="aliases">别名：' +
     n.aliases.map(a => '<span>' + esc(a) + '</span>').join('') + '</div>' : '';
   const recs = viewMode === 'ai' && (n.ai_records || []).length ? n.ai_records : (n.records || []);
