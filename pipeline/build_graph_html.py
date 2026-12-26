@@ -320,6 +320,7 @@ function applyDpr(d) {
   renderDpr = d;
   canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
   ctx.setTransform(d, 0, 0, d, 0, 0);
+  staticDirty = true;
   lastSwitch = performance.now();
 }
 let view = { x: 0, y: 0, k: 1 }, target = null;
@@ -345,8 +346,7 @@ const edges = DATA.edges.map(e => {
 });
 let visibleList = [], visibleEdges = [], flowList = [], baseLabels = [], focusLabels = [], focusInnerEdges = [];
 let focusSet = null, focusNode = null, focusDirty = true, focusAlpha = 0, focusGrow = 0, frameCount = 0;
-let edgeCache = null, edgeCacheBox = null, edgeCacheDirty = true;
-const CACHE_K = 1.4;
+let staticLayer = null, staticDirty = true, lastStaticView = null, lastFrameView = null, idleTicks = 0;
 const HUB_EDGE_CAP = 140;       // 枢纽节点最多渲染的高权重边，避免中心边雾
 const FOCUS_NEIGHBOR_CAP = 32;  // 聚焦时最多点亮的高权重邻居
 
@@ -356,6 +356,7 @@ function resize() {
   renderDpr = autoLow ? 1 : DPR;
   canvas.width = Math.round(W * renderDpr); canvas.height = Math.round(H * renderDpr);
   ctx.setTransform(renderDpr, 0, 0, renderDpr, 0, 0);
+  staticDirty = true;
   buildStars();
 }
 window.addEventListener('resize', resize);
@@ -364,7 +365,6 @@ function buildStars() {
   bgTile = document.createElement('canvas');
   bgTile.width = Math.max(1, Math.round(W * 2)); bgTile.height = Math.max(1, Math.round(H));
   const g = bgTile.getContext('2d');
-  g.fillStyle = '#060912'; g.fillRect(0, 0, bgTile.width, bgTile.height);
   g.fillStyle = '#cfe4ff';
   for (let i = 0; i < 560; i++) {
     g.globalAlpha = 0.12 + Math.random() * 0.35;
@@ -391,7 +391,10 @@ function copy(text) {
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 function inMode(n) {
-  if (!selfVisible && n.id === 'person:self') return false;
+  if (n.id === 'person:self') {
+    if (!selfVisible) return false;
+    return viewMode !== 'wechat' || (n.degree - n.ai) > 0;
+  }
   return viewMode === 'all' || (viewMode === 'ai' ? n.ai > 0 : n.ai === 0);
 }
 function applyFilter() {
@@ -426,7 +429,7 @@ function applyFilter() {
   if (selected && !selected.visible) { selected = null; showDetail(null); }
   if (hover && !hover.visible) hover = null;
   focusDirty = true;
-  edgeCache = null; edgeCacheDirty = true;
+  staticDirty = true;
   if (selected) showDetail(selected);
 }
 
@@ -561,31 +564,57 @@ function sprite(kind, r, big) {
   return sp;
 }
 
-function buildEdgeCache() {
-  if (!visibleEdges.length || !visibleList.length) { edgeCache = null; return; }
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+// 视口裁剪绘制：只画屏幕内的边、节点与标签
+function paintScene(g, kk, ox, oy, sk, drawEdges = true) {
+  g.fillStyle = '#060912'; g.fillRect(0, 0, W, H);
+  if (drawEdges) {
+    g.strokeStyle = 'rgba(110,160,225,0.13)';
+    g.lineWidth = Math.max(0.35, 0.65 * kk);
+    g.beginPath();
+    let drawn = 0;
+    for (const e of visibleEdges) {
+      const x1 = e.a.x * kk + ox, y1 = e.a.y * kk + oy;
+      const x2 = e.b.x * kk + ox, y2 = e.b.y * kk + oy;
+      if ((x1 < -40 && x2 < -40) || (x1 > W + 40 && x2 > W + 40) ||
+          (y1 < -40 && y2 < -40) || (y1 > H + 40 && y2 > H + 40)) continue;
+      g.moveTo(x1, y1); g.lineTo(x2, y2); drawn++;
+    }
+    if (drawn) g.stroke();
+  }
   for (const n of visibleList) {
-    if (n.x < minX) minX = n.x; if (n.x > maxX) maxX = n.x;
-    if (n.y < minY) minY = n.y; if (n.y > maxY) maxY = n.y;
+    const x = n.x * kk + ox, y = n.y * kk + oy;
+    if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+    const sr = Math.max(4, Math.round(Math.max(2.2, n.r * sk)));
+    const sp = sprite(n.kind, sr, n.degree >= 5 || n.ai >= 3);
+    g.drawImage(sp.canvas, x - sp.size / 2, y - sp.size / 2, sp.size, sp.size);
   }
-  const pad = 100;
-  minX -= pad; minY -= pad; maxX += pad; maxY += pad;
-  const w = Math.ceil((maxX - minX) * CACHE_K), h = Math.ceil((maxY - minY) * CACHE_K);
-  if (w > 3600 || h > 3600) { edgeCache = null; return; }
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  g.strokeStyle = 'rgba(110,160,225,0.13)';
-  g.lineWidth = Math.max(0.35, 0.65 * CACHE_K);
-  g.beginPath();
-  for (const e of visibleEdges) {
-    g.moveTo((e.a.x - minX) * CACHE_K, (e.a.y - minY) * CACHE_K);
-    g.lineTo((e.b.x - minX) * CACHE_K, (e.b.y - minY) * CACHE_K);
+  g.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#e4eefc';
+  const placed = [];
+  for (const n of baseLabels) {
+    if (!n.visible) continue;
+    const x = n.x * kk + ox, y = n.y * kk + oy;
+    if (x < 0 || x > W || y < 0 || y > H) continue;
+    const ty = y - Math.max(2.2, n.r * sk) - 8;
+    let clash = false;
+    for (const p of placed) if (Math.abs(p.x - x) < 96 && Math.abs(p.y - ty) < 15) { clash = true; break; }
+    if (clash) continue;
+    placed.push({ x, y: ty });
+    g.fillText(n.name.length > 18 ? n.name.slice(0, 18) + '…' : n.name, x, ty);
   }
-  g.stroke();
-  edgeCache = c;
-  edgeCacheBox = { x: minX, y: minY, w: w / CACHE_K, h: h / CACHE_K };
-  edgeCacheDirty = false;
+}
+// 静止时生成一次屏幕空间场景缓存，之后每帧只合成位图 + 轻量动效
+function rebuildStatic() {
+  if (!W || !H) return;
+  if (!staticLayer) staticLayer = document.createElement('canvas');
+  const cw = Math.round(W * renderDpr), ch = Math.round(H * renderDpr);
+  if (staticLayer.width !== cw || staticLayer.height !== ch) { staticLayer.width = cw; staticLayer.height = ch; }
+  const g = staticLayer.getContext('2d');
+  g.setTransform(renderDpr, 0, 0, renderDpr, 0, 0);
+  const kk = view.k, ox = W / 2 - view.x * kk, oy = H / 2 - view.y * kk, sk = Math.sqrt(kk);
+  paintScene(g, kk, ox, oy, sk, focusAlpha < 0.98);
+  staticDirty = false;
+  lastStaticView = { x: view.x, y: view.y, k: view.k, dpr: renderDpr };
 }
 
 function neighbours(n) {
@@ -640,42 +669,37 @@ function rebuildFocus() {
     for (const n of visibleList) if (n.ai >= 2 && !seen.has(n)) { seen.add(n); baseLabels.push(n); if (seen.size >= 38) break; }
   }
   focusDirty = false;
+  staticDirty = true;
 }
 
 function draw(now) {
   const ts = (now - t0) / 1000;
   const kk = view.k, ox = W / 2 - view.x * kk, oy = H / 2 - view.y * kk, sk = Math.sqrt(kk);
-  ctx.drawImage(bgTile, -((ts * 1.2) % W), 0, W * 2, H);
+  const moving = alpha > 0.065 || dragNode || target || panning
+    || Math.abs(panV.x) > 0.02 || Math.abs(panV.y) > 0.02;
+  const camMoved = lastFrameView && (lastFrameView.x !== view.x || lastFrameView.y !== view.y
+    || lastFrameView.k !== view.k || lastFrameView.dpr !== renderDpr);
+  lastFrameView = { x: view.x, y: view.y, k: view.k, dpr: renderDpr };
+  // 运动期直接视口裁剪绘制；静止后生成一次缓存，之后每帧只合成位图 + 轻量动效
+  if (moving || camMoved) {
+    paintScene(ctx, kk, ox, oy, sk, focusAlpha < 0.98);
+    staticDirty = true;
+  } else {
+    if (staticDirty || !staticLayer) rebuildStatic();
+    ctx.drawImage(staticLayer, 0, 0, W, H);
+    ctx.drawImage(bgTile, -((ts * 1.2) % W), 0, W * 2, H);
+  }
   ctx.fillStyle = '#cfe4ff';
   for (const s of twinkles) {
     ctx.globalAlpha = s.a * (0.65 + 0.35 * Math.sin(ts * 1.2 + s.phase));
     ctx.fillRect((s.x + ts * s.sp * 1.6) % W, (s.y + ts * s.sp * 0.5) % H, s.r, s.r);
   }
   ctx.globalAlpha = 1;
-
   const focus = focusSet;
-  if (focusAlpha < 0.98) {
-    if (alpha <= 0.065 && !dragNode) {
-      if (!edgeCache || edgeCacheDirty || frameCount % 90 === 0) buildEdgeCache();
-    } else edgeCache = null;
-    if (edgeCache && kk <= CACHE_K * 1.15) {
-      const b = edgeCacheBox;
-      ctx.globalAlpha = 1 - focusAlpha;
-      ctx.drawImage(edgeCache, b.x * kk + ox, b.y * kk + oy, b.w * kk, b.h * kk);
-      ctx.globalAlpha = 1;
-    } else {
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(110,160,225,${(0.13 * (1 - focusAlpha)).toFixed(3)})`;
-      ctx.lineWidth = Math.max(0.35, 0.65 * kk);
-      for (const e of visibleEdges) {
-        const x1 = e.a.x * kk + ox, y1 = e.a.y * kk + oy;
-        const x2 = e.b.x * kk + ox, y2 = e.b.y * kk + oy;
-        if ((x1 < -80 && x2 < -80) || (x1 > W + 80 && x2 > W + 80) ||
-            (y1 < -80 && y2 < -80) || (y1 > H + 80 && y2 > H + 80)) continue;
-        ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-      }
-      ctx.stroke();
-    }
+  // 聚焦时用一层半透明压暗静态层，避免重绘全部边与节点
+  if (focusAlpha > 0.01) {
+    ctx.fillStyle = `rgba(6,9,18,${(0.8 * focusAlpha).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
   }
   if (focus && focusNode && focusAlpha > 0.01) {
     const fx = focusNode.x * kk + ox, fy = focusNode.y * kk + oy;
@@ -719,7 +743,9 @@ function draw(now) {
   ctx.globalAlpha = 0.38 * (1 - focusAlpha) + 0.85 * focusAlpha;
   ctx.fillStyle = '#a8e6ff';
   ctx.beginPath();
+  let fc = 0;
   for (const e of flowList) {
+    if (++fc > 60) break;
     if (focus && focusAlpha > 0.9 && (!focus.has(e.a) || !focus.has(e.b))) continue;
     const u = (ts * (0.14 + e.w * 0.02) + e.seed) % 1;
     const x = (e.a.x + (e.b.x - e.a.x) * u) * kk + ox;
@@ -740,54 +766,56 @@ function draw(now) {
   }
   ctx.globalAlpha = 1;
 
-  for (const n of visibleList) {
-    const x = n.x * kk + ox, y = n.y * kk + oy;
-    if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
-    const pulse = 1 + 0.065 * Math.sin(ts * n.freq + n.phase);
-    const r = Math.max(2.2, n.r * sk * pulse);
-    const dim = focus && !focus.has(n);
-    ctx.globalAlpha = dim ? (1 - 0.88 * focusAlpha) : 1;
-    const sr = Math.max(4, Math.round(r));
-    const sp = sprite(n.kind, sr, n.degree >= 5 || n.ai >= 3);
-    ctx.drawImage(sp.canvas, x - sp.size / 2, y - sp.size / 2, sp.size, sp.size);
-    if (n.degree >= 110 || (viewMode === 'ai' && n.ai >= 3)) {
-      ctx.strokeStyle = COLOR[n.kind];
-      ctx.globalAlpha = dim ? (0.28 - 0.23 * focusAlpha) : 0.28;
-      ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.arc(x, y, r + 5 + Math.sin(ts * 0.8 + n.phase) * 1.8, 0, Math.PI * 2); ctx.stroke();
-    }
-    if (n === selected || (!selected && n === hover)) {
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = '#e8f5ff'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(x, y, r + 4, 0, Math.PI * 2); ctx.stroke();
+  if (focus && focusAlpha > 0.01) {
+    for (const n of focusSet) {
+      if (!n.visible) continue;
+      const x = n.x * kk + ox, y = n.y * kk + oy;
+      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+      const r = Math.max(2.2, n.r * sk * (1 + 0.065 * Math.sin(ts * n.freq + n.phase)));
+      const sr = Math.max(4, Math.round(r));
+      const sp = sprite(n.kind, sr, n.degree >= 5 || n.ai >= 3);
+      ctx.globalAlpha = focusAlpha;
+      ctx.drawImage(sp.canvas, x - sp.size / 2, y - sp.size / 2, sp.size, sp.size);
     }
     ctx.globalAlpha = 1;
   }
-
-  ctx.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#e4eefc';
-  const drawLabels = (list, opacity) => {
-    if (opacity <= 0.02) return;
-    ctx.globalAlpha = opacity;
+  // 生命感：仅重绘视口内枢纽节点的呼吸轨道环
+  ctx.lineWidth = 0.7;
+  for (const n of visibleList) {
+    if (!(n.degree >= 110 || (viewMode === 'ai' && n.ai >= 3))) continue;
+    const x = n.x * kk + ox, y = n.y * kk + oy;
+    if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+    const r = Math.max(2.2, n.r * sk);
+    ctx.strokeStyle = COLOR[n.kind];
+    ctx.globalAlpha = (focus && !focus.has(n)) ? 0.05 : (0.28 * (1 - focusAlpha) + 0.1 * focusAlpha);
+    ctx.beginPath(); ctx.arc(x, y, r + 5 + Math.sin(ts * 0.8 + n.phase) * 1.8, 0, Math.PI * 2); ctx.stroke();
+  }
+  const mark = selected || hover;
+  if (mark && mark.visible && mark !== focusNode) {
+    const x = mark.x * kk + ox, y = mark.y * kk + oy;
+    const r = Math.max(2.2, mark.r * sk * (1 + 0.065 * Math.sin(ts * mark.freq + mark.phase)));
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#e8f5ff'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(x, y, r + 4, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  if (focusAlpha > 0.02) {
+    ctx.font = '12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#e4eefc';
+    ctx.globalAlpha = focusAlpha;
     const placed = [];
-    for (const n of list) {
+    for (const n of focusLabels) {
+      if (!n.visible) continue;
       const x = n.x * kk + ox, y = n.y * kk + oy;
       if (x < 0 || x > W || y < 0 || y > H) continue;
-      const r = Math.max(2.2, n.r * sk);
-      const ty = y - r - 8;
+      const ty = y - Math.max(2.2, n.r * sk) - 8;
       let clash = false;
-      for (const p of placed) {
-        if (Math.abs(p.x - x) < 96 && Math.abs(p.y - ty) < 15) { clash = true; break; }
-      }
+      for (const p of placed) if (Math.abs(p.x - x) < 96 && Math.abs(p.y - ty) < 15) { clash = true; break; }
       if (clash) continue;
       placed.push({ x, y: ty });
       ctx.fillText(n.name.length > 18 ? n.name.slice(0, 18) + '…' : n.name, x, ty);
     }
     ctx.globalAlpha = 1;
-  };
-  drawLabels(baseLabels, 1 - focusAlpha);
-  drawLabels(focusLabels, focusAlpha);
+  }
 }
 
 let lastFrame = performance.now(), pendingHover = null, hoverDirty = false;
@@ -805,13 +833,18 @@ function frame(now) {
   if (focusDirty) rebuildFocus();
   tick(now, dt);
   draw(now);
-  if (dt > 22) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
-  if (slowFrames >= 10 && renderDpr > 1 && now - lastSwitch > 1200) {
+  const busy = alpha > 0.065 || dragNode || target || panning
+    || Math.abs(panV.x) > 0.02 || Math.abs(panV.y) > 0.02
+    || Math.abs(focusAlpha - (selected ? 1 : 0)) > 0.01
+    || (selected && focusGrow < 1) || ripples.length > 0 || staticDirty;
+  if (busy && dt > 22) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
+  if (busy && slowFrames >= 10 && renderDpr > 1 && now - lastSwitch > 1200) {
     const next = renderDpr > 1.5 ? 1.5 : 1;
     applyDpr(next); slowFrames = 0;
     if (next === 1) autoLow = true;
   }
-  requestAnimationFrame(frame);
+  if (busy) { idleTicks = 0; requestAnimationFrame(frame); }
+  else { idleTicks++; if (idleTicks >= 2) setTimeout(() => requestAnimationFrame(frame), 33); else requestAnimationFrame(frame); }
 }
 
 let dragNode = null, panning = false, moved = false, last = { x: 0, y: 0 }, panV = { x: 0, y: 0 };
@@ -947,21 +980,29 @@ document.querySelectorAll('#views button').forEach(btn => {
   };
 });
 
-const toggles = document.getElementById('toggles');
+const toggles = document.getElementById('toggles'), kindChips = {};
 for (const kind of ['person', 'project', 'topic']) {
   const el = document.createElement('div');
   el.className = 'chip on';
+  kindChips[kind] = el;
   el.innerHTML = '<span class="dot" style="background:' + COLOR[kind] + '"></span><label>' + kind + '</label>';
   el.onclick = () => { active[kind] = !active[kind]; el.classList.toggle('on', active[kind]); applyFilter(); };
   toggles.appendChild(el);
 }
+function syncSelfToggle() {
+  const btn = document.getElementById('selfToggle');
+  btn.classList.toggle('on', selfVisible);
+  btn.querySelector('label').textContent = selfVisible ? '隐藏「我」' : '显示「我」';
+}
 document.getElementById('selfToggle').onclick = function () {
   const prevAlpha = alpha;
   selfVisible = !selfVisible;
-  this.classList.toggle('on', selfVisible);
+  if (selfVisible && !active.person) { active.person = true; kindChips.person.classList.add('on'); }
+  syncSelfToggle();
   applyFilter();
   alpha = Math.min(alpha, prevAlpha);
 };
+syncSelfToggle();
 document.getElementById('minDeg').oninput = e => {
   minDeg = Number(e.target.value);
   document.getElementById('minDegVal').textContent = minDeg;
@@ -1060,7 +1101,24 @@ document.getElementById('exportModal').onclick = e => {
 document.getElementById('search').oninput = e => {
   const q = e.target.value.trim().toLowerCase();
   if (!q) return;
-  const hit = nodes.find(n => n.visible && n.name.toLowerCase().includes(q));
+  const self = byId.get('person:self');
+  if (!selfVisible && self && self.name.toLowerCase() === q
+      && (viewMode !== 'wechat' || (self.degree - self.ai) > 0)) {
+    selfVisible = true;
+    if (!active.person) { active.person = true; kindChips.person.classList.add('on'); }
+    syncSelfToggle(); applyFilter();
+    selected = self; showDetail(self); focusOn(self);
+    return;
+  }
+  let hit = nodes.find(n => n.visible && n.name.toLowerCase().includes(q));
+  if (!hit && !selfVisible) {
+    if (self && self.name.toLowerCase().includes(q) && (viewMode !== 'wechat' || (self.degree - self.ai) > 0)) {
+      selfVisible = true;
+      if (!active.person) { active.person = true; kindChips.person.classList.add('on'); }
+      syncSelfToggle(); applyFilter();
+      hit = self;
+    }
+  }
   if (hit) { selected = hit; showDetail(hit); focusOn(hit); }
 };
 applyFilter();
