@@ -1,0 +1,41 @@
+{
+  "type": "assertion",
+  "id": "asrt_event_315221b6",
+  "assertion_type": "event",
+  "text": "本人以前试过重装，效果未证实",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": null,
+  "valid_to": null,
+  "as_of": "2000-01-05",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "wechat",
+  "topics": [
+    "应用维护"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_e84f41f2ff",
+    "path": "records/thread/auto_ep_e84f41f2ff-7516650ed404.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_e3c7476d692a",
+      "path": "records/evidence/ev_e3c7476d692a-bff7d46efff2.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:device:b1",
+      "path": "records/block/entry-device-b1-8a78cd7cd684.json"
+    }
+  ]
+}

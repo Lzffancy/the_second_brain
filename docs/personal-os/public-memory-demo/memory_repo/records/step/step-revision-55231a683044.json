@@ -1,0 +1,25 @@
+{
+  "type": "step",
+  "id": "step:revision",
+  "ordinal": 2,
+  "at": "2000-01-02",
+  "label": "调整",
+  "value": "版本 B（结构调整措辞）",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "assertion": {
+    "type": "assertion",
+    "id": "asrt_decision_556b38fc",
+    "path": "records/assertion/asrt_decision_556b38fc-597efd6055fe.json"
+  },
+  "changes": [
+    {
+      "type": "change",
+      "id": "change:wording",
+      "path": "records/change/change-wording-6e0e5d3f5483.json"
+    }
+  ]
+}

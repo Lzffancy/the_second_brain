@@ -1,0 +1,25 @@
+{
+  "type": "block",
+  "id": "entry:device:b1",
+  "ordinal": 1,
+  "heading": "本人经历",
+  "body": "当时在腾空间，也提到以前重装过应用。",
+  "attribution": "my_statement",
+  "entry": {
+    "type": "entry",
+    "id": "entry:device",
+    "path": "records/entry/entry-device-b2a28e7e7471.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_event_33c79391",
+      "path": "records/assertion/asrt_event_33c79391-e73274b404d0.json"
+    },
+    {
+      "type": "assertion",
+      "id": "asrt_event_315221b6",
+      "path": "records/assertion/asrt_event_315221b6-2a278e201401.json"
+    }
+  ]
+}

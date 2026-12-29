@@ -1,0 +1,19 @@
+{
+  "type": "step",
+  "id": "step:confirmed",
+  "ordinal": 3,
+  "at": "2000-01-03",
+  "label": "定稿",
+  "value": "确认版本 B",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "assertion": {
+    "type": "assertion",
+    "id": "asrt_decision_57e8a34f",
+    "path": "records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json"
+  },
+  "changes": []
+}

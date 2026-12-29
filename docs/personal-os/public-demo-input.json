@@ -1,0 +1,121 @@
+{
+  "schema": "personal-os.replay.v1",
+  "publication": {
+    "kind": "real_source_paraphrase",
+    "source_selection": "本地已有 AI 对话和微信群样本的选段；发布文本均为转述，未使用逐字原文。",
+    "provenance_boundary": "公开文件只能核对到转述后的来源行，不能据此反向核对私人原文。",
+    "dates": "2000 年日期是构建用占位符；只表示各案例内部先后，不表示真实日历或跨案例间隔。",
+    "identifiers": "ID、会话名和说话人占位名均为发布版新值；不公开与私人快照的映射。",
+    "window_boundary": "original_window 指公开转述输入重新切出的窗口，不是私人记录的原始窗口。"
+  },
+  "conversations": [
+    {"id":"public-draft-start","source_type":"ai_chat","name":"AI 对话样本","title":"标题初选","messages":[
+      {"seq":0,"at":"2000-01-01T12:00:00Z","role":"user","text":"标题初稿先用一个带有彻底调整含义的词。"}
+    ]},
+    {"id":"public-draft-review","source_type":"ai_chat","name":"AI 对话样本","title":"标题修订与文风要求","messages":[
+      {"seq":0,"at":"2000-01-02T12:00:00Z","role":"user","text":"把标题里的词换成描述结构调整的说法。"},
+      {"seq":1,"at":"2000-01-02T12:01:00Z","role":"user","text":"这份说明稿用客观的陈述句来写，不用宣传式小标题。"},
+      {"seq":2,"at":"2000-01-03T12:00:00Z","role":"user","text":"确认使用修改后的标题作为定稿。"}
+    ]},
+    {"id":"public-theory","source_type":"ai_chat","name":"AI 对话样本","title":"组织与软件结构","messages":[
+      {"seq":0,"at":"2000-01-04T12:00:00Z","role":"user","text":"有没有理论讨论团队的组织方式会怎样影响软件结构？"},
+      {"seq":1,"at":"2000-01-04T12:01:00Z","role":"assistant","text":"有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。"},
+      {"seq":2,"at":"2000-01-04T12:02:00Z","role":"user","text":"我的看法是双向的：团队协作方式和技术设计会彼此影响。"}
+    ]},
+    {"id":"public-storage","source_type":"group","name":"群聊样本·设备","messages":[
+      {"id":1,"at":"2000-01-05T12:00:00Z","role":"user","text":"我那时也在腾出手机里的存储空间。"},
+      {"id":2,"at":"2000-01-05T12:01:00Z","role":"contact","sender":"设备讨论成员","text":"可以试试重新安装应用，而不是继续逐项清理。"},
+      {"id":3,"at":"2000-01-05T12:02:00Z","role":"user","text":"我以前在一款通信软件上也试过重装。"}
+    ]},
+    {"id":"public-feedback","source_type":"group","name":"群聊样本·界面反馈","messages":[
+      {"id":4,"at":"2000-01-06T12:00:00Z","role":"user","text":"我在讨论里邀请成员为这个页面提供支持。"},
+      {"id":5,"at":"2000-01-06T12:01:00Z","role":"contact","sender":"界面反馈成员甲","text":"有成员注意到页面展示的计数有不符合预期的变化。"},
+      {"id":6,"at":"2000-01-06T12:02:00Z","role":"contact","sender":"界面反馈成员乙","text":"另一位成员疑惑为什么访问者能编辑页面上的图片。"}
+    ]}
+  ],
+  "candidates":[
+    {"anchor":"brain:public-draft-start#0","output":{"threads":[
+      {"title":"标题初选","thread_kind":"thought","topics":["标题措辞"],"spans":[{"start":"m0","end":"m0"}],"assertions":[
+        {"assertion_type":"decision","text":"标题初版使用较强措辞","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["标题措辞"],"evidence":[{"m":"m0","quote":"标题初稿先用一个带有彻底调整含义的词。"}]}
+      ]}
+    ]}},
+    {"anchor":"brain:public-draft-review#0","output":{"threads":[
+      {"title":"标题修订与确认","thread_kind":"thought","topics":["标题措辞","内容定稿"],"spans":[{"start":"m0","end":"m2"}],"assertions":[
+        {"assertion_type":"decision","text":"换成描述结构调整的措辞","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["标题措辞"],"evidence":[{"m":"m0","quote":"把标题里的词换成描述结构调整的说法。"}]},
+        {"assertion_type":"decision","text":"确认修订版作为定稿","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["标题措辞","内容定稿"],"evidence":[{"m":"m2","quote":"确认使用修改后的标题作为定稿。"}]}
+      ]},
+      {"title":"这份说明稿的用语要求","thread_kind":"thought","topics":["写作偏好"],"spans":[{"start":"m1","end":"m1"}],"assertions":[
+        {"assertion_type":"preference","text":"这份稿件用客观陈述，不用宣传式标题","epistemic":"self_stated","adoption_level":"endorsed","topics":["写作偏好"],"evidence":[{"m":"m1","quote":"这份说明稿用客观的陈述句来写，不用宣传式小标题。"}]}
+      ]}
+    ]}},
+    {"anchor":"brain:public-theory#0","output":{"threads":[
+      {"title":"组织与软件结构的关系","thread_kind":"thought","topics":["组织设计","软件结构"],"spans":[{"start":"m0","end":"m2"}],"assertions":[
+        {"assertion_type":"question","text":"询问组织方式影响软件结构的理论","epistemic":"self_stated","adoption_level":"endorsed","topics":["组织设计"],"evidence":[{"m":"m0","quote":"有没有理论讨论团队的组织方式会怎样影响软件结构？"}]},
+        {"assertion_type":"claim","text":"本人认为两者可相互影响","epistemic":"self_stated","adoption_level":"endorsed","topics":["组织设计","软件结构"],"evidence":[{"m":"m2","quote":"我的看法是双向的：团队协作方式和技术设计会彼此影响。"}],"informed_by":["m1"]}
+      ]}
+    ]}},
+    {"anchor":"wechat:1","output":{"threads":[
+      {"title":"清理设备空间","thread_kind":"thought","topics":["设备存储","应用维护"],"spans":[{"start":"m0","end":"m2"}],"assertions":[
+        {"assertion_type":"event","text":"本人当时在清理手机空间","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["设备存储"],"evidence":[{"m":"m0","quote":"我那时也在腾出手机里的存储空间。"}]},
+        {"assertion_type":"event","text":"本人以前试过重装，效果未证实","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["应用维护"],"evidence":[{"m":"m2","quote":"我以前在一款通信软件上也试过重装。"}]}
+      ],"branches":[
+        {"title":"成员建议换一种处理方式","branch_type":"elaboration","owner":"other","summary":"建议试试重装应用","relation_to_main":"补充设备清理方法","spans":[{"start":"m1","end":"m1"}],"evidence":[{"m":"m1","quote":"可以试试重新安装应用，而不是继续逐项清理。"}]}
+      ]}
+    ]}},
+    {"anchor":"wechat:4","output":{"threads":[
+      {"title":"群聊中的页面反馈","thread_kind":"thought","topics":["界面反馈","访问者操作"],"spans":[{"start":"m0","end":"m2"}],"assertions":[
+        {"assertion_type":"event","text":"本人在群聊邀请成员支持","epistemic":"self_stated","adoption_level":"endorsed","status":"occurred","topics":["界面反馈"],"evidence":[{"m":"m0","quote":"我在讨论里邀请成员为这个页面提供支持。"}]}
+      ],"branches":[
+        {"title":"成员反馈计数疑问","branch_type":"elaboration","owner":"other","summary":"计数变化不符合预期","relation_to_main":"群内反馈","spans":[{"start":"m1","end":"m1"}],"evidence":[{"m":"m1","quote":"有成员注意到页面展示的计数有不符合预期的变化。"}]},
+        {"title":"成员反馈图片编辑疑问","branch_type":"elaboration","owner":"other","summary":"访问者可以操作页面图片","relation_to_main":"群内反馈","spans":[{"start":"m2","end":"m2"}],"evidence":[{"m":"m2","quote":"另一位成员疑惑为什么访问者能编辑页面上的图片。"}]}
+      ]}
+    ]}}
+  ],
+  "bindings":{
+    "draft":{"anchor":"brain:public-draft-start#0","kind":"assertion","index":0},
+    "revise":{"anchor":"brain:public-draft-review#0","kind":"assertion","index":0},
+    "final":{"anchor":"brain:public-draft-review#0","kind":"assertion","index":1},
+    "theory":{"anchor":"brain:public-theory#0","kind":"reference","index":0},
+    "view":{"anchor":"brain:public-theory#0","kind":"assertion","index":1},
+    "clean":{"anchor":"wechat:1","kind":"assertion","index":0},
+    "reinstall":{"anchor":"wechat:1","kind":"assertion","index":1},
+    "device-advice":{"anchor":"wechat:1","kind":"branch","index":0},
+    "feedback-request":{"anchor":"wechat:4","kind":"assertion","index":0},
+    "counter":{"anchor":"wechat:4","kind":"branch","index":0},
+    "image":{"anchor":"wechat:4","kind":"branch","index":1}
+  },
+  "curation":{
+    "entries":[
+      {"id":"entry:wording","kind":"timeline","title":"一份稿件的标题怎么确定","summary":"先选较强措辞，再调整，最后确认修改版。没有记录改词原因。","dataset":"public_paraphrase","views":["Evolution"],"blocks":[
+        {"heading":"初选","body":"初版措辞较强。","attribution":"my_decision","citations":[{"kind":"assertion","id":"@draft"}]},
+        {"heading":"调整","body":"换为描述结构调整的措辞。","attribution":"my_decision","citations":[{"kind":"assertion","id":"@revise"}]},
+        {"heading":"定稿","body":"确认使用修改后标题。","attribution":"my_decision","citations":[{"kind":"assertion","id":"@final"}]}
+      ]},
+      {"id":"entry:theory","kind":"note","title":"AI 解释与本人看法分开记","summary":"AI 补充理论背景；本人另外表达双向影响的看法。","dataset":"public_paraphrase","views":["Knowledge"],"blocks":[
+        {"heading":"AI 参考","body":"系统边界可能映射组织沟通边界。","attribution":"ai_reference","citations":[{"kind":"reference","id":"@theory"}]},
+        {"heading":"本人观点","body":"组织方式和软件结构可相互影响。","attribution":"my_statement","citations":[{"kind":"assertion","id":"@view"}]}
+      ]},
+      {"id":"entry:device","kind":"event","title":"一次群聊里的设备清理讨论","summary":"记录当时在做什么、其他人建议什么、本人过去试过什么。不判断效果。","dataset":"public_paraphrase","views":["Memory"],"blocks":[
+        {"heading":"本人经历","body":"当时在腾空间，也提到以前重装过应用。","attribution":"my_statement","citations":[{"kind":"assertion","id":"@clean"},{"kind":"assertion","id":"@reinstall"}]},
+        {"heading":"他人建议","body":"成员提议用重装代替逐项清理。","attribution":"other_statement","citations":[{"kind":"branch","id":"@device-advice"}]}
+      ]},
+      {"id":"entry:feedback","kind":"event","title":"一次群聊里的界面反馈","summary":"本人邀请支持，成员提出两个疑问；不能据此确认问题复现或修复。","dataset":"public_paraphrase","views":["Memory"],"blocks":[
+        {"heading":"发起讨论","body":"本人邀请成员支持。","attribution":"my_statement","citations":[{"kind":"assertion","id":"@feedback-request"}]},
+        {"heading":"两条反馈","body":"分别涉及计数和图片编辑。","attribution":"other_statement","citations":[{"kind":"branch","id":"@counter"},{"kind":"branch","id":"@image"}]}
+      ]}
+    ],
+    "profile_states":[
+      {"id":"state:draft-style","subject_id":"person:self","attribute":"写作偏好","value":"客观陈述，避免宣传式标题","scope":"当次说明稿","observed_at":"2000-01-02","note":"只适用于该稿，不推断长期风格。日期为演示占位。","basis_id":"brain:public-draft-review#1","quote":"这份说明稿用客观的陈述句来写，不用宣传式小标题。"}
+    ],
+    "evolution":{
+      "steps":[
+        {"id":"step:draft","entry_id":"entry:wording","ordinal":1,"at":"2000-01-01","label":"初选","value":"版本 A（较强措辞）","assertion_id":"@draft"},
+        {"id":"step:revision","entry_id":"entry:wording","ordinal":2,"at":"2000-01-02","label":"调整","value":"版本 B（结构调整措辞）","assertion_id":"@revise"},
+        {"id":"step:confirmed","entry_id":"entry:wording","ordinal":3,"at":"2000-01-03","label":"定稿","value":"确认版本 B","assertion_id":"@final"}
+      ],
+      "changes":[
+        {"id":"change:wording","entry_id":"entry:wording","subject":"说明稿标题","aspect":"标题措辞","from_step_id":"step:draft","to_step_id":"step:revision","at":"2000-01-02","reason":"未说明","basis_assertion_id":"@revise"}
+      ]
+    }
+  }
+}

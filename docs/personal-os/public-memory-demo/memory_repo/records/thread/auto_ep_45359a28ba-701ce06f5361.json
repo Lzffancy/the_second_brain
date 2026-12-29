@@ -1,0 +1,95 @@
+{
+  "type": "thread",
+  "id": "auto_ep_45359a28ba",
+  "thread_id": "auto_ep_45359a28ba",
+  "source_type": "ai_chat",
+  "session_id": "public-theory",
+  "source_name": "AI 对话样本",
+  "title": "组织与软件结构的关系",
+  "date": "2000-01-04",
+  "assertion_count": 2,
+  "evidence_count": 2,
+  "branch_count": 0,
+  "confidence": "medium",
+  "time_confidence": "inferred",
+  "thread_kind": "thought",
+  "dataset": "ai",
+  "spans": [
+    {
+      "start_ref": {
+        "type": "message",
+        "id": "brain:public-theory#0",
+        "path": "sources/ai/0001.jsonl",
+        "line": 5
+      },
+      "end_ref": {
+        "type": "message",
+        "id": "brain:public-theory#2",
+        "path": "sources/ai/0001.jsonl",
+        "line": 7
+      },
+      "start": "2000-01-04T12:00:00+00:00",
+      "end": "2000-01-04T12:02:00+00:00"
+    }
+  ],
+  "origin_window_id": "ai_be7e998c16_w1",
+  "window_resolution": "original_window",
+  "window": {
+    "type": "window",
+    "id": "ai_be7e998c16_w1",
+    "path": "windows/ai/0001.jsonl",
+    "line": 3
+  },
+  "topic_refs": [
+    {
+      "type": "entity",
+      "id": "topic_a9ad0ef1ddb7",
+      "path": "records/entity/topic_a9ad0ef1ddb7-3d2fbca073ee.json"
+    },
+    {
+      "type": "entity",
+      "id": "topic_e14e0ed33cd2",
+      "path": "records/entity/topic_e14e0ed33cd2-d5ddd579ab98.json"
+    }
+  ],
+  "project_refs": [],
+  "person_refs": [
+    {
+      "type": "entity",
+      "id": "person:self",
+      "path": "records/entity/person-self-6173fec103d5.json"
+    }
+  ],
+  "assertion_refs": [
+    {
+      "type": "assertion",
+      "id": "asrt_claim_b394c2ff",
+      "path": "records/assertion/asrt_claim_b394c2ff-2077df269ab0.json"
+    },
+    {
+      "type": "assertion",
+      "id": "asrt_question_517a0f82",
+      "path": "records/assertion/asrt_question_517a0f82-78728ac758b0.json"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_bccda7911a40",
+      "path": "records/evidence/ev_bccda7911a40-274bad755133.json"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_bfe2b897d553",
+      "path": "records/evidence/ev_bfe2b897d553-993d9cec1fc9.json"
+    }
+  ],
+  "reference_refs": [
+    {
+      "type": "reference",
+      "id": "ref_e92ff5c06480",
+      "path": "records/reference/ref_e92ff5c06480-3645a2c747dd.json"
+    }
+  ],
+  "branch_refs": []
+}

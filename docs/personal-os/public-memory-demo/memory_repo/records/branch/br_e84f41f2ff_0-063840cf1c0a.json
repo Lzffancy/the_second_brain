@@ -1,0 +1,40 @@
+{
+  "type": "branch",
+  "id": "br_e84f41f2ff_0",
+  "title": "成员建议换一种处理方式",
+  "branch_type": "elaboration",
+  "owner": "other",
+  "summary": "建议试试重装应用",
+  "relation_to_main": "补充设备清理方法",
+  "dataset": "wechat",
+  "spans": [
+    {
+      "start_ref": {
+        "type": "message",
+        "id": "wechat:2",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 5
+      },
+      "end_ref": {
+        "type": "message",
+        "id": "wechat:2",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 5
+      },
+      "start": "2000-01-05T12:01:00+00:00",
+      "end": "2000-01-05T12:01:00+00:00"
+    }
+  ],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_e84f41f2ff",
+    "path": "records/thread/auto_ep_e84f41f2ff-7516650ed404.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_2db4258ef4b0",
+      "path": "records/evidence/ev_2db4258ef4b0-583c24748a8e.json"
+    }
+  ]
+}

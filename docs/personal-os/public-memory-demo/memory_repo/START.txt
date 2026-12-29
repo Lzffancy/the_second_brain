@@ -1,0 +1,32 @@
+Personal OS · 本地记忆目录 / schema 1
+
+这不是问答服务。不需要安装程序、打开数据库或提交问句。
+本目录源于真实对话样本，全部来源文本均为转述。日期和身份占位见下方说明。
+
+阅读入口（从本目录起算）
+  indexes/entities.jsonl       按名字、别名、类型和已记录的关联找对象
+  indexes/memory.jsonl         事件和互动
+  indexes/knowledge.jsonl      知识条目；注意每一块的来源归属
+  indexes/profile.jsonl        有观察日期和确认限制的状态
+  indexes/evolution.jsonl      变化和前后版本
+  indexes/relationships.jsonl  发言线索；显示名不代表身份或长期关系
+
+每个 target、source_ref 等引用都是 {type,id,path[,line]}。
+  path 是相对本目录的实际文件。line 是 JSONL 的 1 起始物理行号；没有 line 就打开整份 JSON。
+  读取后核对 type/id。快照内路径和行号可直达；跨快照用 type/id，不沿用行号。
+  indexes/ 是导航，records/ 是结构化正文，windows/ 是公开消息切片，sources/ 只保存转述。
+  window_resolution 的 verified_containing_demo_window 表示已核对片段和引文都在这个 Demo 窗口内，
+  不表示它是原始抽取窗口。origin_window_id 保留旧出处。
+  report.json 给出实际记录和入口数量。没有语义记录不代表没有原文。
+
+核对一次变化：
+  1. 从 evolution.jsonl 找到相应 change，沿 from_step/to_step → assertion → evidence_refs → source_ref 读公开转述。
+  2. 也可从 entities.jsonl 找主题，沿 topic_of_assertion → evolution_steps → changes 进入。
+  3. 先后变化不能证明原因。区分本人原话、他人发言和 AI 解释。
+
+公开版本边界
+  本地已有 AI 对话和微信群样本的选段；发布文本均为转述，未使用逐字原文。
+  公开文件只能核对到转述后的来源行，不能据此反向核对私人原文。
+  2000 年日期是构建用占位符；只表示各案例内部先后，不表示真实日历或跨案例间隔。
+  ID、会话名和说话人占位名均为发布版新值；不公开与私人快照的映射。
+  original_window 指公开转述输入重新切出的窗口，不是私人记录的原始窗口。

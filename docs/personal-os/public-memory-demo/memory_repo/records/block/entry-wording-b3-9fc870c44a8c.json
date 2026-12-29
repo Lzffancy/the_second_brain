@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:wording:b3",
+  "ordinal": 3,
+  "heading": "定稿",
+  "body": "确认使用修改后标题。",
+  "attribution": "my_decision",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_decision_57e8a34f",
+      "path": "records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json"
+    }
+  ]
+}

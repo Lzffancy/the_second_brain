@@ -1,0 +1,35 @@
+{
+  "type": "assertion",
+  "id": "asrt_preference_5baf64f9",
+  "assertion_type": "preference",
+  "text": "这份稿件用客观陈述，不用宣传式标题",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "current",
+  "event_time": null,
+  "valid_from": "2000-01-02",
+  "valid_to": null,
+  "as_of": "2000-01-02",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "写作偏好"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_9ed082640d",
+    "path": "records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_231925f6c648",
+      "path": "records/evidence/ev_231925f6c648-ba68d6c189a2.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": []
+}

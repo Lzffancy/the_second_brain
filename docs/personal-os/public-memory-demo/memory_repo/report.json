@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source": "public-demo-input.json",
+  "record_counts": {
+    "assertion": 9,
+    "block": 9,
+    "branch": 3,
+    "change": 1,
+    "entity": 10,
+    "entry": 4,
+    "evidence": 12,
+    "message": 13,
+    "observation": 3,
+    "reference": 1,
+    "state": 1,
+    "step": 3,
+    "thread": 6,
+    "window": 5
+  },
+  "messages_by_dataset": {
+    "ai": 7,
+    "wechat": 6
+  },
+  "windows_by_dataset": {
+    "ai": 3,
+    "wechat": 2
+  },
+  "window_resolution": {
+    "original_window": 6
+  },
+  "views": {
+    "Memory": 2,
+    "Knowledge": 1,
+    "Profile": 1,
+    "Evolution": 2,
+    "Relationships": 3
+  },
+  "verified_pointers": 235,
+  "broken_pointers": 0,
+  "coverage_note": "从真实本地记录选取主题和来源关系，再以人工转述候选离线回放；不展示私人原文，不评估模型抽取。",
+  "publication": {
+    "kind": "real_source_paraphrase",
+    "source_selection": "本地已有 AI 对话和微信群样本的选段；发布文本均为转述，未使用逐字原文。",
+    "provenance_boundary": "公开文件只能核对到转述后的来源行，不能据此反向核对私人原文。",
+    "dates": "2000 年日期是构建用占位符；只表示各案例内部先后，不表示真实日历或跨案例间隔。",
+    "identifiers": "ID、会话名和说话人占位名均为发布版新值；不公开与私人快照的映射。",
+    "window_boundary": "original_window 指公开转述输入重新切出的窗口，不是私人记录的原始窗口。"
+  }
+}

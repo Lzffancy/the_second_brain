@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_0768cfa8e03e",
+  "source_ref": {
+    "type": "message",
+    "id": "wechat:4",
+    "path": "sources/wechat/0001.jsonl",
+    "line": 1
+  },
+  "speaker": "self",
+  "time": "2000-01-06T12:00:00+00:00",
+  "quote": "我在讨论里邀请成员为这个页面提供支持。",
+  "dataset": "wechat",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_6e0fae77c6",
+    "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+  },
+  "quote_kind": "paraphrase"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "assertion",
+  "id": "asrt_question_517a0f82",
+  "assertion_type": "question",
+  "text": "询问组织方式影响软件结构的理论",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "current",
+  "event_time": null,
+  "valid_from": null,
+  "valid_to": null,
+  "as_of": "2000-01-04",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "组织设计"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_45359a28ba",
+    "path": "records/thread/auto_ep_45359a28ba-701ce06f5361.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_bccda7911a40",
+      "path": "records/evidence/ev_bccda7911a40-274bad755133.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": []
+}

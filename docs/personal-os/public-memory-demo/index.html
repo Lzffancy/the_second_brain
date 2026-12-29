@@ -1,0 +1,2255 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Personal OS · 真实样本脱敏演示</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#1b3028;font:16px/1.66 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:24px clamp(14px,4vw,40px) 64px}a{color:#185440;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid #1e5c78;outline-offset:3px}h1,h2,h3{line-height:1.25}h1{font-size:clamp(29px,5vw,46px);margin:.35em 0}h2{font-size:23px}h3{font-size:17px;margin:0}.label,.muted,.files{color:#4b6258}.label{font-size:13px;font-weight:700}.summary{padding:14px 16px;border-left:4px solid #3d7563;background:#e2eee6}.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:10px;margin:18px 0}.metric,.card{background:#fff;border:1px solid #cad9d0;border-radius:9px;padding:12px 14px}.metric strong{display:block;font-size:22px}.nav{display:flex;flex-wrap:wrap;gap:8px 16px}.card{margin:8px 0;scroll-margin-top:14px;overflow-wrap:anywhere}.card:target{outline:2px solid #28644e;outline-offset:1px}.grid .card{margin:0}.files,details{font-size:14px}.files{margin:6px 0}.card p{margin:6px 0}.records{display:grid;gap:5px}.trace{margin:12px 0}.trace ul,.card ul{margin:7px 0;padding-left:20px}.compact ul{margin-bottom:0}.trace{padding:14px 18px}.trace h2{margin:0 0 6px}summary{cursor:pointer}pre{padding:10px;border-radius:6px;background:#eff4f0;color:#203b31;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}.break{margin:28px 0 12px}.record-index{padding-top:2px}footer{margin-top:28px;color:#4b6258;font-size:14px}
+</style></head><body><main>
+<nav class="nav" aria-label="页面导航"><a href="../README.md">项目材料</a><a href="#views">五维索引</a><a href="#entities">实体索引</a><a href="memory_repo/START.txt">Agent 阅读入口</a><a href="memory_repo/report.json">验证报告</a></nav>
+<p class="label">Personal OS / 真实源选段</p><h1>从一条记忆，读回它的出处</h1>
+<p class="summary">本页使用既有真实 AI 对话和微信群记录的选段。文本均已改写，人物、会话和 ID 是发布占位，日期不是真实日期。公开版可逐层核对到转述文本，不能核对私人原文。不运行模型。</p>
+<div class="metrics"><div class="metric"><strong>7</strong>AI 对话消息</div><div class="metric"><strong>6</strong>微信群消息</div><div class="metric"><strong>10</strong>实体</div><div class="metric"><strong>235</strong>已核对的文件引用</div></div>
+<section class="trace card"><h2>演示一问：标题是怎么定下来的？</h2><p>先选较强措辞，后来改为描述结构调整的措辞，最后确认定稿。没有材料说明改词原因。</p>
+<p>路径一：从 Evolution 的 <a href="#row-9f06c50cf092caf1">标题措辞变化</a> 进入，沿步骤读断言和出处。</p>
+<p>路径二：从实体「标题措辞」关联的断言进入，沿步骤回到同一个变化。</p><ul><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li><li>assertion · <a href="#row-a3bae9bb67612138">标题初版使用较强措辞</a></li></ul></section>
+<h2 class="break" id="views">五维索引</h2><div class="grid"><section class="card compact" id="view-memory"><h3>Memory · 2</h3><p class="files"><a href="memory_repo/indexes/memory.jsonl">打开索引文件</a></p><ul><li><a href="#row-faf519a53ed24e48">一次群聊里的设备清理讨论</a></li><li><a href="#row-d3d72b9947f7a17e">一次群聊里的界面反馈</a></li></ul></section><section class="card compact" id="view-knowledge"><h3>Knowledge · 1</h3><p class="files"><a href="memory_repo/indexes/knowledge.jsonl">打开索引文件</a></p><ul><li><a href="#row-aae2c9accb67b08d">AI 解释与本人看法分开记</a></li></ul></section><section class="card compact" id="view-profile"><h3>Profile · 1</h3><p class="files"><a href="memory_repo/indexes/profile.jsonl">打开索引文件</a></p><ul><li><a href="#row-0698c294a8aafa31">写作偏好</a></li></ul></section><section class="card compact" id="view-evolution"><h3>Evolution · 2</h3><p class="files"><a href="memory_repo/indexes/evolution.jsonl">打开索引文件</a></p><ul><li><a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li><a href="#row-9f06c50cf092caf1">说明稿标题 / 标题措辞</a></li></ul></section><section class="card compact" id="view-relationships"><h3>Relationships · 3</h3><p class="files"><a href="memory_repo/indexes/relationships.jsonl">打开索引文件</a></p><ul><li><a href="#row-3b6f3c0fa51508b9">设备讨论成员</a></li><li><a href="#row-ab46719e68967786">界面反馈成员甲</a></li><li><a href="#row-adafa6f749707d51">界面反馈成员乙</a></li></ul></section></div>
+<h2 class="break" id="entities">实体索引</h2><p class="files"><a href="memory_repo/indexes/entities.jsonl">打开实际实体索引文件</a></p><div class="grid"><section class="card compact"><h3><a href="#row-38489fd7d0f52637">我</a></h3><p class="files">person</p></section><section class="card compact"><h3><a href="#row-257c18bc76240385">内容定稿</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li></ul></section><section class="card compact"><h3><a href="#row-ec02a57205592960">写作偏好</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-3236c8e40bd4d202">这份稿件用客观陈述，不用宣传式标题</a></li></ul></section><section class="card compact"><h3><a href="#row-1c70728ba4a3bf5e">应用维护</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-119b530b813b3637">本人以前试过重装，效果未证实</a></li></ul></section><section class="card compact"><h3><a href="#row-2d337b3fe4ed9c5a">标题措辞</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li><li>assertion · <a href="#row-a3bae9bb67612138">标题初版使用较强措辞</a></li></ul></section><section class="card compact"><h3><a href="#row-b1dc47bf9ee7a31f">界面反馈</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-55dcfcb452a1d72e">本人在群聊邀请成员支持</a></li></ul></section><section class="card compact"><h3><a href="#row-2c399102dc4ab9ba">组织设计</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-eeed12d34b5cab04">本人认为两者可相互影响</a></li><li>assertion · <a href="#row-a03bbea781235890">询问组织方式影响软件结构的理论</a></li></ul></section><section class="card compact"><h3><a href="#row-00e814d11f3a5852">设备存储</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-5aaa487e1424bfb4">本人当时在清理手机空间</a></li></ul></section><section class="card compact"><h3><a href="#row-595a79107a0abab6">访问者操作</a></h3><p class="files">topic</p></section><section class="card compact"><h3><a href="#row-e8739133ec9a36cb">软件结构</a></h3><p class="files">topic</p><ul><li>assertion · <a href="#row-eeed12d34b5cab04">本人认为两者可相互影响</a></li></ul></section></div>
+<h2 class="break">公开记录</h2><p class="muted">每个卡片来自同一份随仓库提供的 JSON 或 JSONL。链接可跳转实际记录；文件名后的数字是 JSONL 物理行号。</p><div class="records"><section><h3 class="break">assertion · 9</h3><article class="card" id="row-eeed12d34b5cab04"><h3>本人认为两者可相互影响</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_claim_b394c2ff-2077df269ab0.json">records/assertion/asrt_claim_b394c2ff-2077df269ab0.json</a></p><ul><li>reference · <a href="#row-a08fd14139b3cdce">有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</a></li><li>thread · <a href="#row-82c909c70ca3b121">组织与软件结构的关系</a></li><li>evidence · <a href="#row-a26a4e0d2f235056">我的看法是双向的：团队协作方式和技术设计会彼此影响。</a></li><li>block · <a href="#row-b39a585dea32daf4">entry:theory:b2</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_claim_b394c2ff&quot;,
+  &quot;assertion_type&quot;: &quot;claim&quot;,
+  &quot;text&quot;: &quot;本人认为两者可相互影响&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: &quot;2000-01-04&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-04&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;组织设计&quot;,
+    &quot;软件结构&quot;
+  ],
+  &quot;informed_by&quot;: [
+    {
+      &quot;type&quot;: &quot;reference&quot;,
+      &quot;id&quot;: &quot;ref_e92ff5c06480&quot;,
+      &quot;path&quot;: &quot;records/reference/ref_e92ff5c06480-3645a2c747dd.json&quot;
+    }
+  ],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_45359a28ba-701ce06f5361.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_bfe2b897d553&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_bfe2b897d553-993d9cec1fc9.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:theory:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-theory-b2-668ee871bd40.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-4c3d35058ac95144"><h3>换成描述结构调整的措辞</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_decision_556b38fc-597efd6055fe.json">records/assertion/asrt_decision_556b38fc-597efd6055fe.json</a></p><ul><li>thread · <a href="#row-e1a09aa2f8457db2">标题修订与确认</a></li><li>evidence · <a href="#row-74f068c8f20f106b">把标题里的词换成描述结构调整的说法。</a></li><li>step · <a href="#row-ad91b59102ca415f">调整</a></li><li>block · <a href="#row-62da5b8db0580545">entry:wording:b2</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_decision_556b38fc&quot;,
+  &quot;assertion_type&quot;: &quot;decision&quot;,
+  &quot;text&quot;: &quot;换成描述结构调整的措辞&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: &quot;2000-01-02&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-02&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;标题措辞&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_2a0724e401&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_603c9d24f181&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_603c9d24f181-2495b1f2359d.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [
+    {
+      &quot;type&quot;: &quot;step&quot;,
+      &quot;id&quot;: &quot;step:revision&quot;,
+      &quot;path&quot;: &quot;records/step/step-revision-55231a683044.json&quot;
+    }
+  ],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b2-3dc85daf8fec.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-c8b86bff47b93f7b"><h3>确认修订版作为定稿</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json">records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json</a></p><ul><li>thread · <a href="#row-e1a09aa2f8457db2">标题修订与确认</a></li><li>evidence · <a href="#row-cbc5ee1f3e207354">确认使用修改后的标题作为定稿。</a></li><li>step · <a href="#row-f27921f9f52704de">定稿</a></li><li>block · <a href="#row-3c37e185c6daf2ef">entry:wording:b3</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_decision_57e8a34f&quot;,
+  &quot;assertion_type&quot;: &quot;decision&quot;,
+  &quot;text&quot;: &quot;确认修订版作为定稿&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: &quot;2000-01-02&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-02&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;标题措辞&quot;,
+    &quot;内容定稿&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_2a0724e401&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_f1d6879fc90c&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_f1d6879fc90c-5bfa9efa44cb.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [
+    {
+      &quot;type&quot;: &quot;step&quot;,
+      &quot;id&quot;: &quot;step:confirmed&quot;,
+      &quot;path&quot;: &quot;records/step/step-confirmed-034135f464df.json&quot;
+    }
+  ],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b3&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b3-9fc870c44a8c.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-a3bae9bb67612138"><h3>标题初版使用较强措辞</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json">records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json</a></p><ul><li>thread · <a href="#row-61ae20261089a300">标题初选</a></li><li>evidence · <a href="#row-e388c9d5d5b106f2">标题初稿先用一个带有彻底调整含义的词。</a></li><li>step · <a href="#row-5a75b8452a170647">初选</a></li><li>block · <a href="#row-7a8fe045f4cf897e">entry:wording:b1</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_decision_61537b94&quot;,
+  &quot;assertion_type&quot;: &quot;decision&quot;,
+  &quot;text&quot;: &quot;标题初版使用较强措辞&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: &quot;2000-01-01&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-01&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;标题措辞&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_36711c0bfa&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_36711c0bfa-e0efdb21f670.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_48ba4ad441d8&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [
+    {
+      &quot;type&quot;: &quot;step&quot;,
+      &quot;id&quot;: &quot;step:draft&quot;,
+      &quot;path&quot;: &quot;records/step/step-draft-1a0e52bd2762.json&quot;
+    }
+  ],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b1-5e3f611c85ed.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-119b530b813b3637"><h3>本人以前试过重装，效果未证实</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_event_315221b6-2a278e201401.json">records/assertion/asrt_event_315221b6-2a278e201401.json</a></p><ul><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li><li>evidence · <a href="#row-99557c2b0574e450">我以前在一款通信软件上也试过重装。</a></li><li>block · <a href="#row-91e7518274dd7c76">entry:device:b1</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_event_315221b6&quot;,
+  &quot;assertion_type&quot;: &quot;event&quot;,
+  &quot;text&quot;: &quot;本人以前试过重装，效果未证实&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: null,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-05&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;topics&quot;: [
+    &quot;应用维护&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_e3c7476d692a&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_e3c7476d692a-bff7d46efff2.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:device:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-device-b1-8a78cd7cd684.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-5aaa487e1424bfb4"><h3>本人当时在清理手机空间</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_event_33c79391-e73274b404d0.json">records/assertion/asrt_event_33c79391-e73274b404d0.json</a></p><ul><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li><li>evidence · <a href="#row-a7edffb4d1d9d649">我那时也在腾出手机里的存储空间。</a></li><li>block · <a href="#row-91e7518274dd7c76">entry:device:b1</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_event_33c79391&quot;,
+  &quot;assertion_type&quot;: &quot;event&quot;,
+  &quot;text&quot;: &quot;本人当时在清理手机空间&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: null,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-05&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;topics&quot;: [
+    &quot;设备存储&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_611d0e5fa9e3&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:device:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-device-b1-8a78cd7cd684.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-55dcfcb452a1d72e"><h3>本人在群聊邀请成员支持</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_event_360da4b6-5e17121ae28c.json">records/assertion/asrt_event_360da4b6-5e17121ae28c.json</a></p><ul><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li><li>evidence · <a href="#row-426b48c135e26424">我在讨论里邀请成员为这个页面提供支持。</a></li><li>block · <a href="#row-9b6790c19ded7b49">entry:feedback:b1</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_event_360da4b6&quot;,
+  &quot;assertion_type&quot;: &quot;event&quot;,
+  &quot;text&quot;: &quot;本人在群聊邀请成员支持&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;occurred&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: null,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-06&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;topics&quot;: [
+    &quot;界面反馈&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_0768cfa8e03e&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_0768cfa8e03e-0cdc58942a7d.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:feedback:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-feedback-b1-c9aa15fe4792.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-3236c8e40bd4d202"><h3>这份稿件用客观陈述，不用宣传式标题</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_preference_5baf64f9-965c79c69d37.json">records/assertion/asrt_preference_5baf64f9-965c79c69d37.json</a></p><ul><li>thread · <a href="#row-58105b8e827a0e90">这份说明稿的用语要求</a></li><li>evidence · <a href="#row-099bc59930dee322">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_preference_5baf64f9&quot;,
+  &quot;assertion_type&quot;: &quot;preference&quot;,
+  &quot;text&quot;: &quot;这份稿件用客观陈述，不用宣传式标题&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: &quot;2000-01-02&quot;,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-02&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;写作偏好&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_9ed082640d&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_231925f6c648&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_231925f6c648-ba68d6c189a2.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: []
+}</pre></details></article><article class="card" id="row-a03bbea781235890"><h3>询问组织方式影响软件结构的理论</h3><p class="files">assertion · <a href="memory_repo/records/assertion/asrt_question_517a0f82-78728ac758b0.json">records/assertion/asrt_question_517a0f82-78728ac758b0.json</a></p><ul><li>thread · <a href="#row-82c909c70ca3b121">组织与软件结构的关系</a></li><li>evidence · <a href="#row-4068fc1473b8c679">有没有理论讨论团队的组织方式会怎样影响软件结构？</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;assertion&quot;,
+  &quot;id&quot;: &quot;asrt_question_517a0f82&quot;,
+  &quot;assertion_type&quot;: &quot;question&quot;,
+  &quot;text&quot;: &quot;询问组织方式影响软件结构的理论&quot;,
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;epistemic&quot;: &quot;self_stated&quot;,
+  &quot;adoption_level&quot;: &quot;endorsed&quot;,
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;event_time&quot;: null,
+  &quot;valid_from&quot;: null,
+  &quot;valid_to&quot;: null,
+  &quot;as_of&quot;: &quot;2000-01-04&quot;,
+  &quot;stability&quot;: &quot;contextual&quot;,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;topics&quot;: [
+    &quot;组织设计&quot;
+  ],
+  &quot;informed_by&quot;: [],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_45359a28ba-701ce06f5361.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_bccda7911a40&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_bccda7911a40-274bad755133.json&quot;
+    }
+  ],
+  &quot;evolution_steps&quot;: [],
+  &quot;entry_blocks&quot;: []
+}</pre></details></article></section><section><h3 class="break">block · 9</h3><article class="card" id="row-91e7518274dd7c76"><h3>entry:device:b1</h3><p class="files">block · <a href="memory_repo/records/block/entry-device-b1-8a78cd7cd684.json">records/block/entry-device-b1-8a78cd7cd684.json</a></p><p>当时在腾空间，也提到以前重装过应用。</p><ul><li>entry · <a href="#row-faf519a53ed24e48">一次群聊里的设备清理讨论</a></li><li>assertion · <a href="#row-5aaa487e1424bfb4">本人当时在清理手机空间</a></li><li>assertion · <a href="#row-119b530b813b3637">本人以前试过重装，效果未证实</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:device:b1&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;heading&quot;: &quot;本人经历&quot;,
+  &quot;body&quot;: &quot;当时在腾空间，也提到以前重装过应用。&quot;,
+  &quot;attribution&quot;: &quot;my_statement&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:device&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-device-b2a28e7e7471.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_33c79391&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_33c79391-e73274b404d0.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_315221b6&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_315221b6-2a278e201401.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-be08382dfbbff6ff"><h3>entry:device:b2</h3><p class="files">block · <a href="memory_repo/records/block/entry-device-b2-edd479611565.json">records/block/entry-device-b2-edd479611565.json</a></p><p>成员提议用重装代替逐项清理。</p><ul><li>entry · <a href="#row-faf519a53ed24e48">一次群聊里的设备清理讨论</a></li><li>branch · <a href="#row-897d9d9073700bb6">成员建议换一种处理方式</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:device:b2&quot;,
+  &quot;ordinal&quot;: 2,
+  &quot;heading&quot;: &quot;他人建议&quot;,
+  &quot;body&quot;: &quot;成员提议用重装代替逐项清理。&quot;,
+  &quot;attribution&quot;: &quot;other_statement&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:device&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-device-b2a28e7e7471.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_e84f41f2ff_0&quot;,
+      &quot;path&quot;: &quot;records/branch/br_e84f41f2ff_0-063840cf1c0a.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-9b6790c19ded7b49"><h3>entry:feedback:b1</h3><p class="files">block · <a href="memory_repo/records/block/entry-feedback-b1-c9aa15fe4792.json">records/block/entry-feedback-b1-c9aa15fe4792.json</a></p><p>本人邀请成员支持。</p><ul><li>entry · <a href="#row-d3d72b9947f7a17e">一次群聊里的界面反馈</a></li><li>assertion · <a href="#row-55dcfcb452a1d72e">本人在群聊邀请成员支持</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:feedback:b1&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;heading&quot;: &quot;发起讨论&quot;,
+  &quot;body&quot;: &quot;本人邀请成员支持。&quot;,
+  &quot;attribution&quot;: &quot;my_statement&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:feedback&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-feedback-5eaf3f446340.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_360da4b6&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_360da4b6-5e17121ae28c.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-3925b3d78fe94574"><h3>entry:feedback:b2</h3><p class="files">block · <a href="memory_repo/records/block/entry-feedback-b2-63a47ee39fcc.json">records/block/entry-feedback-b2-63a47ee39fcc.json</a></p><p>分别涉及计数和图片编辑。</p><ul><li>entry · <a href="#row-d3d72b9947f7a17e">一次群聊里的界面反馈</a></li><li>branch · <a href="#row-5e38b02194a635f9">成员反馈计数疑问</a></li><li>branch · <a href="#row-def2279a1e549c93">成员反馈图片编辑疑问</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:feedback:b2&quot;,
+  &quot;ordinal&quot;: 2,
+  &quot;heading&quot;: &quot;两条反馈&quot;,
+  &quot;body&quot;: &quot;分别涉及计数和图片编辑。&quot;,
+  &quot;attribution&quot;: &quot;other_statement&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:feedback&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-feedback-5eaf3f446340.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_6e0fae77c6_0&quot;,
+      &quot;path&quot;: &quot;records/branch/br_6e0fae77c6_0-047de315e30f.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_6e0fae77c6_1&quot;,
+      &quot;path&quot;: &quot;records/branch/br_6e0fae77c6_1-60e283a72301.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-facdcba63a187ef5"><h3>entry:theory:b1</h3><p class="files">block · <a href="memory_repo/records/block/entry-theory-b1-b23b19fd5162.json">records/block/entry-theory-b1-b23b19fd5162.json</a></p><p>系统边界可能映射组织沟通边界。</p><ul><li>entry · <a href="#row-aae2c9accb67b08d">AI 解释与本人看法分开记</a></li><li>reference · <a href="#row-a08fd14139b3cdce">有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:theory:b1&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;heading&quot;: &quot;AI 参考&quot;,
+  &quot;body&quot;: &quot;系统边界可能映射组织沟通边界。&quot;,
+  &quot;attribution&quot;: &quot;ai_reference&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:theory&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-theory-1c536953d253.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;reference&quot;,
+      &quot;id&quot;: &quot;ref_e92ff5c06480&quot;,
+      &quot;path&quot;: &quot;records/reference/ref_e92ff5c06480-3645a2c747dd.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-b39a585dea32daf4"><h3>entry:theory:b2</h3><p class="files">block · <a href="memory_repo/records/block/entry-theory-b2-668ee871bd40.json">records/block/entry-theory-b2-668ee871bd40.json</a></p><p>组织方式和软件结构可相互影响。</p><ul><li>entry · <a href="#row-aae2c9accb67b08d">AI 解释与本人看法分开记</a></li><li>assertion · <a href="#row-eeed12d34b5cab04">本人认为两者可相互影响</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:theory:b2&quot;,
+  &quot;ordinal&quot;: 2,
+  &quot;heading&quot;: &quot;本人观点&quot;,
+  &quot;body&quot;: &quot;组织方式和软件结构可相互影响。&quot;,
+  &quot;attribution&quot;: &quot;my_statement&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:theory&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-theory-1c536953d253.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_claim_b394c2ff&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_claim_b394c2ff-2077df269ab0.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-7a8fe045f4cf897e"><h3>entry:wording:b1</h3><p class="files">block · <a href="memory_repo/records/block/entry-wording-b1-5e3f611c85ed.json">records/block/entry-wording-b1-5e3f611c85ed.json</a></p><p>初版措辞较强。</p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-a3bae9bb67612138">标题初版使用较强措辞</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:wording:b1&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;heading&quot;: &quot;初选&quot;,
+  &quot;body&quot;: &quot;初版措辞较强。&quot;,
+  &quot;attribution&quot;: &quot;my_decision&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_61537b94&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-62da5b8db0580545"><h3>entry:wording:b2</h3><p class="files">block · <a href="memory_repo/records/block/entry-wording-b2-3dc85daf8fec.json">records/block/entry-wording-b2-3dc85daf8fec.json</a></p><p>换为描述结构调整的措辞。</p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:wording:b2&quot;,
+  &quot;ordinal&quot;: 2,
+  &quot;heading&quot;: &quot;调整&quot;,
+  &quot;body&quot;: &quot;换为描述结构调整的措辞。&quot;,
+  &quot;attribution&quot;: &quot;my_decision&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_556b38fc&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_556b38fc-597efd6055fe.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-3c37e185c6daf2ef"><h3>entry:wording:b3</h3><p class="files">block · <a href="memory_repo/records/block/entry-wording-b3-9fc870c44a8c.json">records/block/entry-wording-b3-9fc870c44a8c.json</a></p><p>确认使用修改后标题。</p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;entry:wording:b3&quot;,
+  &quot;ordinal&quot;: 3,
+  &quot;heading&quot;: &quot;定稿&quot;,
+  &quot;body&quot;: &quot;确认使用修改后标题。&quot;,
+  &quot;attribution&quot;: &quot;my_decision&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;citations&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_57e8a34f&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json&quot;
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">branch · 3</h3><article class="card" id="row-5e38b02194a635f9"><h3>成员反馈计数疑问</h3><p class="files">branch · <a href="memory_repo/records/branch/br_6e0fae77c6_0-047de315e30f.json">records/branch/br_6e0fae77c6_0-047de315e30f.json</a></p><p>计数变化不符合预期</p><ul><li>message · <a href="#row-44b1c054f34448a8">有成员注意到页面展示的计数有不符合预期的变化。</a></li><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li><li>evidence · <a href="#row-26f469c52acd7794">有成员注意到页面展示的计数有不符合预期的变化。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;branch&quot;,
+  &quot;id&quot;: &quot;br_6e0fae77c6_0&quot;,
+  &quot;title&quot;: &quot;成员反馈计数疑问&quot;,
+  &quot;branch_type&quot;: &quot;elaboration&quot;,
+  &quot;owner&quot;: &quot;other&quot;,
+  &quot;summary&quot;: &quot;计数变化不符合预期&quot;,
+  &quot;relation_to_main&quot;: &quot;群内反馈&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:5&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 2
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:5&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 2
+      },
+      &quot;start&quot;: &quot;2000-01-06T12:01:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-06T12:01:00+00:00&quot;
+    }
+  ],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_51faeff893e2&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_51faeff893e2-a888d18a678a.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-def2279a1e549c93"><h3>成员反馈图片编辑疑问</h3><p class="files">branch · <a href="memory_repo/records/branch/br_6e0fae77c6_1-60e283a72301.json">records/branch/br_6e0fae77c6_1-60e283a72301.json</a></p><p>访问者可以操作页面图片</p><ul><li>message · <a href="#row-b6302095a4004d4c">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li><li>evidence · <a href="#row-b4b9bfd4186dacf8">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;branch&quot;,
+  &quot;id&quot;: &quot;br_6e0fae77c6_1&quot;,
+  &quot;title&quot;: &quot;成员反馈图片编辑疑问&quot;,
+  &quot;branch_type&quot;: &quot;elaboration&quot;,
+  &quot;owner&quot;: &quot;other&quot;,
+  &quot;summary&quot;: &quot;访问者可以操作页面图片&quot;,
+  &quot;relation_to_main&quot;: &quot;群内反馈&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:6&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 3
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:6&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 3
+      },
+      &quot;start&quot;: &quot;2000-01-06T12:02:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-06T12:02:00+00:00&quot;
+    }
+  ],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_ea6e23720118&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_ea6e23720118-88c2e24a2e94.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-897d9d9073700bb6"><h3>成员建议换一种处理方式</h3><p class="files">branch · <a href="memory_repo/records/branch/br_e84f41f2ff_0-063840cf1c0a.json">records/branch/br_e84f41f2ff_0-063840cf1c0a.json</a></p><p>建议试试重装应用</p><ul><li>message · <a href="#row-2b299e766c06d3f5">可以试试重新安装应用，而不是继续逐项清理。</a></li><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li><li>evidence · <a href="#row-35f5fd1de7b84fcb">可以试试重新安装应用，而不是继续逐项清理。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;branch&quot;,
+  &quot;id&quot;: &quot;br_e84f41f2ff_0&quot;,
+  &quot;title&quot;: &quot;成员建议换一种处理方式&quot;,
+  &quot;branch_type&quot;: &quot;elaboration&quot;,
+  &quot;owner&quot;: &quot;other&quot;,
+  &quot;summary&quot;: &quot;建议试试重装应用&quot;,
+  &quot;relation_to_main&quot;: &quot;补充设备清理方法&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:2&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 5
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:2&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 5
+      },
+      &quot;start&quot;: &quot;2000-01-05T12:01:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-05T12:01:00+00:00&quot;
+    }
+  ],
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_2db4258ef4b0&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_2db4258ef4b0-583c24748a8e.json&quot;
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">change · 1</h3><article class="card" id="row-9f06c50cf092caf1"><h3>change:wording</h3><p class="files">change · <a href="memory_repo/records/change/change-wording-6e0e5d3f5483.json">records/change/change-wording-6e0e5d3f5483.json</a></p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>step · <a href="#row-5a75b8452a170647">初选</a></li><li>step · <a href="#row-ad91b59102ca415f">调整</a></li><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;change&quot;,
+  &quot;id&quot;: &quot;change:wording&quot;,
+  &quot;subject&quot;: &quot;说明稿标题&quot;,
+  &quot;aspect&quot;: &quot;标题措辞&quot;,
+  &quot;at&quot;: &quot;2000-01-02&quot;,
+  &quot;reason&quot;: &quot;未说明&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;from_step&quot;: {
+    &quot;type&quot;: &quot;step&quot;,
+    &quot;id&quot;: &quot;step:draft&quot;,
+    &quot;path&quot;: &quot;records/step/step-draft-1a0e52bd2762.json&quot;
+  },
+  &quot;to_step&quot;: {
+    &quot;type&quot;: &quot;step&quot;,
+    &quot;id&quot;: &quot;step:revision&quot;,
+    &quot;path&quot;: &quot;records/step/step-revision-55231a683044.json&quot;
+  },
+  &quot;basis_assertion&quot;: {
+    &quot;type&quot;: &quot;assertion&quot;,
+    &quot;id&quot;: &quot;asrt_decision_556b38fc&quot;,
+    &quot;path&quot;: &quot;records/assertion/asrt_decision_556b38fc-597efd6055fe.json&quot;
+  }
+}</pre></details></article></section><section><h3 class="break">entity · 10</h3><article class="card" id="row-38489fd7d0f52637"><h3>我</h3><p class="files">entity · <a href="memory_repo/records/entity/person-self-6173fec103d5.json">records/entity/person-self-6173fec103d5.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;person:self&quot;,
+  &quot;kind&quot;: &quot;person&quot;,
+  &quot;canonical_name&quot;: &quot;我&quot;,
+  &quot;status&quot;: &quot;fixed&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;role&quot;: &quot;self&quot;
+  }
+}</pre></details></article><article class="card" id="row-595a79107a0abab6"><h3>访问者操作</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_1bbdc223b15e-36c95406fea1.json">records/entity/topic_1bbdc223b15e-36c95406fea1.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_1bbdc223b15e&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;访问者操作&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;访问者操作&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 1
+  }
+}</pre></details></article><article class="card" id="row-1c70728ba4a3bf5e"><h3>应用维护</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_2db23b0a8102-6d4425e14de3.json">records/entity/topic_2db23b0a8102-6d4425e14de3.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_2db23b0a8102&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;应用维护&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;应用维护&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article><article class="card" id="row-00e814d11f3a5852"><h3>设备存储</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_34e885539678-0221f7fa0acf.json">records/entity/topic_34e885539678-0221f7fa0acf.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_34e885539678&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;设备存储&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;设备存储&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article><article class="card" id="row-257c18bc76240385"><h3>内容定稿</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_7f8b84b14bcb-d47f2cd8a97d.json">records/entity/topic_7f8b84b14bcb-d47f2cd8a97d.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_7f8b84b14bcb&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;内容定稿&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;内容定稿&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article><article class="card" id="row-b1dc47bf9ee7a31f"><h3>界面反馈</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_916f31d21514-3c692018807e.json">records/entity/topic_916f31d21514-3c692018807e.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_916f31d21514&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;界面反馈&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;界面反馈&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article><article class="card" id="row-2c399102dc4ab9ba"><h3>组织设计</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_a9ad0ef1ddb7-3d2fbca073ee.json">records/entity/topic_a9ad0ef1ddb7-3d2fbca073ee.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_a9ad0ef1ddb7&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;组织设计&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;组织设计&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 3
+  }
+}</pre></details></article><article class="card" id="row-2d337b3fe4ed9c5a"><h3>标题措辞</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_d2fa0c154671-ebc17da74a61.json">records/entity/topic_d2fa0c154671-ebc17da74a61.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_d2fa0c154671&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;标题措辞&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;标题措辞&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 5
+  }
+}</pre></details></article><article class="card" id="row-e8739133ec9a36cb"><h3>软件结构</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_e14e0ed33cd2-d5ddd579ab98.json">records/entity/topic_e14e0ed33cd2-d5ddd579ab98.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_e14e0ed33cd2&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;软件结构&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;软件结构&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article><article class="card" id="row-ec02a57205592960"><h3>写作偏好</h3><p class="files">entity · <a href="memory_repo/records/entity/topic_e2be783994fe-db1a10c0ae98.json">records/entity/topic_e2be783994fe-db1a10c0ae98.json</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entity&quot;,
+  &quot;id&quot;: &quot;topic_e2be783994fe&quot;,
+  &quot;kind&quot;: &quot;topic&quot;,
+  &quot;canonical_name&quot;: &quot;写作偏好&quot;,
+  &quot;status&quot;: &quot;raw&quot;,
+  &quot;dataset&quot;: &quot;ontology&quot;,
+  &quot;aliases&quot;: [],
+  &quot;meta&quot;: {
+    &quot;raw_labels&quot;: [
+      &quot;写作偏好&quot;
+    ],
+    &quot;raw_label_count&quot;: 1,
+    &quot;usage_count&quot;: 2
+  }
+}</pre></details></article></section><section><h3 class="break">entry · 4</h3><article class="card" id="row-faf519a53ed24e48"><h3>一次群聊里的设备清理讨论</h3><p class="files">entry · <a href="memory_repo/records/entry/entry-device-b2a28e7e7471.json">records/entry/entry-device-b2a28e7e7471.json</a></p><p>记录当时在做什么、其他人建议什么、本人过去试过什么。不判断效果。</p><ul><li>block · <a href="#row-91e7518274dd7c76">entry:device:b1</a></li><li>block · <a href="#row-be08382dfbbff6ff">entry:device:b2</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entry&quot;,
+  &quot;id&quot;: &quot;entry:device&quot;,
+  &quot;title&quot;: &quot;一次群聊里的设备清理讨论&quot;,
+  &quot;summary&quot;: &quot;记录当时在做什么、其他人建议什么、本人过去试过什么。不判断效果。&quot;,
+  &quot;dataset&quot;: &quot;public_paraphrase&quot;,
+  &quot;generated_by&quot;: &quot;explicit_curation&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;entry_kind&quot;: &quot;event&quot;,
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:device:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-device-b1-8a78cd7cd684.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:device:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-device-b2-edd479611565.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-d3d72b9947f7a17e"><h3>一次群聊里的界面反馈</h3><p class="files">entry · <a href="memory_repo/records/entry/entry-feedback-5eaf3f446340.json">records/entry/entry-feedback-5eaf3f446340.json</a></p><p>本人邀请支持，成员提出两个疑问；不能据此确认问题复现或修复。</p><ul><li>block · <a href="#row-9b6790c19ded7b49">entry:feedback:b1</a></li><li>block · <a href="#row-3925b3d78fe94574">entry:feedback:b2</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entry&quot;,
+  &quot;id&quot;: &quot;entry:feedback&quot;,
+  &quot;title&quot;: &quot;一次群聊里的界面反馈&quot;,
+  &quot;summary&quot;: &quot;本人邀请支持，成员提出两个疑问；不能据此确认问题复现或修复。&quot;,
+  &quot;dataset&quot;: &quot;public_paraphrase&quot;,
+  &quot;generated_by&quot;: &quot;explicit_curation&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;entry_kind&quot;: &quot;event&quot;,
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:feedback:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-feedback-b1-c9aa15fe4792.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:feedback:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-feedback-b2-63a47ee39fcc.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-aae2c9accb67b08d"><h3>AI 解释与本人看法分开记</h3><p class="files">entry · <a href="memory_repo/records/entry/entry-theory-1c536953d253.json">records/entry/entry-theory-1c536953d253.json</a></p><p>AI 补充理论背景；本人另外表达双向影响的看法。</p><ul><li>block · <a href="#row-facdcba63a187ef5">entry:theory:b1</a></li><li>block · <a href="#row-b39a585dea32daf4">entry:theory:b2</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entry&quot;,
+  &quot;id&quot;: &quot;entry:theory&quot;,
+  &quot;title&quot;: &quot;AI 解释与本人看法分开记&quot;,
+  &quot;summary&quot;: &quot;AI 补充理论背景；本人另外表达双向影响的看法。&quot;,
+  &quot;dataset&quot;: &quot;public_paraphrase&quot;,
+  &quot;generated_by&quot;: &quot;explicit_curation&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;entry_kind&quot;: &quot;note&quot;,
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:theory:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-theory-b1-b23b19fd5162.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:theory:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-theory-b2-668ee871bd40.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-619d7e35dcaf6c60"><h3>一份稿件的标题怎么确定</h3><p class="files">entry · <a href="memory_repo/records/entry/entry-wording-155da60d38d8.json">records/entry/entry-wording-155da60d38d8.json</a></p><p>先选较强措辞，再调整，最后确认修改版。没有记录改词原因。</p><ul><li>block · <a href="#row-7a8fe045f4cf897e">entry:wording:b1</a></li><li>block · <a href="#row-62da5b8db0580545">entry:wording:b2</a></li><li>block · <a href="#row-3c37e185c6daf2ef">entry:wording:b3</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;entry&quot;,
+  &quot;id&quot;: &quot;entry:wording&quot;,
+  &quot;title&quot;: &quot;一份稿件的标题怎么确定&quot;,
+  &quot;summary&quot;: &quot;先选较强措辞，再调整，最后确认修改版。没有记录改词原因。&quot;,
+  &quot;dataset&quot;: &quot;public_paraphrase&quot;,
+  &quot;generated_by&quot;: &quot;explicit_curation&quot;,
+  &quot;status&quot;: &quot;candidate&quot;,
+  &quot;entry_kind&quot;: &quot;timeline&quot;,
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b1&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b1-5e3f611c85ed.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b2&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b2-3dc85daf8fec.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;block&quot;,
+      &quot;id&quot;: &quot;entry:wording:b3&quot;,
+      &quot;path&quot;: &quot;records/block/entry-wording-b3-9fc870c44a8c.json&quot;
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">evidence · 12</h3><article class="card" id="row-426b48c135e26424"><h3>我在讨论里邀请成员为这个页面提供支持。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_0768cfa8e03e-0cdc58942a7d.json">records/evidence/ev_0768cfa8e03e-0cdc58942a7d.json</a></p><ul><li>message · <a href="#row-c3068435e1647a7a">我在讨论里邀请成员为这个页面提供支持。</a></li><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_0768cfa8e03e&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:4&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 1
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-06T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;我在讨论里邀请成员为这个页面提供支持。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-099bc59930dee322"><h3>这份说明稿用客观的陈述句来写，不用宣传式小标题。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_231925f6c648-ba68d6c189a2.json">records/evidence/ev_231925f6c648-ba68d6c189a2.json</a></p><ul><li>message · <a href="#row-88715e6150b68a49">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li><li>thread · <a href="#row-58105b8e827a0e90">这份说明稿的用语要求</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_231925f6c648&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-02T12:01:00+00:00&quot;,
+  &quot;quote&quot;: &quot;这份说明稿用客观的陈述句来写，不用宣传式小标题。&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_9ed082640d&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-35f5fd1de7b84fcb"><h3>可以试试重新安装应用，而不是继续逐项清理。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_2db4258ef4b0-583c24748a8e.json">records/evidence/ev_2db4258ef4b0-583c24748a8e.json</a></p><ul><li>message · <a href="#row-2b299e766c06d3f5">可以试试重新安装应用，而不是继续逐项清理。</a></li><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_2db4258ef4b0&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:2&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 5
+  },
+  &quot;speaker&quot;: &quot;other_human&quot;,
+  &quot;time&quot;: &quot;2000-01-05T12:01:00+00:00&quot;,
+  &quot;quote&quot;: &quot;可以试试重新安装应用，而不是继续逐项清理。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-e388c9d5d5b106f2"><h3>标题初稿先用一个带有彻底调整含义的词。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json">records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json</a></p><ul><li>message · <a href="#row-5ace6500c4e2afe4">标题初稿先用一个带有彻底调整含义的词。</a></li><li>thread · <a href="#row-61ae20261089a300">标题初选</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_48ba4ad441d8&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-draft-start#0&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 4
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-01T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;标题初稿先用一个带有彻底调整含义的词。&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_36711c0bfa&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_36711c0bfa-e0efdb21f670.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-26f469c52acd7794"><h3>有成员注意到页面展示的计数有不符合预期的变化。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_51faeff893e2-a888d18a678a.json">records/evidence/ev_51faeff893e2-a888d18a678a.json</a></p><ul><li>message · <a href="#row-44b1c054f34448a8">有成员注意到页面展示的计数有不符合预期的变化。</a></li><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_51faeff893e2&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:5&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;speaker&quot;: &quot;other_human&quot;,
+  &quot;time&quot;: &quot;2000-01-06T12:01:00+00:00&quot;,
+  &quot;quote&quot;: &quot;有成员注意到页面展示的计数有不符合预期的变化。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-74f068c8f20f106b"><h3>把标题里的词换成描述结构调整的说法。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_603c9d24f181-2495b1f2359d.json">records/evidence/ev_603c9d24f181-2495b1f2359d.json</a></p><ul><li>message · <a href="#row-794e7318efb70fcd">把标题里的词换成描述结构调整的说法。</a></li><li>thread · <a href="#row-e1a09aa2f8457db2">标题修订与确认</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_603c9d24f181&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-draft-review#0&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 1
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-02T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;把标题里的词换成描述结构调整的说法。&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_2a0724e401&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-a7edffb4d1d9d649"><h3>我那时也在腾出手机里的存储空间。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json">records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json</a></p><ul><li>message · <a href="#row-d856876a4b3f1cd7">我那时也在腾出手机里的存储空间。</a></li><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_611d0e5fa9e3&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:1&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 4
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-05T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;我那时也在腾出手机里的存储空间。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-4068fc1473b8c679"><h3>有没有理论讨论团队的组织方式会怎样影响软件结构？</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_bccda7911a40-274bad755133.json">records/evidence/ev_bccda7911a40-274bad755133.json</a></p><ul><li>message · <a href="#row-8490f3da6e36d678">有没有理论讨论团队的组织方式会怎样影响软件结构？</a></li><li>thread · <a href="#row-82c909c70ca3b121">组织与软件结构的关系</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_bccda7911a40&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-theory#0&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 5
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-04T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;有没有理论讨论团队的组织方式会怎样影响软件结构？&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_45359a28ba-701ce06f5361.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-a26a4e0d2f235056"><h3>我的看法是双向的：团队协作方式和技术设计会彼此影响。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_bfe2b897d553-993d9cec1fc9.json">records/evidence/ev_bfe2b897d553-993d9cec1fc9.json</a></p><ul><li>message · <a href="#row-cbe37ec5fde49615">我的看法是双向的：团队协作方式和技术设计会彼此影响。</a></li><li>thread · <a href="#row-82c909c70ca3b121">组织与软件结构的关系</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_bfe2b897d553&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-theory#2&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 7
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-04T12:02:00+00:00&quot;,
+  &quot;quote&quot;: &quot;我的看法是双向的：团队协作方式和技术设计会彼此影响。&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_45359a28ba-701ce06f5361.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-99557c2b0574e450"><h3>我以前在一款通信软件上也试过重装。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_e3c7476d692a-bff7d46efff2.json">records/evidence/ev_e3c7476d692a-bff7d46efff2.json</a></p><ul><li>message · <a href="#row-20849c4b10cfcd91">我以前在一款通信软件上也试过重装。</a></li><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_e3c7476d692a&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:3&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 6
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-05T12:02:00+00:00&quot;,
+  &quot;quote&quot;: &quot;我以前在一款通信软件上也试过重装。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-b4b9bfd4186dacf8"><h3>另一位成员疑惑为什么访问者能编辑页面上的图片。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_ea6e23720118-88c2e24a2e94.json">records/evidence/ev_ea6e23720118-88c2e24a2e94.json</a></p><ul><li>message · <a href="#row-b6302095a4004d4c">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_ea6e23720118&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;wechat:6&quot;,
+    &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 3
+  },
+  &quot;speaker&quot;: &quot;other_human&quot;,
+  &quot;time&quot;: &quot;2000-01-06T12:02:00+00:00&quot;,
+  &quot;quote&quot;: &quot;另一位成员疑惑为什么访问者能编辑页面上的图片。&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-cbc5ee1f3e207354"><h3>确认使用修改后的标题作为定稿。</h3><p class="files">evidence · 来源为转述 · <a href="memory_repo/records/evidence/ev_f1d6879fc90c-5bfa9efa44cb.json">records/evidence/ev_f1d6879fc90c-5bfa9efa44cb.json</a></p><ul><li>message · <a href="#row-13822e5f22443e0d">确认使用修改后的标题作为定稿。</a></li><li>thread · <a href="#row-e1a09aa2f8457db2">标题修订与确认</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;evidence&quot;,
+  &quot;id&quot;: &quot;ev_f1d6879fc90c&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-draft-review#2&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 3
+  },
+  &quot;speaker&quot;: &quot;self&quot;,
+  &quot;time&quot;: &quot;2000-01-03T12:00:00+00:00&quot;,
+  &quot;quote&quot;: &quot;确认使用修改后的标题作为定稿。&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_2a0724e401&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json&quot;
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article></section><section><h3 class="break">message · 13</h3><article class="card" id="row-794e7318efb70fcd"><h3>把标题里的词换成描述结构调整的说法。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:1</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-draft-review#0&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-02T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;把标题里的词换成描述结构调整的说法。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 0,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-draft-review#0&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-88715e6150b68a49"><h3>这份说明稿用客观的陈述句来写，不用宣传式小标题。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:2</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-draft-review#1&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-02T12:01:00+00:00&quot;,
+  &quot;text&quot;: &quot;这份说明稿用客观的陈述句来写，不用宣传式小标题。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 1,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-13822e5f22443e0d"><h3>确认使用修改后的标题作为定稿。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:3</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-draft-review#2&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-03T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;确认使用修改后的标题作为定稿。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 2,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-draft-review#2&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-5ace6500c4e2afe4"><h3>标题初稿先用一个带有彻底调整含义的词。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:4</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-draft-start#0&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-draft-start&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-01T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;标题初稿先用一个带有彻底调整含义的词。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 0,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-draft-start#0&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-8490f3da6e36d678"><h3>有没有理论讨论团队的组织方式会怎样影响软件结构？</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:5</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-theory#0&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-theory&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-04T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;有没有理论讨论团队的组织方式会怎样影响软件结构？&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 0,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-theory#0&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-a3bbc65f1865d49c"><h3>有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:6</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-theory#1&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-theory&quot;,
+  &quot;sender&quot;: &quot;AI 对话样本&quot;,
+  &quot;role&quot;: &quot;assistant&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-04T12:01:00+00:00&quot;,
+  &quot;text&quot;: &quot;有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 1,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-theory#1&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-cbe37ec5fde49615"><h3>我的看法是双向的：团队协作方式和技术设计会彼此影响。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/ai/0001.jsonl">sources/ai/0001.jsonl:7</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;brain:public-theory#2&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;source&quot;: &quot;AI 对话样本&quot;,
+  &quot;session_id&quot;: &quot;public-theory&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-04T12:02:00+00:00&quot;,
+  &quot;text&quot;: &quot;我的看法是双向的：团队协作方式和技术设计会彼此影响。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 2,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;brain:public-theory#2&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-c3068435e1647a7a"><h3>我在讨论里邀请成员为这个页面提供支持。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:1</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:4&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·界面反馈&quot;,
+  &quot;session_id&quot;: &quot;public-feedback&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-06T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;我在讨论里邀请成员为这个页面提供支持。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 4,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:4&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-44b1c054f34448a8"><h3>有成员注意到页面展示的计数有不符合预期的变化。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:2</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:5&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·界面反馈&quot;,
+  &quot;session_id&quot;: &quot;public-feedback&quot;,
+  &quot;sender&quot;: &quot;界面反馈成员甲&quot;,
+  &quot;role&quot;: &quot;contact&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-06T12:01:00+00:00&quot;,
+  &quot;text&quot;: &quot;有成员注意到页面展示的计数有不符合预期的变化。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 5,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:5&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-b6302095a4004d4c"><h3>另一位成员疑惑为什么访问者能编辑页面上的图片。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:3</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:6&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·界面反馈&quot;,
+  &quot;session_id&quot;: &quot;public-feedback&quot;,
+  &quot;sender&quot;: &quot;界面反馈成员乙&quot;,
+  &quot;role&quot;: &quot;contact&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-06T12:02:00+00:00&quot;,
+  &quot;text&quot;: &quot;另一位成员疑惑为什么访问者能编辑页面上的图片。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 6,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:6&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-d856876a4b3f1cd7"><h3>我那时也在腾出手机里的存储空间。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:4</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:1&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·设备&quot;,
+  &quot;session_id&quot;: &quot;public-storage&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-05T12:00:00+00:00&quot;,
+  &quot;text&quot;: &quot;我那时也在腾出手机里的存储空间。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 1,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:1&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-2b299e766c06d3f5"><h3>可以试试重新安装应用，而不是继续逐项清理。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:5</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:2&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·设备&quot;,
+  &quot;session_id&quot;: &quot;public-storage&quot;,
+  &quot;sender&quot;: &quot;设备讨论成员&quot;,
+  &quot;role&quot;: &quot;contact&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-05T12:01:00+00:00&quot;,
+  &quot;text&quot;: &quot;可以试试重新安装应用，而不是继续逐项清理。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 2,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:2&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article><article class="card" id="row-20849c4b10cfcd91"><h3>我以前在一款通信软件上也试过重装。</h3><p class="files">message · 来源为转述 · <a href="memory_repo/sources/wechat/0001.jsonl">sources/wechat/0001.jsonl:6</a></p><details><summary>查看实际记录字段</summary><pre>{
+  &quot;ref&quot;: &quot;wechat:3&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;source&quot;: &quot;群聊样本·设备&quot;,
+  &quot;session_id&quot;: &quot;public-storage&quot;,
+  &quot;sender&quot;: &quot;我&quot;,
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;sent_at&quot;: &quot;2000-01-05T12:02:00+00:00&quot;,
+  &quot;text&quot;: &quot;我以前在一款通信软件上也试过重装。&quot;,
+  &quot;kind&quot;: &quot;text&quot;,
+  &quot;source_path&quot;: &quot;public-demo-input.json&quot;,
+  &quot;source_line_from&quot;: null,
+  &quot;source_line_to&quot;: null,
+  &quot;source_seq&quot;: 3,
+  &quot;type&quot;: &quot;message&quot;,
+  &quot;id&quot;: &quot;wechat:3&quot;,
+  &quot;text_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article></section><section><h3 class="break">observation · 3</h3><article class="card" id="row-3b6f3c0fa51508b9"><h3>设备讨论成员</h3><p class="files">observation · <a href="memory_repo/records/observation/observed-34e84900f1807f3c4e1d-e27c1ca88a65.json">records/observation/observed-34e84900f1807f3c4e1d-e27c1ca88a65.json</a></p><ul><li>thread · <a href="#row-4e8ce85ff6441afc">清理设备空间</a></li><li>message · <a href="#row-2b299e766c06d3f5">可以试试重新安装应用，而不是继续逐项清理。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;observation&quot;,
+  &quot;id&quot;: &quot;observed:34e84900f1807f3c4e1d&quot;,
+  &quot;person_id&quot;: &quot;observed:34e84900f1807f3c4e1d&quot;,
+  &quot;display_name&quot;: &quot;设备讨论成员&quot;,
+  &quot;identity_status&quot;: &quot;display_name_only&quot;,
+  &quot;note&quot;: &quot;仅记录该会话中的发言显示名，未确认身份或长期关系。&quot;,
+  &quot;participations&quot;: [
+    {
+      &quot;observed_at&quot;: &quot;2000-01-05T12:01:00+00:00&quot;,
+      &quot;thread&quot;: {
+        &quot;type&quot;: &quot;thread&quot;,
+        &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+        &quot;path&quot;: &quot;records/thread/auto_ep_e84f41f2ff-7516650ed404.json&quot;
+      },
+      &quot;source_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:2&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 5
+      }
+    }
+  ]
+}</pre></details></article><article class="card" id="row-ab46719e68967786"><h3>界面反馈成员甲</h3><p class="files">observation · <a href="memory_repo/records/observation/observed-4b74adc58c0e172a4033-561847bd06fc.json">records/observation/observed-4b74adc58c0e172a4033-561847bd06fc.json</a></p><ul><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li><li>message · <a href="#row-44b1c054f34448a8">有成员注意到页面展示的计数有不符合预期的变化。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;observation&quot;,
+  &quot;id&quot;: &quot;observed:4b74adc58c0e172a4033&quot;,
+  &quot;person_id&quot;: &quot;observed:4b74adc58c0e172a4033&quot;,
+  &quot;display_name&quot;: &quot;界面反馈成员甲&quot;,
+  &quot;identity_status&quot;: &quot;display_name_only&quot;,
+  &quot;note&quot;: &quot;仅记录该会话中的发言显示名，未确认身份或长期关系。&quot;,
+  &quot;participations&quot;: [
+    {
+      &quot;observed_at&quot;: &quot;2000-01-06T12:01:00+00:00&quot;,
+      &quot;thread&quot;: {
+        &quot;type&quot;: &quot;thread&quot;,
+        &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+        &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+      },
+      &quot;source_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:5&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 2
+      }
+    }
+  ]
+}</pre></details></article><article class="card" id="row-adafa6f749707d51"><h3>界面反馈成员乙</h3><p class="files">observation · <a href="memory_repo/records/observation/observed-630f7f87527099471d1d-67c2748fef97.json">records/observation/observed-630f7f87527099471d1d-67c2748fef97.json</a></p><ul><li>thread · <a href="#row-ce191d18b498f0d5">群聊中的页面反馈</a></li><li>message · <a href="#row-b6302095a4004d4c">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;observation&quot;,
+  &quot;id&quot;: &quot;observed:630f7f87527099471d1d&quot;,
+  &quot;person_id&quot;: &quot;observed:630f7f87527099471d1d&quot;,
+  &quot;display_name&quot;: &quot;界面反馈成员乙&quot;,
+  &quot;identity_status&quot;: &quot;display_name_only&quot;,
+  &quot;note&quot;: &quot;仅记录该会话中的发言显示名，未确认身份或长期关系。&quot;,
+  &quot;participations&quot;: [
+    {
+      &quot;observed_at&quot;: &quot;2000-01-06T12:02:00+00:00&quot;,
+      &quot;thread&quot;: {
+        &quot;type&quot;: &quot;thread&quot;,
+        &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+        &quot;path&quot;: &quot;records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json&quot;
+      },
+      &quot;source_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:6&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 3
+      }
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">reference · 1</h3><article class="card" id="row-a08fd14139b3cdce"><h3>有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</h3><p class="files">reference · 来源为转述 · <a href="memory_repo/records/reference/ref_e92ff5c06480-3645a2c747dd.json">records/reference/ref_e92ff5c06480-3645a2c747dd.json</a></p><ul><li>message · <a href="#row-a3bbc65f1865d49c">有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</a></li><li>thread · <a href="#row-82c909c70ca3b121">组织与软件结构的关系</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;reference&quot;,
+  &quot;id&quot;: &quot;ref_e92ff5c06480&quot;,
+  &quot;source_kind&quot;: &quot;assistant&quot;,
+  &quot;model&quot;: &quot;AI 对话样本&quot;,
+  &quot;source_ref&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-theory#1&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 6
+  },
+  &quot;title&quot;: &quot;有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。&quot;,
+  &quot;excerpt&quot;: &quot;有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。&quot;,
+  &quot;time&quot;: &quot;2000-01-04T12:01:00+00:00&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;thread&quot;: {
+    &quot;type&quot;: &quot;thread&quot;,
+    &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+    &quot;path&quot;: &quot;records/thread/auto_ep_45359a28ba-701ce06f5361.json&quot;
+  },
+  &quot;excerpt_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article></section><section><h3 class="break">state · 1</h3><article class="card" id="row-0698c294a8aafa31"><h3>写作偏好</h3><p class="files">state · 来源为转述 · <a href="memory_repo/records/state/state-draft-style-eaeb94d77351.json">records/state/state-draft-style-eaeb94d77351.json</a></p><p>这份说明稿用客观的陈述句来写，不用宣传式小标题。</p><ul><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>message · <a href="#row-88715e6150b68a49">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;state&quot;,
+  &quot;id&quot;: &quot;state:draft-style&quot;,
+  &quot;attribute&quot;: &quot;写作偏好&quot;,
+  &quot;value&quot;: &quot;客观陈述，避免宣传式标题&quot;,
+  &quot;scope&quot;: &quot;当次说明稿&quot;,
+  &quot;observed_at&quot;: &quot;2000-01-02&quot;,
+  &quot;valid_from&quot;: null,
+  &quot;valid_to&quot;: null,
+  &quot;confirmation&quot;: &quot;explicit_curation&quot;,
+  &quot;note&quot;: &quot;只适用于该稿，不推断长期风格。日期为演示占位。&quot;,
+  &quot;basis_kind&quot;: &quot;message&quot;,
+  &quot;quote&quot;: &quot;这份说明稿用客观的陈述句来写，不用宣传式小标题。&quot;,
+  &quot;subject&quot;: {
+    &quot;type&quot;: &quot;entity&quot;,
+    &quot;id&quot;: &quot;person:self&quot;,
+    &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+  },
+  &quot;basis&quot;: {
+    &quot;type&quot;: &quot;message&quot;,
+    &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+    &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;quote_kind&quot;: &quot;paraphrase&quot;
+}</pre></details></article></section><section><h3 class="break">step · 3</h3><article class="card" id="row-f27921f9f52704de"><h3>定稿</h3><p class="files">step · <a href="memory_repo/records/step/step-confirmed-034135f464df.json">records/step/step-confirmed-034135f464df.json</a></p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;step&quot;,
+  &quot;id&quot;: &quot;step:confirmed&quot;,
+  &quot;ordinal&quot;: 3,
+  &quot;at&quot;: &quot;2000-01-03&quot;,
+  &quot;label&quot;: &quot;定稿&quot;,
+  &quot;value&quot;: &quot;确认版本 B&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;assertion&quot;: {
+    &quot;type&quot;: &quot;assertion&quot;,
+    &quot;id&quot;: &quot;asrt_decision_57e8a34f&quot;,
+    &quot;path&quot;: &quot;records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json&quot;
+  },
+  &quot;changes&quot;: []
+}</pre></details></article><article class="card" id="row-5a75b8452a170647"><h3>初选</h3><p class="files">step · <a href="memory_repo/records/step/step-draft-1a0e52bd2762.json">records/step/step-draft-1a0e52bd2762.json</a></p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-a3bae9bb67612138">标题初版使用较强措辞</a></li><li>change · <a href="#row-9f06c50cf092caf1">change:wording</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;step&quot;,
+  &quot;id&quot;: &quot;step:draft&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;at&quot;: &quot;2000-01-01&quot;,
+  &quot;label&quot;: &quot;初选&quot;,
+  &quot;value&quot;: &quot;版本 A（较强措辞）&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;assertion&quot;: {
+    &quot;type&quot;: &quot;assertion&quot;,
+    &quot;id&quot;: &quot;asrt_decision_61537b94&quot;,
+    &quot;path&quot;: &quot;records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json&quot;
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;type&quot;: &quot;change&quot;,
+      &quot;id&quot;: &quot;change:wording&quot;,
+      &quot;path&quot;: &quot;records/change/change-wording-6e0e5d3f5483.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-ad91b59102ca415f"><h3>调整</h3><p class="files">step · <a href="memory_repo/records/step/step-revision-55231a683044.json">records/step/step-revision-55231a683044.json</a></p><ul><li>entry · <a href="#row-619d7e35dcaf6c60">一份稿件的标题怎么确定</a></li><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li><li>change · <a href="#row-9f06c50cf092caf1">change:wording</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;step&quot;,
+  &quot;id&quot;: &quot;step:revision&quot;,
+  &quot;ordinal&quot;: 2,
+  &quot;at&quot;: &quot;2000-01-02&quot;,
+  &quot;label&quot;: &quot;调整&quot;,
+  &quot;value&quot;: &quot;版本 B（结构调整措辞）&quot;,
+  &quot;entry&quot;: {
+    &quot;type&quot;: &quot;entry&quot;,
+    &quot;id&quot;: &quot;entry:wording&quot;,
+    &quot;path&quot;: &quot;records/entry/entry-wording-155da60d38d8.json&quot;
+  },
+  &quot;assertion&quot;: {
+    &quot;type&quot;: &quot;assertion&quot;,
+    &quot;id&quot;: &quot;asrt_decision_556b38fc&quot;,
+    &quot;path&quot;: &quot;records/assertion/asrt_decision_556b38fc-597efd6055fe.json&quot;
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;type&quot;: &quot;change&quot;,
+      &quot;id&quot;: &quot;change:wording&quot;,
+      &quot;path&quot;: &quot;records/change/change-wording-6e0e5d3f5483.json&quot;
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">thread · 6</h3><article class="card" id="row-e1a09aa2f8457db2"><h3>标题修订与确认</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json">records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json</a></p><ul><li>message · <a href="#row-794e7318efb70fcd">把标题里的词换成描述结构调整的说法。</a></li><li>message · <a href="#row-13822e5f22443e0d">确认使用修改后的标题作为定稿。</a></li><li>window · <a href="#row-ebc38c589699a342">ai_2c33a21f86_w1</a></li><li>entity · <a href="#row-257c18bc76240385">内容定稿</a></li><li>entity · <a href="#row-2d337b3fe4ed9c5a">标题措辞</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-4c3d35058ac95144">换成描述结构调整的措辞</a></li><li>assertion · <a href="#row-c8b86bff47b93f7b">确认修订版作为定稿</a></li><li>evidence · <a href="#row-74f068c8f20f106b">把标题里的词换成描述结构调整的说法。</a></li><li>evidence · <a href="#row-cbc5ee1f3e207354">确认使用修改后的标题作为定稿。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_2a0724e401&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_2a0724e401&quot;,
+  &quot;source_type&quot;: &quot;ai_chat&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;source_name&quot;: &quot;AI 对话样本&quot;,
+  &quot;title&quot;: &quot;标题修订与确认&quot;,
+  &quot;date&quot;: &quot;2000-01-02&quot;,
+  &quot;assertion_count&quot;: 2,
+  &quot;evidence_count&quot;: 2,
+  &quot;branch_count&quot;: 0,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;inferred&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-review#0&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 1
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-review#2&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 3
+      },
+      &quot;start&quot;: &quot;2000-01-02T12:00:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-03T12:00:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+    &quot;path&quot;: &quot;windows/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 1
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_7f8b84b14bcb&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_7f8b84b14bcb-d47f2cd8a97d.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_d2fa0c154671&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_d2fa0c154671-ebc17da74a61.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_556b38fc&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_556b38fc-597efd6055fe.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_57e8a34f&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_57e8a34f-08d994d33a8f.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_603c9d24f181&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_603c9d24f181-2495b1f2359d.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_f1d6879fc90c&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_f1d6879fc90c-5bfa9efa44cb.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [],
+  &quot;branch_refs&quot;: []
+}</pre></details></article><article class="card" id="row-61ae20261089a300"><h3>标题初选</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_36711c0bfa-e0efdb21f670.json">records/thread/auto_ep_36711c0bfa-e0efdb21f670.json</a></p><ul><li>message · <a href="#row-5ace6500c4e2afe4">标题初稿先用一个带有彻底调整含义的词。</a></li><li>window · <a href="#row-7883aab9094852e7">ai_0ccf3b8c7c_w1</a></li><li>entity · <a href="#row-2d337b3fe4ed9c5a">标题措辞</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-a3bae9bb67612138">标题初版使用较强措辞</a></li><li>evidence · <a href="#row-e388c9d5d5b106f2">标题初稿先用一个带有彻底调整含义的词。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_36711c0bfa&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_36711c0bfa&quot;,
+  &quot;source_type&quot;: &quot;ai_chat&quot;,
+  &quot;session_id&quot;: &quot;public-draft-start&quot;,
+  &quot;source_name&quot;: &quot;AI 对话样本&quot;,
+  &quot;title&quot;: &quot;标题初选&quot;,
+  &quot;date&quot;: &quot;2000-01-01&quot;,
+  &quot;assertion_count&quot;: 1,
+  &quot;evidence_count&quot;: 1,
+  &quot;branch_count&quot;: 0,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;inferred&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-start#0&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 4
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-start#0&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 4
+      },
+      &quot;start&quot;: &quot;2000-01-01T12:00:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-01T12:00:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;ai_0ccf3b8c7c_w1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;ai_0ccf3b8c7c_w1&quot;,
+    &quot;path&quot;: &quot;windows/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_d2fa0c154671&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_d2fa0c154671-ebc17da74a61.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_decision_61537b94&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_48ba4ad441d8&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [],
+  &quot;branch_refs&quot;: []
+}</pre></details></article><article class="card" id="row-82c909c70ca3b121"><h3>组织与软件结构的关系</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_45359a28ba-701ce06f5361.json">records/thread/auto_ep_45359a28ba-701ce06f5361.json</a></p><ul><li>message · <a href="#row-8490f3da6e36d678">有没有理论讨论团队的组织方式会怎样影响软件结构？</a></li><li>message · <a href="#row-cbe37ec5fde49615">我的看法是双向的：团队协作方式和技术设计会彼此影响。</a></li><li>window · <a href="#row-7975350161201136">ai_be7e998c16_w1</a></li><li>entity · <a href="#row-2c399102dc4ab9ba">组织设计</a></li><li>entity · <a href="#row-e8739133ec9a36cb">软件结构</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-eeed12d34b5cab04">本人认为两者可相互影响</a></li><li>assertion · <a href="#row-a03bbea781235890">询问组织方式影响软件结构的理论</a></li><li>evidence · <a href="#row-4068fc1473b8c679">有没有理论讨论团队的组织方式会怎样影响软件结构？</a></li><li>evidence · <a href="#row-a26a4e0d2f235056">我的看法是双向的：团队协作方式和技术设计会彼此影响。</a></li><li>reference · <a href="#row-a08fd14139b3cdce">有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_45359a28ba&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_45359a28ba&quot;,
+  &quot;source_type&quot;: &quot;ai_chat&quot;,
+  &quot;session_id&quot;: &quot;public-theory&quot;,
+  &quot;source_name&quot;: &quot;AI 对话样本&quot;,
+  &quot;title&quot;: &quot;组织与软件结构的关系&quot;,
+  &quot;date&quot;: &quot;2000-01-04&quot;,
+  &quot;assertion_count&quot;: 2,
+  &quot;evidence_count&quot;: 2,
+  &quot;branch_count&quot;: 0,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;inferred&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-theory#0&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 5
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-theory#2&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 7
+      },
+      &quot;start&quot;: &quot;2000-01-04T12:00:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-04T12:02:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;ai_be7e998c16_w1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;ai_be7e998c16_w1&quot;,
+    &quot;path&quot;: &quot;windows/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 3
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_a9ad0ef1ddb7&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_a9ad0ef1ddb7-3d2fbca073ee.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_e14e0ed33cd2&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_e14e0ed33cd2-d5ddd579ab98.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_claim_b394c2ff&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_claim_b394c2ff-2077df269ab0.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_question_517a0f82&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_question_517a0f82-78728ac758b0.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_bccda7911a40&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_bccda7911a40-274bad755133.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_bfe2b897d553&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_bfe2b897d553-993d9cec1fc9.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;reference&quot;,
+      &quot;id&quot;: &quot;ref_e92ff5c06480&quot;,
+      &quot;path&quot;: &quot;records/reference/ref_e92ff5c06480-3645a2c747dd.json&quot;
+    }
+  ],
+  &quot;branch_refs&quot;: []
+}</pre></details></article><article class="card" id="row-ce191d18b498f0d5"><h3>群聊中的页面反馈</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json">records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json</a></p><ul><li>message · <a href="#row-c3068435e1647a7a">我在讨论里邀请成员为这个页面提供支持。</a></li><li>message · <a href="#row-b6302095a4004d4c">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li><li>window · <a href="#row-2e40053042e79288">wx_f4a03d249b_20000106_1</a></li><li>entity · <a href="#row-595a79107a0abab6">访问者操作</a></li><li>entity · <a href="#row-b1dc47bf9ee7a31f">界面反馈</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-55dcfcb452a1d72e">本人在群聊邀请成员支持</a></li><li>evidence · <a href="#row-426b48c135e26424">我在讨论里邀请成员为这个页面提供支持。</a></li><li>evidence · <a href="#row-26f469c52acd7794">有成员注意到页面展示的计数有不符合预期的变化。</a></li><li>evidence · <a href="#row-b4b9bfd4186dacf8">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li><li>branch · <a href="#row-5e38b02194a635f9">成员反馈计数疑问</a></li><li>branch · <a href="#row-def2279a1e549c93">成员反馈图片编辑疑问</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_6e0fae77c6&quot;,
+  &quot;source_type&quot;: &quot;wechat_group&quot;,
+  &quot;session_id&quot;: &quot;public-feedback&quot;,
+  &quot;source_name&quot;: &quot;群聊样本·界面反馈&quot;,
+  &quot;title&quot;: &quot;群聊中的页面反馈&quot;,
+  &quot;date&quot;: &quot;2000-01-06&quot;,
+  &quot;assertion_count&quot;: 1,
+  &quot;evidence_count&quot;: 3,
+  &quot;branch_count&quot;: 2,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;exact&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:4&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 1
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:6&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 3
+      },
+      &quot;start&quot;: &quot;2000-01-06T12:00:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-06T12:02:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;wx_f4a03d249b_20000106_1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;wx_f4a03d249b_20000106_1&quot;,
+    &quot;path&quot;: &quot;windows/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 1
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_1bbdc223b15e&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_1bbdc223b15e-36c95406fea1.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_916f31d21514&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_916f31d21514-3c692018807e.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_360da4b6&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_360da4b6-5e17121ae28c.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_0768cfa8e03e&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_0768cfa8e03e-0cdc58942a7d.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_51faeff893e2&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_51faeff893e2-a888d18a678a.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_ea6e23720118&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_ea6e23720118-88c2e24a2e94.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [],
+  &quot;branch_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_6e0fae77c6_0&quot;,
+      &quot;path&quot;: &quot;records/branch/br_6e0fae77c6_0-047de315e30f.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_6e0fae77c6_1&quot;,
+      &quot;path&quot;: &quot;records/branch/br_6e0fae77c6_1-60e283a72301.json&quot;
+    }
+  ]
+}</pre></details></article><article class="card" id="row-58105b8e827a0e90"><h3>这份说明稿的用语要求</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json">records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json</a></p><ul><li>message · <a href="#row-88715e6150b68a49">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li><li>window · <a href="#row-ebc38c589699a342">ai_2c33a21f86_w1</a></li><li>entity · <a href="#row-ec02a57205592960">写作偏好</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-3236c8e40bd4d202">这份稿件用客观陈述，不用宣传式标题</a></li><li>evidence · <a href="#row-099bc59930dee322">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_9ed082640d&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_9ed082640d&quot;,
+  &quot;source_type&quot;: &quot;ai_chat&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;source_name&quot;: &quot;AI 对话样本&quot;,
+  &quot;title&quot;: &quot;这份说明稿的用语要求&quot;,
+  &quot;date&quot;: &quot;2000-01-02&quot;,
+  &quot;assertion_count&quot;: 1,
+  &quot;evidence_count&quot;: 1,
+  &quot;branch_count&quot;: 0,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;inferred&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 2
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+        &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+        &quot;line&quot;: 2
+      },
+      &quot;start&quot;: &quot;2000-01-02T12:01:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-02T12:01:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+    &quot;path&quot;: &quot;windows/ai/0001.jsonl&quot;,
+    &quot;line&quot;: 1
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_e2be783994fe&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_e2be783994fe-db1a10c0ae98.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_preference_5baf64f9&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_preference_5baf64f9-965c79c69d37.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_231925f6c648&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_231925f6c648-ba68d6c189a2.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [],
+  &quot;branch_refs&quot;: []
+}</pre></details></article><article class="card" id="row-4e8ce85ff6441afc"><h3>清理设备空间</h3><p class="files">thread · <a href="memory_repo/records/thread/auto_ep_e84f41f2ff-7516650ed404.json">records/thread/auto_ep_e84f41f2ff-7516650ed404.json</a></p><ul><li>message · <a href="#row-d856876a4b3f1cd7">我那时也在腾出手机里的存储空间。</a></li><li>message · <a href="#row-20849c4b10cfcd91">我以前在一款通信软件上也试过重装。</a></li><li>window · <a href="#row-1a6bf8833109ea8c">wx_8198d22633_20000105_1</a></li><li>entity · <a href="#row-1c70728ba4a3bf5e">应用维护</a></li><li>entity · <a href="#row-00e814d11f3a5852">设备存储</a></li><li>entity · <a href="#row-38489fd7d0f52637">我</a></li><li>assertion · <a href="#row-119b530b813b3637">本人以前试过重装，效果未证实</a></li><li>assertion · <a href="#row-5aaa487e1424bfb4">本人当时在清理手机空间</a></li><li>evidence · <a href="#row-35f5fd1de7b84fcb">可以试试重新安装应用，而不是继续逐项清理。</a></li><li>evidence · <a href="#row-a7edffb4d1d9d649">我那时也在腾出手机里的存储空间。</a></li><li>evidence · <a href="#row-99557c2b0574e450">我以前在一款通信软件上也试过重装。</a></li><li>branch · <a href="#row-897d9d9073700bb6">成员建议换一种处理方式</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;type&quot;: &quot;thread&quot;,
+  &quot;id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+  &quot;thread_id&quot;: &quot;auto_ep_e84f41f2ff&quot;,
+  &quot;source_type&quot;: &quot;wechat_group&quot;,
+  &quot;session_id&quot;: &quot;public-storage&quot;,
+  &quot;source_name&quot;: &quot;群聊样本·设备&quot;,
+  &quot;title&quot;: &quot;清理设备空间&quot;,
+  &quot;date&quot;: &quot;2000-01-05&quot;,
+  &quot;assertion_count&quot;: 2,
+  &quot;evidence_count&quot;: 3,
+  &quot;branch_count&quot;: 1,
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;time_confidence&quot;: &quot;exact&quot;,
+  &quot;thread_kind&quot;: &quot;thought&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;spans&quot;: [
+    {
+      &quot;start_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:1&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 4
+      },
+      &quot;end_ref&quot;: {
+        &quot;type&quot;: &quot;message&quot;,
+        &quot;id&quot;: &quot;wechat:3&quot;,
+        &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+        &quot;line&quot;: 6
+      },
+      &quot;start&quot;: &quot;2000-01-05T12:00:00+00:00&quot;,
+      &quot;end&quot;: &quot;2000-01-05T12:02:00+00:00&quot;
+    }
+  ],
+  &quot;origin_window_id&quot;: &quot;wx_8198d22633_20000105_1&quot;,
+  &quot;window_resolution&quot;: &quot;original_window&quot;,
+  &quot;window&quot;: {
+    &quot;type&quot;: &quot;window&quot;,
+    &quot;id&quot;: &quot;wx_8198d22633_20000105_1&quot;,
+    &quot;path&quot;: &quot;windows/wechat/0001.jsonl&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;topic_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_2db23b0a8102&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_2db23b0a8102-6d4425e14de3.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;topic_34e885539678&quot;,
+      &quot;path&quot;: &quot;records/entity/topic_34e885539678-0221f7fa0acf.json&quot;
+    }
+  ],
+  &quot;project_refs&quot;: [],
+  &quot;person_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;entity&quot;,
+      &quot;id&quot;: &quot;person:self&quot;,
+      &quot;path&quot;: &quot;records/entity/person-self-6173fec103d5.json&quot;
+    }
+  ],
+  &quot;assertion_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_315221b6&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_315221b6-2a278e201401.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;assertion&quot;,
+      &quot;id&quot;: &quot;asrt_event_33c79391&quot;,
+      &quot;path&quot;: &quot;records/assertion/asrt_event_33c79391-e73274b404d0.json&quot;
+    }
+  ],
+  &quot;evidence_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_2db4258ef4b0&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_2db4258ef4b0-583c24748a8e.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_611d0e5fa9e3&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json&quot;
+    },
+    {
+      &quot;type&quot;: &quot;evidence&quot;,
+      &quot;id&quot;: &quot;ev_e3c7476d692a&quot;,
+      &quot;path&quot;: &quot;records/evidence/ev_e3c7476d692a-bff7d46efff2.json&quot;
+    }
+  ],
+  &quot;reference_refs&quot;: [],
+  &quot;branch_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;branch&quot;,
+      &quot;id&quot;: &quot;br_e84f41f2ff_0&quot;,
+      &quot;path&quot;: &quot;records/branch/br_e84f41f2ff_0-063840cf1c0a.json&quot;
+    }
+  ]
+}</pre></details></article></section><section><h3 class="break">window · 5</h3><article class="card" id="row-ebc38c589699a342"><h3>ai_2c33a21f86_w1</h3><p class="files">window · <a href="memory_repo/windows/ai/0001.jsonl">windows/ai/0001.jsonl:1</a></p><ul><li>message · <a href="#row-794e7318efb70fcd">把标题里的词换成描述结构调整的说法。</a></li><li>message · <a href="#row-88715e6150b68a49">这份说明稿用客观的陈述句来写，不用宣传式小标题。</a></li><li>message · <a href="#row-13822e5f22443e0d">确认使用修改后的标题作为定稿。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;window_id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;session_id&quot;: &quot;public-draft-review&quot;,
+  &quot;day&quot;: &quot;2000-01-02&quot;,
+  &quot;start_at&quot;: &quot;2000-01-02T12:00:00+00:00&quot;,
+  &quot;end_at&quot;: &quot;2000-01-03T12:00:00+00:00&quot;,
+  &quot;message_count&quot;: 3,
+  &quot;chars&quot;: 57,
+  &quot;used_in_demo&quot;: 1,
+  &quot;type&quot;: &quot;window&quot;,
+  &quot;id&quot;: &quot;ai_2c33a21f86_w1&quot;,
+  &quot;message_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-draft-review#0&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 1
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-draft-review#1&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 2
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-draft-review#2&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 3
+    }
+  ]
+}</pre></details></article><article class="card" id="row-7883aab9094852e7"><h3>ai_0ccf3b8c7c_w1</h3><p class="files">window · <a href="memory_repo/windows/ai/0001.jsonl">windows/ai/0001.jsonl:2</a></p><ul><li>message · <a href="#row-5ace6500c4e2afe4">标题初稿先用一个带有彻底调整含义的词。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;window_id&quot;: &quot;ai_0ccf3b8c7c_w1&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;session_id&quot;: &quot;public-draft-start&quot;,
+  &quot;day&quot;: &quot;2000-01-01&quot;,
+  &quot;start_at&quot;: &quot;2000-01-01T12:00:00+00:00&quot;,
+  &quot;end_at&quot;: &quot;2000-01-01T12:00:00+00:00&quot;,
+  &quot;message_count&quot;: 1,
+  &quot;chars&quot;: 19,
+  &quot;used_in_demo&quot;: 1,
+  &quot;type&quot;: &quot;window&quot;,
+  &quot;id&quot;: &quot;ai_0ccf3b8c7c_w1&quot;,
+  &quot;message_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-draft-start#0&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 4
+    }
+  ]
+}</pre></details></article><article class="card" id="row-7975350161201136"><h3>ai_be7e998c16_w1</h3><p class="files">window · <a href="memory_repo/windows/ai/0001.jsonl">windows/ai/0001.jsonl:3</a></p><ul><li>message · <a href="#row-8490f3da6e36d678">有没有理论讨论团队的组织方式会怎样影响软件结构？</a></li><li>message · <a href="#row-a3bbc65f1865d49c">有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。</a></li><li>message · <a href="#row-cbe37ec5fde49615">我的看法是双向的：团队协作方式和技术设计会彼此影响。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;window_id&quot;: &quot;ai_be7e998c16_w1&quot;,
+  &quot;dataset&quot;: &quot;ai&quot;,
+  &quot;session_id&quot;: &quot;public-theory&quot;,
+  &quot;day&quot;: &quot;2000-01-04&quot;,
+  &quot;start_at&quot;: &quot;2000-01-04T12:00:00+00:00&quot;,
+  &quot;end_at&quot;: &quot;2000-01-04T12:02:00+00:00&quot;,
+  &quot;message_count&quot;: 3,
+  &quot;chars&quot;: 81,
+  &quot;used_in_demo&quot;: 1,
+  &quot;type&quot;: &quot;window&quot;,
+  &quot;id&quot;: &quot;ai_be7e998c16_w1&quot;,
+  &quot;message_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-theory#0&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 5
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-theory#1&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 6
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;brain:public-theory#2&quot;,
+      &quot;path&quot;: &quot;sources/ai/0001.jsonl&quot;,
+      &quot;line&quot;: 7
+    }
+  ]
+}</pre></details></article><article class="card" id="row-2e40053042e79288"><h3>wx_f4a03d249b_20000106_1</h3><p class="files">window · <a href="memory_repo/windows/wechat/0001.jsonl">windows/wechat/0001.jsonl:1</a></p><ul><li>message · <a href="#row-c3068435e1647a7a">我在讨论里邀请成员为这个页面提供支持。</a></li><li>message · <a href="#row-44b1c054f34448a8">有成员注意到页面展示的计数有不符合预期的变化。</a></li><li>message · <a href="#row-b6302095a4004d4c">另一位成员疑惑为什么访问者能编辑页面上的图片。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;window_id&quot;: &quot;wx_f4a03d249b_20000106_1&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;session_id&quot;: &quot;public-feedback&quot;,
+  &quot;day&quot;: &quot;2000-01-06&quot;,
+  &quot;start_at&quot;: &quot;2000-01-06T12:00:00+00:00&quot;,
+  &quot;end_at&quot;: &quot;2000-01-06T12:02:00+00:00&quot;,
+  &quot;message_count&quot;: 3,
+  &quot;chars&quot;: 65,
+  &quot;used_in_demo&quot;: 1,
+  &quot;type&quot;: &quot;window&quot;,
+  &quot;id&quot;: &quot;wx_f4a03d249b_20000106_1&quot;,
+  &quot;message_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:4&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 1
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:5&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 2
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:6&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 3
+    }
+  ]
+}</pre></details></article><article class="card" id="row-1a6bf8833109ea8c"><h3>wx_8198d22633_20000105_1</h3><p class="files">window · <a href="memory_repo/windows/wechat/0001.jsonl">windows/wechat/0001.jsonl:2</a></p><ul><li>message · <a href="#row-d856876a4b3f1cd7">我那时也在腾出手机里的存储空间。</a></li><li>message · <a href="#row-2b299e766c06d3f5">可以试试重新安装应用，而不是继续逐项清理。</a></li><li>message · <a href="#row-20849c4b10cfcd91">我以前在一款通信软件上也试过重装。</a></li></ul><details><summary>查看实际记录字段</summary><pre>{
+  &quot;window_id&quot;: &quot;wx_8198d22633_20000105_1&quot;,
+  &quot;dataset&quot;: &quot;wechat&quot;,
+  &quot;session_id&quot;: &quot;public-storage&quot;,
+  &quot;day&quot;: &quot;2000-01-05&quot;,
+  &quot;start_at&quot;: &quot;2000-01-05T12:00:00+00:00&quot;,
+  &quot;end_at&quot;: &quot;2000-01-05T12:02:00+00:00&quot;,
+  &quot;message_count&quot;: 3,
+  &quot;chars&quot;: 54,
+  &quot;used_in_demo&quot;: 1,
+  &quot;type&quot;: &quot;window&quot;,
+  &quot;id&quot;: &quot;wx_8198d22633_20000105_1&quot;,
+  &quot;message_refs&quot;: [
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:1&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 4
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:2&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 5
+    },
+    {
+      &quot;type&quot;: &quot;message&quot;,
+      &quot;id&quot;: &quot;wechat:3&quot;,
+      &quot;path&quot;: &quot;sources/wechat/0001.jsonl&quot;,
+      &quot;line&quot;: 6
+    }
+  ]
+}</pre></details></article></section></div>
+<footer>五维中的个人状态只对当次写作适用；关系索引只记录发言角色，不确认真实身份。此页不代表真实样本的完整覆盖。</footer></main></body></html>

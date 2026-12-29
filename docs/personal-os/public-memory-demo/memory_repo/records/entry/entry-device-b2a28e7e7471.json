@@ -1,0 +1,22 @@
+{
+  "type": "entry",
+  "id": "entry:device",
+  "title": "一次群聊里的设备清理讨论",
+  "summary": "记录当时在做什么、其他人建议什么、本人过去试过什么。不判断效果。",
+  "dataset": "public_paraphrase",
+  "generated_by": "explicit_curation",
+  "status": "candidate",
+  "entry_kind": "event",
+  "blocks": [
+    {
+      "type": "block",
+      "id": "entry:device:b1",
+      "path": "records/block/entry-device-b1-8a78cd7cd684.json"
+    },
+    {
+      "type": "block",
+      "id": "entry:device:b2",
+      "path": "records/block/entry-device-b2-edd479611565.json"
+    }
+  ]
+}

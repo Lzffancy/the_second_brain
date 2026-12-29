@@ -1,0 +1,28 @@
+{
+  "type": "change",
+  "id": "change:wording",
+  "subject": "说明稿标题",
+  "aspect": "标题措辞",
+  "at": "2000-01-02",
+  "reason": "未说明",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "from_step": {
+    "type": "step",
+    "id": "step:draft",
+    "path": "records/step/step-draft-1a0e52bd2762.json"
+  },
+  "to_step": {
+    "type": "step",
+    "id": "step:revision",
+    "path": "records/step/step-revision-55231a683044.json"
+  },
+  "basis_assertion": {
+    "type": "assertion",
+    "id": "asrt_decision_556b38fc",
+    "path": "records/assertion/asrt_decision_556b38fc-597efd6055fe.json"
+  }
+}

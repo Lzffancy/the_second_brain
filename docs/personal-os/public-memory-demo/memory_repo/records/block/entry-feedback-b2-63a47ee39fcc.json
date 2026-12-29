@@ -1,0 +1,25 @@
+{
+  "type": "block",
+  "id": "entry:feedback:b2",
+  "ordinal": 2,
+  "heading": "两条反馈",
+  "body": "分别涉及计数和图片编辑。",
+  "attribution": "other_statement",
+  "entry": {
+    "type": "entry",
+    "id": "entry:feedback",
+    "path": "records/entry/entry-feedback-5eaf3f446340.json"
+  },
+  "citations": [
+    {
+      "type": "branch",
+      "id": "br_6e0fae77c6_0",
+      "path": "records/branch/br_6e0fae77c6_0-047de315e30f.json"
+    },
+    {
+      "type": "branch",
+      "id": "br_6e0fae77c6_1",
+      "path": "records/branch/br_6e0fae77c6_1-60e283a72301.json"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_611d0e5fa9e3",
+  "source_ref": {
+    "type": "message",
+    "id": "wechat:1",
+    "path": "sources/wechat/0001.jsonl",
+    "line": 4
+  },
+  "speaker": "self",
+  "time": "2000-01-05T12:00:00+00:00",
+  "quote": "我那时也在腾出手机里的存储空间。",
+  "dataset": "wechat",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_e84f41f2ff",
+    "path": "records/thread/auto_ep_e84f41f2ff-7516650ed404.json"
+  },
+  "quote_kind": "paraphrase"
+}

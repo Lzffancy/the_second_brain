@@ -1,0 +1,47 @@
+{
+  "type": "assertion",
+  "id": "asrt_decision_61537b94",
+  "assertion_type": "decision",
+  "text": "标题初版使用较强措辞",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": "2000-01-01",
+  "valid_to": null,
+  "as_of": "2000-01-01",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "标题措辞"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_36711c0bfa",
+    "path": "records/thread/auto_ep_36711c0bfa-e0efdb21f670.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_48ba4ad441d8",
+      "path": "records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json"
+    }
+  ],
+  "evolution_steps": [
+    {
+      "type": "step",
+      "id": "step:draft",
+      "path": "records/step/step-draft-1a0e52bd2762.json"
+    }
+  ],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:wording:b1",
+      "path": "records/block/entry-wording-b1-5e3f611c85ed.json"
+    }
+  ]
+}

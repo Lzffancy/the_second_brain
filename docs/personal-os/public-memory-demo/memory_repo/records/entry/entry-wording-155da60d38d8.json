@@ -1,0 +1,27 @@
+{
+  "type": "entry",
+  "id": "entry:wording",
+  "title": "一份稿件的标题怎么确定",
+  "summary": "先选较强措辞，再调整，最后确认修改版。没有记录改词原因。",
+  "dataset": "public_paraphrase",
+  "generated_by": "explicit_curation",
+  "status": "candidate",
+  "entry_kind": "timeline",
+  "blocks": [
+    {
+      "type": "block",
+      "id": "entry:wording:b1",
+      "path": "records/block/entry-wording-b1-5e3f611c85ed.json"
+    },
+    {
+      "type": "block",
+      "id": "entry:wording:b2",
+      "path": "records/block/entry-wording-b2-3dc85daf8fec.json"
+    },
+    {
+      "type": "block",
+      "id": "entry:wording:b3",
+      "path": "records/block/entry-wording-b3-9fc870c44a8c.json"
+    }
+  ]
+}

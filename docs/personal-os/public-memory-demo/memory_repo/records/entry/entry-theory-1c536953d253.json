@@ -1,0 +1,22 @@
+{
+  "type": "entry",
+  "id": "entry:theory",
+  "title": "AI 解释与本人看法分开记",
+  "summary": "AI 补充理论背景；本人另外表达双向影响的看法。",
+  "dataset": "public_paraphrase",
+  "generated_by": "explicit_curation",
+  "status": "candidate",
+  "entry_kind": "note",
+  "blocks": [
+    {
+      "type": "block",
+      "id": "entry:theory:b1",
+      "path": "records/block/entry-theory-b1-b23b19fd5162.json"
+    },
+    {
+      "type": "block",
+      "id": "entry:theory:b2",
+      "path": "records/block/entry-theory-b2-668ee871bd40.json"
+    }
+  ]
+}

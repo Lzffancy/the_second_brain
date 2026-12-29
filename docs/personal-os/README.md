@@ -8,9 +8,27 @@ Personal OS 是一套本地优先的个人知识与上下文系统。工程离�
 | [产品设计](design.md) | 本体语义、数据契约、风险与验证计划 |
 | [系统架构图](architecture.html) | 构建代码、L0–L4 数据层、Agent 如何读目录 |
 | [9 页路演文稿](personal-os-pitch.html) | Why / Who / What、实现、验证结果与下一步 |
-| [公开演示](demo.html) | 用虚构项目演示「索引 → 变化 → 断言 → 引文 → 原话」 |
+| [真实样本脱敏演示](public-memory-demo/index.html) | 直接打开，沿实体或五维索引看到同一份随仓库发布的转述数据 |
+| [虚构回归演示](demo.html) | 不依赖真实素材的星桥项目，用于最小可重复测试 |
 
-HTML 不依赖外部资源。GitHub 文件页用于查看源码；将 `docs/personal-os/` 整体下载到本地，再用浏览器打开 HTML，页间链接可离线使用。路演页底部数字可跳页，也可用浏览器打印。
+HTML 不依赖外部资源。GitHub 文件页用于查看源码；克隆仓库或整目录下载后，在浏览器打开 HTML。路演页底部数字可跳页，也可用浏览器打印。
+
+## 有数据的演示，不需要启动程序
+
+1. 用浏览器打开 [`public-memory-demo/index.html`](public-memory-demo/index.html)。可以查看五维索引、实体索引、原始记录字段，或沿两条路线核对标题变化。
+2. 给 Agent 的目录是 [`public-memory-demo/memory_repo/`](public-memory-demo/memory_repo/)；从 [`START.txt`](public-memory-demo/memory_repo/START.txt) 开始。该目录不是空壳，随仓库提交了真实可读的 JSON、JSONL 和 [`report.json`](public-memory-demo/memory_repo/report.json)。
+3. 这份公开快照取自 **7 条真实 AI 对话消息和 6 条真实微信群消息**的人工转述。离线回放重建 5 个窗口、6 条主线、10 个实体，五维索引均非空；**235 个文件引用零断链**。页面展示的是发布版，不是原始窗口或逐字历史。
+
+**脱敏边界**：保留各案例之内的角色、先后与证据关系；改写每条消息，替换 ID、名称和日期，删除能指向人员、组织、账号、群及内部资料的细节。公开文件只能核对到转述，不能核对私人原文。不提供身份映射，也不评价模型自动抽取质量。具体写作要求限于该稿，成员仅代表观察到的发言角色。
+
+需要验证可重复性时，在仓库根目录运行：
+
+```bash
+python -S -X utf8 -m pipeline.build_public_memory_demo --out data/public-demo-rebuild
+python -S -X utf8 -m unittest discover -s tests -p test_public_memory_demo.py -v
+```
+
+[`public-demo-input.json`](public-demo-input.json) 是发布用转述输入，不是私人导出。构建入口固定读取此文件，不会读取本机聊天。重建命令生成等同的静态页与文件快照；不会覆盖已发布目录。
 
 ## 开箱运行
 
@@ -52,4 +70,4 @@ python -S -X utf8 -m unittest discover -s tests -p test_memory_experiment.py -v
 ## 当前成熟度与公开范围
 
 - 本地真实快照此前回读核对 16,008 个文件引用，无断链；扩展微信完成归一与切窗，未批量语义提炼。自动增量、权限撤回、跨模型对照仍待验证。
-- Git 中只有通用代码、测试、文档、汇总数字与虚构演示。不包含本地真实聊天、数据库、记忆包或凭据。
+- Git 包含人工转述的公开快照、虚构夹具、通用代码和报告。不包含私人逐字聊天、原始 ID、身份映射、原始 SQLite 或凭据。

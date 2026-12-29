@@ -1,0 +1,100 @@
+{
+  "type": "thread",
+  "id": "auto_ep_e84f41f2ff",
+  "thread_id": "auto_ep_e84f41f2ff",
+  "source_type": "wechat_group",
+  "session_id": "public-storage",
+  "source_name": "群聊样本·设备",
+  "title": "清理设备空间",
+  "date": "2000-01-05",
+  "assertion_count": 2,
+  "evidence_count": 3,
+  "branch_count": 1,
+  "confidence": "medium",
+  "time_confidence": "exact",
+  "thread_kind": "thought",
+  "dataset": "wechat",
+  "spans": [
+    {
+      "start_ref": {
+        "type": "message",
+        "id": "wechat:1",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 4
+      },
+      "end_ref": {
+        "type": "message",
+        "id": "wechat:3",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 6
+      },
+      "start": "2000-01-05T12:00:00+00:00",
+      "end": "2000-01-05T12:02:00+00:00"
+    }
+  ],
+  "origin_window_id": "wx_8198d22633_20000105_1",
+  "window_resolution": "original_window",
+  "window": {
+    "type": "window",
+    "id": "wx_8198d22633_20000105_1",
+    "path": "windows/wechat/0001.jsonl",
+    "line": 2
+  },
+  "topic_refs": [
+    {
+      "type": "entity",
+      "id": "topic_2db23b0a8102",
+      "path": "records/entity/topic_2db23b0a8102-6d4425e14de3.json"
+    },
+    {
+      "type": "entity",
+      "id": "topic_34e885539678",
+      "path": "records/entity/topic_34e885539678-0221f7fa0acf.json"
+    }
+  ],
+  "project_refs": [],
+  "person_refs": [
+    {
+      "type": "entity",
+      "id": "person:self",
+      "path": "records/entity/person-self-6173fec103d5.json"
+    }
+  ],
+  "assertion_refs": [
+    {
+      "type": "assertion",
+      "id": "asrt_event_315221b6",
+      "path": "records/assertion/asrt_event_315221b6-2a278e201401.json"
+    },
+    {
+      "type": "assertion",
+      "id": "asrt_event_33c79391",
+      "path": "records/assertion/asrt_event_33c79391-e73274b404d0.json"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_2db4258ef4b0",
+      "path": "records/evidence/ev_2db4258ef4b0-583c24748a8e.json"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_611d0e5fa9e3",
+      "path": "records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_e3c7476d692a",
+      "path": "records/evidence/ev_e3c7476d692a-bff7d46efff2.json"
+    }
+  ],
+  "reference_refs": [],
+  "branch_refs": [
+    {
+      "type": "branch",
+      "id": "br_e84f41f2ff_0",
+      "path": "records/branch/br_e84f41f2ff_0-063840cf1c0a.json"
+    }
+  ]
+}

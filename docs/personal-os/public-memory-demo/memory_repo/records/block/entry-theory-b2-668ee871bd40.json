@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:theory:b2",
+  "ordinal": 2,
+  "heading": "本人观点",
+  "body": "组织方式和软件结构可相互影响。",
+  "attribution": "my_statement",
+  "entry": {
+    "type": "entry",
+    "id": "entry:theory",
+    "path": "records/entry/entry-theory-1c536953d253.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_claim_b394c2ff",
+      "path": "records/assertion/asrt_claim_b394c2ff-2077df269ab0.json"
+    }
+  ]
+}

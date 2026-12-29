@@ -1,0 +1,16 @@
+{
+  "type": "entity",
+  "id": "topic_e14e0ed33cd2",
+  "kind": "topic",
+  "canonical_name": "软件结构",
+  "status": "raw",
+  "dataset": "ontology",
+  "aliases": [],
+  "meta": {
+    "raw_labels": [
+      "软件结构"
+    ],
+    "raw_label_count": 1,
+    "usage_count": 2
+  }
+}

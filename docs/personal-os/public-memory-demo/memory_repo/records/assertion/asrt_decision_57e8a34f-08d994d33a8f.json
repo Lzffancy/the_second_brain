@@ -1,0 +1,48 @@
+{
+  "type": "assertion",
+  "id": "asrt_decision_57e8a34f",
+  "assertion_type": "decision",
+  "text": "确认修订版作为定稿",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": "2000-01-02",
+  "valid_to": null,
+  "as_of": "2000-01-02",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "标题措辞",
+    "内容定稿"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_2a0724e401",
+    "path": "records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_f1d6879fc90c",
+      "path": "records/evidence/ev_f1d6879fc90c-5bfa9efa44cb.json"
+    }
+  ],
+  "evolution_steps": [
+    {
+      "type": "step",
+      "id": "step:confirmed",
+      "path": "records/step/step-confirmed-034135f464df.json"
+    }
+  ],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:wording:b3",
+      "path": "records/block/entry-wording-b3-9fc870c44a8c.json"
+    }
+  ]
+}

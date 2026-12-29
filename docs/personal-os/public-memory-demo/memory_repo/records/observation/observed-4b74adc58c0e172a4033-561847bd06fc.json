@@ -1,0 +1,24 @@
+{
+  "type": "observation",
+  "id": "observed:4b74adc58c0e172a4033",
+  "person_id": "observed:4b74adc58c0e172a4033",
+  "display_name": "界面反馈成员甲",
+  "identity_status": "display_name_only",
+  "note": "仅记录该会话中的发言显示名，未确认身份或长期关系。",
+  "participations": [
+    {
+      "observed_at": "2000-01-06T12:01:00+00:00",
+      "thread": {
+        "type": "thread",
+        "id": "auto_ep_6e0fae77c6",
+        "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+      },
+      "source_ref": {
+        "type": "message",
+        "id": "wechat:5",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 2
+      }
+    }
+  ]
+}

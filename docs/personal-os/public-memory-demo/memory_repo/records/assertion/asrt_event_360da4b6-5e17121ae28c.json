@@ -1,0 +1,41 @@
+{
+  "type": "assertion",
+  "id": "asrt_event_360da4b6",
+  "assertion_type": "event",
+  "text": "本人在群聊邀请成员支持",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": null,
+  "valid_to": null,
+  "as_of": "2000-01-06",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "wechat",
+  "topics": [
+    "界面反馈"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_6e0fae77c6",
+    "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_0768cfa8e03e",
+      "path": "records/evidence/ev_0768cfa8e03e-0cdc58942a7d.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:feedback:b1",
+      "path": "records/block/entry-feedback-b1-c9aa15fe4792.json"
+    }
+  ]
+}

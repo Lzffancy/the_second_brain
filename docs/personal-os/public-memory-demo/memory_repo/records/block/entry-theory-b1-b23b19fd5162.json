@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:theory:b1",
+  "ordinal": 1,
+  "heading": "AI 参考",
+  "body": "系统边界可能映射组织沟通边界。",
+  "attribution": "ai_reference",
+  "entry": {
+    "type": "entry",
+    "id": "entry:theory",
+    "path": "records/entry/entry-theory-1c536953d253.json"
+  },
+  "citations": [
+    {
+      "type": "reference",
+      "id": "ref_e92ff5c06480",
+      "path": "records/reference/ref_e92ff5c06480-3645a2c747dd.json"
+    }
+  ]
+}

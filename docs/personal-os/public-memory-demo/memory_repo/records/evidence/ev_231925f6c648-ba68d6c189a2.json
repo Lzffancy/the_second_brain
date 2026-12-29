@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_231925f6c648",
+  "source_ref": {
+    "type": "message",
+    "id": "brain:public-draft-review#1",
+    "path": "sources/ai/0001.jsonl",
+    "line": 2
+  },
+  "speaker": "self",
+  "time": "2000-01-02T12:01:00+00:00",
+  "quote": "这份说明稿用客观的陈述句来写，不用宣传式小标题。",
+  "dataset": "ai",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_9ed082640d",
+    "path": "records/thread/auto_ep_9ed082640d-f9dd7d422eaf.json"
+  },
+  "quote_kind": "paraphrase"
+}

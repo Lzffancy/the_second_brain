@@ -1,0 +1,22 @@
+{
+  "type": "entry",
+  "id": "entry:feedback",
+  "title": "一次群聊里的界面反馈",
+  "summary": "本人邀请支持，成员提出两个疑问；不能据此确认问题复现或修复。",
+  "dataset": "public_paraphrase",
+  "generated_by": "explicit_curation",
+  "status": "candidate",
+  "entry_kind": "event",
+  "blocks": [
+    {
+      "type": "block",
+      "id": "entry:feedback:b1",
+      "path": "records/block/entry-feedback-b1-c9aa15fe4792.json"
+    },
+    {
+      "type": "block",
+      "id": "entry:feedback:b2",
+      "path": "records/block/entry-feedback-b2-63a47ee39fcc.json"
+    }
+  ]
+}

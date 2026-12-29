@@ -1,0 +1,47 @@
+{
+  "type": "assertion",
+  "id": "asrt_decision_556b38fc",
+  "assertion_type": "decision",
+  "text": "换成描述结构调整的措辞",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": "2000-01-02",
+  "valid_to": null,
+  "as_of": "2000-01-02",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "标题措辞"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_2a0724e401",
+    "path": "records/thread/auto_ep_2a0724e401-7945e3d4a9ae.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_603c9d24f181",
+      "path": "records/evidence/ev_603c9d24f181-2495b1f2359d.json"
+    }
+  ],
+  "evolution_steps": [
+    {
+      "type": "step",
+      "id": "step:revision",
+      "path": "records/step/step-revision-55231a683044.json"
+    }
+  ],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:wording:b2",
+      "path": "records/block/entry-wording-b2-3dc85daf8fec.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "person:self",
+  "kind": "person",
+  "canonical_name": "我",
+  "status": "fixed",
+  "dataset": "ontology",
+  "aliases": [],
+  "meta": {
+    "role": "self"
+  }
+}

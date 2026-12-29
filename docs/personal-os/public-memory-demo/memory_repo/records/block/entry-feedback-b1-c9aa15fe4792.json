@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:feedback:b1",
+  "ordinal": 1,
+  "heading": "发起讨论",
+  "body": "本人邀请成员支持。",
+  "attribution": "my_statement",
+  "entry": {
+    "type": "entry",
+    "id": "entry:feedback",
+    "path": "records/entry/entry-feedback-5eaf3f446340.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_event_360da4b6",
+      "path": "records/assertion/asrt_event_360da4b6-5e17121ae28c.json"
+    }
+  ]
+}

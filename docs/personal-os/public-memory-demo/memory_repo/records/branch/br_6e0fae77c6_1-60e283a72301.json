@@ -1,0 +1,40 @@
+{
+  "type": "branch",
+  "id": "br_6e0fae77c6_1",
+  "title": "成员反馈图片编辑疑问",
+  "branch_type": "elaboration",
+  "owner": "other",
+  "summary": "访问者可以操作页面图片",
+  "relation_to_main": "群内反馈",
+  "dataset": "wechat",
+  "spans": [
+    {
+      "start_ref": {
+        "type": "message",
+        "id": "wechat:6",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 3
+      },
+      "end_ref": {
+        "type": "message",
+        "id": "wechat:6",
+        "path": "sources/wechat/0001.jsonl",
+        "line": 3
+      },
+      "start": "2000-01-06T12:02:00+00:00",
+      "end": "2000-01-06T12:02:00+00:00"
+    }
+  ],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_6e0fae77c6",
+    "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_ea6e23720118",
+      "path": "records/evidence/ev_ea6e23720118-88c2e24a2e94.json"
+    }
+  ]
+}

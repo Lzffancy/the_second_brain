@@ -1,0 +1,16 @@
+{
+  "type": "entity",
+  "id": "topic_a9ad0ef1ddb7",
+  "kind": "topic",
+  "canonical_name": "组织设计",
+  "status": "raw",
+  "dataset": "ontology",
+  "aliases": [],
+  "meta": {
+    "raw_labels": [
+      "组织设计"
+    ],
+    "raw_label_count": 1,
+    "usage_count": 3
+  }
+}

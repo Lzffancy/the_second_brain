@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:wording:b2",
+  "ordinal": 2,
+  "heading": "调整",
+  "body": "换为描述结构调整的措辞。",
+  "attribution": "my_decision",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_decision_556b38fc",
+      "path": "records/assertion/asrt_decision_556b38fc-597efd6055fe.json"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:device:b2",
+  "ordinal": 2,
+  "heading": "他人建议",
+  "body": "成员提议用重装代替逐项清理。",
+  "attribution": "other_statement",
+  "entry": {
+    "type": "entry",
+    "id": "entry:device",
+    "path": "records/entry/entry-device-b2a28e7e7471.json"
+  },
+  "citations": [
+    {
+      "type": "branch",
+      "id": "br_e84f41f2ff_0",
+      "path": "records/branch/br_e84f41f2ff_0-063840cf1c0a.json"
+    }
+  ]
+}

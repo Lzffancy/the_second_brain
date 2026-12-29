@@ -1,0 +1,74 @@
+{
+  "type": "thread",
+  "id": "auto_ep_36711c0bfa",
+  "thread_id": "auto_ep_36711c0bfa",
+  "source_type": "ai_chat",
+  "session_id": "public-draft-start",
+  "source_name": "AI 对话样本",
+  "title": "标题初选",
+  "date": "2000-01-01",
+  "assertion_count": 1,
+  "evidence_count": 1,
+  "branch_count": 0,
+  "confidence": "medium",
+  "time_confidence": "inferred",
+  "thread_kind": "thought",
+  "dataset": "ai",
+  "spans": [
+    {
+      "start_ref": {
+        "type": "message",
+        "id": "brain:public-draft-start#0",
+        "path": "sources/ai/0001.jsonl",
+        "line": 4
+      },
+      "end_ref": {
+        "type": "message",
+        "id": "brain:public-draft-start#0",
+        "path": "sources/ai/0001.jsonl",
+        "line": 4
+      },
+      "start": "2000-01-01T12:00:00+00:00",
+      "end": "2000-01-01T12:00:00+00:00"
+    }
+  ],
+  "origin_window_id": "ai_0ccf3b8c7c_w1",
+  "window_resolution": "original_window",
+  "window": {
+    "type": "window",
+    "id": "ai_0ccf3b8c7c_w1",
+    "path": "windows/ai/0001.jsonl",
+    "line": 2
+  },
+  "topic_refs": [
+    {
+      "type": "entity",
+      "id": "topic_d2fa0c154671",
+      "path": "records/entity/topic_d2fa0c154671-ebc17da74a61.json"
+    }
+  ],
+  "project_refs": [],
+  "person_refs": [
+    {
+      "type": "entity",
+      "id": "person:self",
+      "path": "records/entity/person-self-6173fec103d5.json"
+    }
+  ],
+  "assertion_refs": [
+    {
+      "type": "assertion",
+      "id": "asrt_decision_61537b94",
+      "path": "records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_48ba4ad441d8",
+      "path": "records/evidence/ev_48ba4ad441d8-83f9a429bb4f.json"
+    }
+  ],
+  "reference_refs": [],
+  "branch_refs": []
+}

@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172e26;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(100%,1080px);margin:auto;padding:28px clamp(16px,4vw,42px)}a{color:#205943;text-underline-offset:3px}a:focus-visible{outline:3px solid #245678;outline-offset:3px}h1{font-size:clamp(35px,6vw,61px);line-height:1.12;margin:12px 0}h2{margin:18px 0 9px}p{margin:.5em 0}nav{display:flex;flex-wrap:wrap;gap:6px 15px}.steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}.steps article,.tile{background:#fffef9;border:1px solid #c4d2c7;border-radius:9px;min-width:0;padding:12px}.steps strong,.tile strong{display:block}.steps code,.tile code{overflow-wrap:anywhere}.arrow{align-self:center;color:#205943;font-weight:700;text-align:center}.bridge{text-align:center;color:#205943;font-weight:700;padding:7px}.repo{padding:12px;border:1px solid #a8c2b2;border-radius:11px;background:#e4efe6}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.reader{padding:12px;border:1px solid #adc5d2;border-radius:9px;background:#e7f0f6}small{color:#4d6157;font-size:.85em}.note{font-size:14px}@media(max-width:740px){.steps{grid-template-columns:1fr}.steps .arrow{transform:rotate(90deg)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:370px){.tiles{grid-template-columns:1fr}}@media print{body{background:white}main{padding:0}nav{display:none}.repo,.reader,.steps{break-inside:avoid}}
 </style></head><body><main>
-<nav aria-label="相关材料"><a href="README.md">目录</a><a href="design.md">数据与产品设计</a><a href="personal-os-pitch.html">路演</a><a href="demo.html">样例演示</a></nav>
+<nav aria-label="相关材料"><a href="README.md">目录</a><a href="design.md">数据与产品设计</a><a href="personal-os-pitch.html">路演</a><a href="public-memory-demo/index.html">脱敏样本演示</a></nav>
 <h1>Personal OS 系统架构</h1><p>上面是离线构建，下面是文件阅读。SQLite 不在 Agent 的依赖路径上。</p>
 <section aria-labelledby="build"><h2 id="build">01 · Python 离线构建</h2><div class="steps">
 <article><strong>采集与归一</strong><code>brain/adapters/</code><p>AI 与微信 → 带定位的原始消息</p></article><div class="arrow" aria-hidden="true">→</div>
@@ -20,5 +20,5 @@
 </div></section>
 <div class="bridge" aria-hidden="true">↓</div>
 <section class="reader" aria-labelledby="read"><h2 id="read">03 · Agent 直接读文件</h2><p><code>START.txt</code> → 实体或五维索引 → 结构化记录 → 引文 → 原话所在文件与行号。</p></section>
-<p class="note"><strong>当前边界：</strong>切窗已跑在扩展微信样本上，批量语义提炼尚未完成。图中的本地 Demo 装配与文本导出属于验证原型，可读目录和私有样本不是本目录的发布内容。<a href="demo.html">公开演示用虚构数据</a>。</p>
+<p class="note"><strong>当前边界：</strong>切窗已跑在扩展微信样本上，批量语义提炼尚未完成。图中的本地 Demo 装配与文本导出属于验证原型。<a href="public-memory-demo/index.html">公开版附带真实样本选段的转述与可读目录</a>，不发布私人原文。<a href="demo.html">另有虚构回归演示</a>。</p>
 </main></body></html>

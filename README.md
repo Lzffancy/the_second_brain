@@ -7,7 +7,9 @@
 
 ## Personal OS 文件版
 
-[产品介绍、系统架构、9 页路演和公开演示](docs/personal-os/README.md)。文件版让 Agent 从实体或五维索引沿引用读原话，不依赖下文的旧查询接口。Git 中的演示使用虚构数据，真实记忆目录不入库。
+[产品介绍、系统架构、9 页路演和演示材料](docs/personal-os/README.md)。文件版让 Agent 从实体或五维索引沿引用读取出处，不依赖下文的旧查询接口。
+
+**无需运行代码**：克隆后用浏览器打开 [`docs/personal-os/public-memory-demo/index.html`](docs/personal-os/public-memory-demo/index.html)。演示取自真实 AI 对话和微信群选段，仓库已附带转述后的记忆目录和报告。真实逐字原文与身份映射不入库。
 
 在仓库根目录运行 `python -X utf8 -m pipeline.run_memory_experiment --out data/memory-experiment`，仅需 Python 3.10+（标准库 SQLite 需支持 `json_each`），不装依赖、不配置模型。打开 `data/memory-experiment/memory_repo/START.txt` 即可开始读。[实验方法、验证和自带数据接入](docs/personal-os/README.md#开箱运行)。
 

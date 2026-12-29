@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_bfe2b897d553",
+  "source_ref": {
+    "type": "message",
+    "id": "brain:public-theory#2",
+    "path": "sources/ai/0001.jsonl",
+    "line": 7
+  },
+  "speaker": "self",
+  "time": "2000-01-04T12:02:00+00:00",
+  "quote": "我的看法是双向的：团队协作方式和技术设计会彼此影响。",
+  "dataset": "ai",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_45359a28ba",
+    "path": "records/thread/auto_ep_45359a28ba-701ce06f5361.json"
+  },
+  "quote_kind": "paraphrase"
+}

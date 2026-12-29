@@ -1,0 +1,48 @@
+{
+  "type": "assertion",
+  "id": "asrt_claim_b394c2ff",
+  "assertion_type": "claim",
+  "text": "本人认为两者可相互影响",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "current",
+  "event_time": null,
+  "valid_from": "2000-01-04",
+  "valid_to": null,
+  "as_of": "2000-01-04",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "ai",
+  "topics": [
+    "组织设计",
+    "软件结构"
+  ],
+  "informed_by": [
+    {
+      "type": "reference",
+      "id": "ref_e92ff5c06480",
+      "path": "records/reference/ref_e92ff5c06480-3645a2c747dd.json"
+    }
+  ],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_45359a28ba",
+    "path": "records/thread/auto_ep_45359a28ba-701ce06f5361.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_bfe2b897d553",
+      "path": "records/evidence/ev_bfe2b897d553-993d9cec1fc9.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:theory:b2",
+      "path": "records/block/entry-theory-b2-668ee871bd40.json"
+    }
+  ]
+}

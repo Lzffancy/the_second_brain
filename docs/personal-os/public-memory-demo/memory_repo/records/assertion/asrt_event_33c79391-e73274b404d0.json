@@ -1,0 +1,41 @@
+{
+  "type": "assertion",
+  "id": "asrt_event_33c79391",
+  "assertion_type": "event",
+  "text": "本人当时在清理手机空间",
+  "speaker": "self",
+  "epistemic": "self_stated",
+  "adoption_level": "endorsed",
+  "status": "occurred",
+  "event_time": null,
+  "valid_from": null,
+  "valid_to": null,
+  "as_of": "2000-01-05",
+  "stability": "contextual",
+  "confidence": "medium",
+  "dataset": "wechat",
+  "topics": [
+    "设备存储"
+  ],
+  "informed_by": [],
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_e84f41f2ff",
+    "path": "records/thread/auto_ep_e84f41f2ff-7516650ed404.json"
+  },
+  "evidence_refs": [
+    {
+      "type": "evidence",
+      "id": "ev_611d0e5fa9e3",
+      "path": "records/evidence/ev_611d0e5fa9e3-d5fd532ec6d2.json"
+    }
+  ],
+  "evolution_steps": [],
+  "entry_blocks": [
+    {
+      "type": "block",
+      "id": "entry:device:b1",
+      "path": "records/block/entry-device-b1-8a78cd7cd684.json"
+    }
+  ]
+}

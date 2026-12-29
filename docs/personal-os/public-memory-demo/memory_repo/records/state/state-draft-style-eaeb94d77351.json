@@ -1,0 +1,26 @@
+{
+  "type": "state",
+  "id": "state:draft-style",
+  "attribute": "写作偏好",
+  "value": "客观陈述，避免宣传式标题",
+  "scope": "当次说明稿",
+  "observed_at": "2000-01-02",
+  "valid_from": null,
+  "valid_to": null,
+  "confirmation": "explicit_curation",
+  "note": "只适用于该稿，不推断长期风格。日期为演示占位。",
+  "basis_kind": "message",
+  "quote": "这份说明稿用客观的陈述句来写，不用宣传式小标题。",
+  "subject": {
+    "type": "entity",
+    "id": "person:self",
+    "path": "records/entity/person-self-6173fec103d5.json"
+  },
+  "basis": {
+    "type": "message",
+    "id": "brain:public-draft-review#1",
+    "path": "sources/ai/0001.jsonl",
+    "line": 2
+  },
+  "quote_kind": "paraphrase"
+}

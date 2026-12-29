@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_ea6e23720118",
+  "source_ref": {
+    "type": "message",
+    "id": "wechat:6",
+    "path": "sources/wechat/0001.jsonl",
+    "line": 3
+  },
+  "speaker": "other_human",
+  "time": "2000-01-06T12:02:00+00:00",
+  "quote": "另一位成员疑惑为什么访问者能编辑页面上的图片。",
+  "dataset": "wechat",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_6e0fae77c6",
+    "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+  },
+  "quote_kind": "paraphrase"
+}

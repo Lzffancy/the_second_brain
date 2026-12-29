@@ -1,0 +1,20 @@
+{
+  "type": "block",
+  "id": "entry:wording:b1",
+  "ordinal": 1,
+  "heading": "初选",
+  "body": "初版措辞较强。",
+  "attribution": "my_decision",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "citations": [
+    {
+      "type": "assertion",
+      "id": "asrt_decision_61537b94",
+      "path": "records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json"
+    }
+  ]
+}

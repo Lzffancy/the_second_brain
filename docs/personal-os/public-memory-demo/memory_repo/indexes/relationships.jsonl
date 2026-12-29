@@ -1,0 +1,3 @@
+{"title":"设备讨论成员","identity_status":"display_name_only","target":{"type":"observation","id":"observed:34e84900f1807f3c4e1d","path":"records/observation/observed-34e84900f1807f3c4e1d-e27c1ca88a65.json"}}
+{"title":"界面反馈成员甲","identity_status":"display_name_only","target":{"type":"observation","id":"observed:4b74adc58c0e172a4033","path":"records/observation/observed-4b74adc58c0e172a4033-561847bd06fc.json"}}
+{"title":"界面反馈成员乙","identity_status":"display_name_only","target":{"type":"observation","id":"observed:630f7f87527099471d1d","path":"records/observation/observed-630f7f87527099471d1d-67c2748fef97.json"}}

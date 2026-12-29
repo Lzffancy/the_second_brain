@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_51faeff893e2",
+  "source_ref": {
+    "type": "message",
+    "id": "wechat:5",
+    "path": "sources/wechat/0001.jsonl",
+    "line": 2
+  },
+  "speaker": "other_human",
+  "time": "2000-01-06T12:01:00+00:00",
+  "quote": "有成员注意到页面展示的计数有不符合预期的变化。",
+  "dataset": "wechat",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_6e0fae77c6",
+    "path": "records/thread/auto_ep_6e0fae77c6-6a5789e5ba98.json"
+  },
+  "quote_kind": "paraphrase"
+}

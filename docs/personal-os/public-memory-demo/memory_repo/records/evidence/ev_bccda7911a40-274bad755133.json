@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_bccda7911a40",
+  "source_ref": {
+    "type": "message",
+    "id": "brain:public-theory#0",
+    "path": "sources/ai/0001.jsonl",
+    "line": 5
+  },
+  "speaker": "self",
+  "time": "2000-01-04T12:00:00+00:00",
+  "quote": "有没有理论讨论团队的组织方式会怎样影响软件结构？",
+  "dataset": "ai",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_45359a28ba",
+    "path": "records/thread/auto_ep_45359a28ba-701ce06f5361.json"
+  },
+  "quote_kind": "paraphrase"
+}

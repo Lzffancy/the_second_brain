@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_2db4258ef4b0",
+  "source_ref": {
+    "type": "message",
+    "id": "wechat:2",
+    "path": "sources/wechat/0001.jsonl",
+    "line": 5
+  },
+  "speaker": "other_human",
+  "time": "2000-01-05T12:01:00+00:00",
+  "quote": "可以试试重新安装应用，而不是继续逐项清理。",
+  "dataset": "wechat",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_e84f41f2ff",
+    "path": "records/thread/auto_ep_e84f41f2ff-7516650ed404.json"
+  },
+  "quote_kind": "paraphrase"
+}

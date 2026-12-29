@@ -1,0 +1,25 @@
+{
+  "type": "step",
+  "id": "step:draft",
+  "ordinal": 1,
+  "at": "2000-01-01",
+  "label": "初选",
+  "value": "版本 A（较强措辞）",
+  "entry": {
+    "type": "entry",
+    "id": "entry:wording",
+    "path": "records/entry/entry-wording-155da60d38d8.json"
+  },
+  "assertion": {
+    "type": "assertion",
+    "id": "asrt_decision_61537b94",
+    "path": "records/assertion/asrt_decision_61537b94-e48e28c4bc7f.json"
+  },
+  "changes": [
+    {
+      "type": "change",
+      "id": "change:wording",
+      "path": "records/change/change-wording-6e0e5d3f5483.json"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "evidence",
+  "id": "ev_48ba4ad441d8",
+  "source_ref": {
+    "type": "message",
+    "id": "brain:public-draft-start#0",
+    "path": "sources/ai/0001.jsonl",
+    "line": 4
+  },
+  "speaker": "self",
+  "time": "2000-01-01T12:00:00+00:00",
+  "quote": "标题初稿先用一个带有彻底调整含义的词。",
+  "dataset": "ai",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_36711c0bfa",
+    "path": "records/thread/auto_ep_36711c0bfa-e0efdb21f670.json"
+  },
+  "quote_kind": "paraphrase"
+}

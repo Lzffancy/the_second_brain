@@ -1,0 +1,22 @@
+{
+  "type": "reference",
+  "id": "ref_e92ff5c06480",
+  "source_kind": "assistant",
+  "model": "AI 对话样本",
+  "source_ref": {
+    "type": "message",
+    "id": "brain:public-theory#1",
+    "path": "sources/ai/0001.jsonl",
+    "line": 6
+  },
+  "title": "有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。",
+  "excerpt": "有一种组织设计观点认为，系统边界往往反映建设者之间的沟通边界。",
+  "time": "2000-01-04T12:01:00+00:00",
+  "dataset": "ai",
+  "thread": {
+    "type": "thread",
+    "id": "auto_ep_45359a28ba",
+    "path": "records/thread/auto_ep_45359a28ba-701ce06f5361.json"
+  },
+  "excerpt_kind": "paraphrase"
+}

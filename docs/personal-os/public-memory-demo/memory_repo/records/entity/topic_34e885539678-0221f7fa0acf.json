@@ -1,0 +1,16 @@
+{
+  "type": "entity",
+  "id": "topic_34e885539678",
+  "kind": "topic",
+  "canonical_name": "设备存储",
+  "status": "raw",
+  "dataset": "ontology",
+  "aliases": [],
+  "meta": {
+    "raw_labels": [
+      "设备存储"
+    ],
+    "raw_label_count": 1,
+    "usage_count": 2
+  }
+}
