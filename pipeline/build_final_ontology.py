@@ -143,11 +143,12 @@ def build_label_registry(
     return entities, raw_to_id, raw_to_canonical, info
 
 
-def main() -> int:
-    OUT.mkdir(parents=True, exist_ok=True)
-    threads = read_jsonl(FULL)
-    review = json.loads(REVIEW.read_text(encoding="utf-8"))
-    feedback = json.loads(FEEDBACK.read_text(encoding="utf-8"))
+def main(*, full=None, review_path=None, feedback_path=None, out=None) -> int:
+    out = OUT if out is None else out
+    out.mkdir(parents=True, exist_ok=True)
+    threads = read_jsonl(FULL if full is None else full)
+    review = json.loads((REVIEW if review_path is None else review_path).read_text(encoding="utf-8"))
+    feedback = json.loads((FEEDBACK if feedback_path is None else feedback_path).read_text(encoding="utf-8"))
     decisions = feedback.get("decisions", {})
 
     def is_accept(rid: str) -> bool:
@@ -227,12 +228,12 @@ def main() -> int:
     topic_by_id = {e["id"]: e for e in topic_entities}
     project_by_id = {e["id"]: e for e in project_entities}
     person_by_id = {e["id"]: e for e in person_entities}
-    with (OUT / "entities.jsonl").open("w", encoding="utf-8") as fh:
+    with (out / "entities.jsonl").open("w", encoding="utf-8") as fh:
         for e in entities:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
 
     # ---- SQLite ----
-    db_path = OUT / "ontology.db"
+    db_path = out / "ontology.db"
     if db_path.exists():
         db_path.unlink()
     con = sqlite3.connect(db_path)
@@ -438,7 +439,7 @@ def main() -> int:
     con.executemany("INSERT INTO branches VALUES (?,?,?,?,?,?,?,?,?)", branch_rows)
     con.executemany("INSERT INTO reference_passages VALUES (?,?,?,?,?,?,?,?)", reference_rows)
     con.commit()
-    with (OUT / "threads_normalized.jsonl").open("w", encoding="utf-8") as fh:
+    with (out / "threads_normalized.jsonl").open("w", encoding="utf-8") as fh:
         for row in normalized_rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -472,8 +473,8 @@ def main() -> int:
     summary = {
         "schema": "sb.ontology.final.v1",
         "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "source": "data/ontology/full_v1/threads.jsonl",
-        "review_feedback": "data/ontology/entity_review_v1/feedback_auto.json",
+        "source": "data/ontology/full_v1/threads.jsonl" if full is None else full.name,
+        "review_feedback": "data/ontology/entity_review_v1/feedback_auto.json" if feedback_path is None else feedback_path.name,
         "counts": counts,
         "checks": checks,
         "orphans": orphan,
@@ -490,13 +491,13 @@ def main() -> int:
             "rejected": sum(1 for d in decisions.values() if d.get("decision") == "reject"),
         },
     }
-    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     con.close()
     print(json.dumps({"counts": counts, "checks": checks, "orphans": orphan,
                       "topic_mapping": topic_info, "project_mapping": project_info,
                       "persons": {"candidate": len(person_entities) - 1, "excluded": list(non_person)}},
                      ensure_ascii=False, indent=2))
-    print("final ontology written:", OUT)
+    print("final ontology written:", out)
     return 0
 
 

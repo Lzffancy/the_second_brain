@@ -205,9 +205,10 @@ def call_deepseek(
 # ---------------------------------------------------------------------------
 
 
-def _wechat_messages(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+def _wechat_messages(w: dict[str, Any], *, db: Path | None = None,
+                     utc: bool = False) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     ids = [int(x) for x in (w.get("msg_ids") or [])]
-    conn = sqlite3.connect(WECHAT_DB.resolve().as_uri() + "?mode=ro", uri=True)
+    conn = sqlite3.connect((db or WECHAT_DB).resolve().as_uri() + "?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
@@ -224,7 +225,9 @@ def _wechat_messages(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
         if r is None:
             raise ExtractionError(f"wechat message 不存在：{mid}")
         ts = int(r["ts"] or 0)
-        stamp = dt.datetime.fromtimestamp(ts).astimezone().isoformat(timespec="seconds") if ts else (w.get("start") or "")
+        zone = dt.timezone.utc if utc else None
+        stamp = (dt.datetime.fromtimestamp(ts, zone).astimezone(zone).isoformat(timespec="seconds")
+                 if ts else (w.get("start") or ""))
         sender = r["sender_name"] or ""
         is_self = sender == "我"
         who = "me" if is_self else "other"
@@ -241,12 +244,12 @@ def _wechat_messages(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
     return msgs, meta
 
 
-def _ai_messages(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+def _ai_messages(w: dict[str, Any], *, db: Path | None = None) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     cid = w.get("conv_id") or ""
     seqs = [int(x) for x in (w.get("seqs") or [])]
     if not cid or not seqs:
         raise ExtractionError("AI 窗口缺 conv_id 或 seqs")
-    conn = sqlite3.connect(BRAIN_DB.resolve().as_uri() + "?mode=ro", uri=True)
+    conn = sqlite3.connect((db or BRAIN_DB).resolve().as_uri() + "?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
@@ -281,11 +284,12 @@ def _ai_messages(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, dic
     return msgs, meta
 
 
-def build_window_input(w: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+def build_window_input(w: dict[str, Any], *, source_root: Path | None = None,
+                       utc: bool = False) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     if w.get("source_type") in ("direct", "group"):
-        return _wechat_messages(w)
+        return _wechat_messages(w, db=source_root / "data/wechat/wechat.db" if source_root else None, utc=utc)
     if w.get("source_type") == "ai_chat":
-        return _ai_messages(w)
+        return _ai_messages(w, db=source_root / "data/brain.db" if source_root else None)
     raise ExtractionError(f"未知 source_type：{w.get('source_type')}")
 
 

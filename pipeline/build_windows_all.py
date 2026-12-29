@@ -2,12 +2,25 @@
 输出（派生、可重建，不入 Git）：data/full_run_20261222/windows.jsonl + meta.json + 汇总 md。
 不调用 LLM；只做确定性切窗与基础线索，后续抽取阶段再消费这些窗口。
 """
-import hashlib, json, sqlite3, time, datetime, re, collections, bisect
+import argparse, hashlib, json, sqlite3, time, datetime, re, collections, bisect
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-WX = sqlite3.connect(ROOT / 'data/wechat/wechat.db'); WX.row_factory = sqlite3.Row
-BR = sqlite3.connect(ROOT / 'data/brain.db'); BR.row_factory = sqlite3.Row
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1],
+                    help='Directory containing data/brain.db and data/wechat/wechat.db')
+parser.add_argument('--utc', action='store_true', help='Use UTC for WeChat dates and timestamps')
+args = parser.parse_args()
+ROOT = args.root.resolve()
+
+
+def open_source(path):
+    con = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+WX = open_source(ROOT / 'data/wechat/wechat.db')
+BR = open_source(ROOT / 'data/brain.db')
 OUT = ROOT / 'data' / 'full_run_20261222'; OUT.mkdir(parents=True, exist_ok=True)
 WIN = OUT / 'windows.jsonl'
 
@@ -25,7 +38,12 @@ DOM = {
 }
 RX = {k: re.compile(v, re.I) for k, v in DOM.items()}
 
-def fmt(ts): return datetime.datetime.fromtimestamp(ts).astimezone().isoformat(timespec='seconds')
+def source_time(ts):
+    return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc if args.utc else None)
+
+
+def fmt(ts):
+    return source_time(ts).astimezone(datetime.timezone.utc if args.utc else None).isoformat(timespec='seconds')
 
 def hints(text):
     c = {}
@@ -74,7 +92,7 @@ with open(WIN, 'w', encoding='utf-8') as fo:
         sessions += 1
         days = {}
         for r in rows:
-            d = datetime.datetime.fromtimestamp(r['ts']).strftime('%Y-%m-%d')
+            d = source_time(r['ts']).strftime('%Y-%m-%d')
             days.setdefault(d, []).append(r)
         sid = hashlib.md5(wxid.encode()).hexdigest()[:10]
         for day, rs in days.items():

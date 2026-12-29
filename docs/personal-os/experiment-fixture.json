@@ -1,0 +1,101 @@
+{
+  "schema": "personal-os.replay.v1",
+  "conversations": [
+    {
+      "id": "fixture-original",
+      "source_type": "ai_chat",
+      "name": "虚构 AI",
+      "title": "记录初版发布时间",
+      "messages": [
+        {"seq": 0, "at": "2026-01-12T09:00:00+08:00", "role": "user", "text": "星桥项目先定周三发布。"},
+        {"seq": 1, "at": "2026-01-12T09:01:00+08:00", "role": "assistant", "text": "上线前可以用发布检查清单逐项核对。"},
+        {"seq": 2, "at": "2026-01-12T09:02:00+08:00", "role": "user", "text": "我负责星桥项目的发布协调。"},
+        {"seq": 3, "at": "2026-01-12T09:03:00+08:00", "role": "user", "text": "检查清单先留作参考，还没决定要用。"}
+      ]
+    },
+    {
+      "id": "fixture-revision@chatroom",
+      "source_type": "group",
+      "name": "虚构星桥讨论组",
+      "messages": [
+        {"id": 1, "at": "2026-01-13T09:00:00+08:00", "role": "contact", "sender": "林同学（虚构）", "text": "周五也可以留一个回滚窗口。"},
+        {"id": 2, "at": "2026-01-13T09:01:00+08:00", "role": "user", "text": "星桥项目改为周五发布。"},
+        {"id": 3, "at": "2026-01-13T09:02:00+08:00", "role": "user", "text": "回滚窗口还没决定。"}
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "anchor": "brain:fixture-original#0",
+      "output": {"threads": [{
+        "title": "星桥初版安排", "thread_kind": "thought", "topics": ["发布时间"], "projects": ["星桥项目"],
+        "confidence": "high", "spans": [{"start": "m0", "end": "m3"}],
+        "assertions": [
+          {"assertion_type": "decision", "text": "初步选择周三发布", "topics": ["发布时间"], "status": "occurred",
+           "epistemic": "self_stated", "adoption_level": "endorsed", "confidence": "high",
+           "evidence": [{"m": "m0", "quote": "星桥项目先定周三发布。"}]},
+          {"assertion_type": "profile_fact", "text": "本人负责发布协调", "topics": ["发布协调"],
+           "epistemic": "self_stated", "adoption_level": "endorsed", "confidence": "high",
+           "evidence": [{"m": "m2", "quote": "我负责星桥项目的发布协调。"}]},
+          {"assertion_type": "open_loop", "text": "尚未决定采用检查清单", "topics": ["发布检查清单"],
+           "epistemic": "self_stated", "adoption_level": "endorsed", "confidence": "high",
+           "evidence": [{"m": "m3", "quote": "检查清单先留作参考，还没决定要用。"}], "informed_by": ["m1"]}
+        ]
+      }]}
+    },
+    {
+      "anchor": "wechat:1",
+      "output": {"threads": [{
+        "title": "星桥发布时间调整", "thread_kind": "thought", "topics": ["发布时间", "回滚窗口"], "projects": ["星桥项目"],
+        "confidence": "high", "spans": [{"start": "m0", "end": "m2"}],
+        "branches": [{"title": "林同学的提议", "branch_type": "elaboration", "owner": "other",
+          "summary": "建议考虑回滚窗口", "relation_to_main": "同一次发布讨论",
+          "spans": [{"start": "m0", "end": "m0"}], "evidence": [{"m": "m0", "quote": "周五也可以留一个回滚窗口。"}]}],
+        "assertions": [
+          {"assertion_type": "decision", "text": "将发布时间改为周五", "topics": ["发布时间"], "status": "occurred",
+           "epistemic": "self_stated", "adoption_level": "endorsed", "confidence": "high",
+           "evidence": [{"m": "m1", "quote": "星桥项目改为周五发布。"}]},
+          {"assertion_type": "open_loop", "text": "回滚窗口仍未确定", "topics": ["回滚窗口"],
+           "epistemic": "self_stated", "adoption_level": "endorsed", "confidence": "high",
+           "evidence": [{"m": "m2", "quote": "回滚窗口还没决定。"}]}
+        ]
+      }]}
+    }
+  ],
+  "bindings": {
+    "initial": {"anchor": "brain:fixture-original#0", "kind": "assertion", "index": 0},
+    "revised": {"anchor": "wechat:1", "kind": "assertion", "index": 0},
+    "pending": {"anchor": "wechat:1", "kind": "assertion", "index": 1},
+    "suggestion": {"anchor": "wechat:1", "kind": "branch", "index": 0},
+    "ai-checklist": {"anchor": "brain:fixture-original#0", "kind": "reference", "index": 0}
+  },
+  "curation": {
+    "entries": [
+      {"id": "entry:fixture-planning", "kind": "timeline", "title": "星桥发布安排变化", "summary": "这两段原话记录的是计划，不是发布完成。",
+       "dataset": "synthetic", "views": ["Memory", "Evolution"], "blocks": [
+         {"heading": "最初安排", "body": "先定周三。", "attribution": "my_decision", "citations": [{"kind": "assertion", "id": "@initial"}]},
+         {"heading": "调整安排", "body": "后来改成周五。", "attribution": "my_decision", "citations": [{"kind": "assertion", "id": "@revised"}]}
+       ]},
+      {"id": "entry:fixture-checklist", "kind": "note", "title": "发布讨论中的建议与未决事项", "summary": "明确区分 AI 的建议、成员建议与本人的未决说明。",
+       "dataset": "synthetic", "views": ["Knowledge"], "blocks": [
+         {"heading": "检查清单", "body": "AI 提到检查清单；没有材料证明用了这份建议。", "attribution": "ai_reference", "citations": [{"kind": "reference", "id": "@ai-checklist"}]},
+         {"heading": "回滚窗口建议", "body": "林同学建议考虑回滚窗口。", "attribution": "other_statement", "citations": [{"kind": "branch", "id": "@suggestion"}]},
+         {"heading": "本人确认的状态", "body": "回滚时间未定。", "attribution": "my_statement", "citations": [{"kind": "assertion", "id": "@pending"}]}
+       ]}
+    ],
+    "profile_states": [
+      {"id": "state:fixture-coordination", "subject_id": "person:self", "attribute": "项目职责", "value": "发布协调", "scope": "星桥项目",
+       "observed_at": "2026-01-12", "note": "仅为该日自述，未复核是否仍有效。", "basis_id": "brain:fixture-original#2", "quote": "我负责星桥项目的发布协调。"}
+    ],
+    "evolution": {
+      "steps": [
+        {"id": "step:fixture-initial", "entry_id": "entry:fixture-planning", "ordinal": 1, "at": "2026-01-12", "label": "初版", "value": "周三", "assertion_id": "@initial"},
+        {"id": "step:fixture-revised", "entry_id": "entry:fixture-planning", "ordinal": 2, "at": "2026-01-13", "label": "调整", "value": "周五", "assertion_id": "@revised"}
+      ],
+      "changes": [
+        {"id": "change:fixture-release-day", "entry_id": "entry:fixture-planning", "subject": "星桥项目", "aspect": "发布时间", "from_step_id": "step:fixture-initial", "to_step_id": "step:fixture-revised",
+         "at": "2026-01-13", "reason": "未说明", "basis_assertion_id": "@revised"}
+      ]
+    }
+  }
+}

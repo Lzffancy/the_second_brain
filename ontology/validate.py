@@ -49,28 +49,29 @@ def read_md(path):
     if not m: raise ValueError("找不到 ```json 机器数据块")
     return fm, json.loads(m.group(1))
 
-def db_lookup(ref):
+def db_lookup(ref, *, source_root=None):
+    root = source_root or ROOT
     if ref.startswith("wechat:"):
         mid = ref.split(":", 1)[1]
-        con = sqlite3.connect(f"file:{ROOT/'data/wechat/wechat.db'}?mode=ro", uri=True)
+        con = sqlite3.connect((root / "data/wechat/wechat.db").resolve().as_uri() + "?mode=ro", uri=True)
         r = con.execute("SELECT text FROM messages WHERE id=?", (mid,)).fetchone(); con.close()
         return (r[0] if r else None), "human"
     if ref.startswith("brain:"):
         rest = ref.split(":", 1)[1]
         if "#" not in rest: return None, "bad"
         cid, seq = rest.rsplit("#", 1)
-        con = sqlite3.connect(f"file:{ROOT/'data/brain.db'}?mode=ro", uri=True)
+        con = sqlite3.connect((root / "data/brain.db").resolve().as_uri() + "?mode=ro", uri=True)
         r = con.execute("SELECT role, content FROM messages WHERE conversation_id=? AND seq=?", (cid, int(seq))).fetchone(); con.close()
         if not r: return None, "bad"
         return r[1], r[0]
     return None, "bad"
 
-def check_ref_exists(ref):
+def check_ref_exists(ref, *, source_root=None):
     if ref.startswith("user:"): return bool(re.match(r"^user:\d{4}-\d{2}-\d{2}T", ref))
-    txt, meta = db_lookup(ref)
+    txt, meta = db_lookup(ref, source_root=source_root)
     return txt is not None
 
-def validate_file(path, seen_ep, seen_asrt, seen_ev):
+def validate_file(path, seen_ep, seen_asrt, seen_ev, *, source_root=None):
     issues = []
     try: fm, data = read_md(path)
     except Exception as e: return [f"解析失败: {e}"]
@@ -105,7 +106,7 @@ def validate_file(path, seen_ep, seen_asrt, seen_ev):
                 r = sp.get(k,"")
                 if fm.get("source_type") == "ai_chat" and not r.startswith("brain:"): issues.append(f"AI spans {k} 必须是 brain:")
                 if fm.get("source_type") != "ai_chat" and not r.startswith(("wechat:","user:")): issues.append(f"微信 spans {k} 必须是 wechat:")
-                if r and not check_ref_exists(r): issues.append(f"spans[{i}].{k} 引用不存在: {r}")
+                if r and not check_ref_exists(r, source_root=source_root): issues.append(f"spans[{i}].{k} 引用不存在: {r}")
             if not is_iso(sp.get("start","")) or not is_iso(sp.get("end","")): issues.append(f"spans[{i}] 时间非 ISO")
             if sp.get("start") and sp.get("end") and is_iso(sp["start"]) and is_iso(sp["end"]) and sp["start"] > sp["end"]:
                 issues.append(f"spans[{i}] start > end")
@@ -126,13 +127,13 @@ def validate_file(path, seen_ep, seen_asrt, seen_ev):
             if not re.match(r"^user:\d{4}-\d{2}-\d{2}T", sr): issues.append(f"user source_ref 格式应为 user:<ISO时间>#<slug>: {sr}")
         elif sr.startswith("wechat:"):
             if fm.get("source_type") == "ai_chat": issues.append(f"AI 对话 evidence 必须来自 brain: {e_id}")
-            txt, meta = db_lookup(sr)
+            txt, meta = db_lookup(sr, source_root=source_root)
             if txt is None: issues.append(f"微信消息不存在: {sr}")
             elif norm(e.get("quote")) not in norm(txt): issues.append(f"quote 非原文子串: {e_id}")
         elif sr.startswith("brain:"):
             if fm.get("source_type") != "ai_chat": issues.append(f"微信样例 evidence 应来自 wechat: {e_id}")
             if e.get("speaker") != "self": issues.append(f"AI 对话 evidence 只能来自自我(user): {e_id}")
-            txt, meta = db_lookup(sr)
+            txt, meta = db_lookup(sr, source_root=source_root)
             if txt is None: issues.append(f"AI 消息不存在: {sr}")
             elif meta != "user": issues.append(f"AI 对话 evidence 必须取 user 消息，不能取 assistant: {e_id}")
             elif norm(e.get("quote")) not in norm(txt): issues.append(f"quote 非原文子串: {e_id}")
@@ -147,7 +148,7 @@ def validate_file(path, seen_ep, seen_asrt, seen_ev):
             sr = r.get("source_ref","")
             if not sr.startswith("brain:"): issues.append(f"assistant reference 必须来自 brain: {rid}")
             else:
-                txt, meta = db_lookup(sr)
+                txt, meta = db_lookup(sr, source_root=source_root)
                 if txt is None: issues.append(f"reference 消息不存在: {rid}")
                 elif meta != "assistant": issues.append(f"assistant reference 指向的不是 assistant 消息: {rid}")
     if set(fm.get("reference_ids") or []) != set(refmap): issues.append("frontmatter.reference_ids 与 JSON reference_passages 不一致")
