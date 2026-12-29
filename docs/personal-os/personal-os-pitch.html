@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Personal OS · 路演</title>
+<style>
+:root{--paper:#f4f3ed;--ink:#162e27;--muted:#586960;--line:#cdd8cd;--green:#1d5944;--deep:#153d31;--mint:#e4efe6;--sun:#f1d682;--sand:#f7ead7;--coral:#b4593c;--blue:#345c77;--sky:#e7f0f6;--serif:Georgia,"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-snap-type:y proximity;scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:3px}nav.deck{position:fixed;right:18px;bottom:18px;z-index:5;display:flex;gap:5px;padding:7px 9px;border:1px solid var(--line);border-radius:999px;background:#fffefaee;box-shadow:0 3px 12px #11332412}nav.deck a{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;text-decoration:none;font-size:12px;font-weight:650;color:var(--green)}nav.deck a:hover,nav.deck a:focus-visible{background:var(--green);color:#fff;outline:none}.slide{position:relative;width:min(1380px,100%);margin:auto;min-height:100vh;scroll-snap-align:start;padding:clamp(38px,7vh,86px) clamp(22px,6vw,92px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line)}.kicker{display:flex;gap:12px;align-items:center;color:var(--green);font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.kicker:before{content:"";width:23px;height:1px;background:currentColor}.slide h1{font:700 clamp(44px,7.6vw,104px)/1.04 var(--serif);letter-spacing:-.055em}h1 small{display:block;font:500 clamp(19px,2.45vw,34px)/1.45 var(--serif);letter-spacing:-.01em;margin-top:18px;color:#d6e7dc}.slide h2{font:700 clamp(33px,5.1vw,68px)/1.16 var(--serif);letter-spacing:-.045em;margin:15px 0 13px}.lead{font-size:clamp(17px,1.75vw,23px);line-height:1.65;max-width:880px;color:var(--muted)}.accent{color:var(--green)}.mark{display:inline-block;background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 3px}.rule{height:1px;background:var(--line);margin:22px 0}.grid{display:grid;gap:14px}.g2{grid-template-columns:1.05fr 1fr}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:19px 21px}.card h3{font-size:19px;line-height:1.35;margin-bottom:7px}.card p{color:var(--muted);font-size:14px}.card .num{display:block;font:700 34px/1 var(--serif);color:var(--green);margin-bottom:13px}.card .tag{display:inline-block;padding:2px 8px;border-radius:5px;background:var(--mint);color:var(--green);font-size:11px;font-weight:750;margin-bottom:11px}.card.hot{background:var(--sand);border-color:#d7bd98}.card.hot .tag{background:var(--sun);color:#5d471e}.card.cool{background:var(--sky);border-color:#b9ccd9}.card.cool .tag{background:#d2e2ef;color:var(--blue)}.cover{background:var(--deep);color:#f5f3e9;border-bottom:0;padding-top:clamp(46px,9vh,110px)}.cover .kicker{color:#a7d5bb}.cover .lead{color:#d9e6dc}.cover .quote{font:600 clamp(22px,2.4vw,32px)/1.45 var(--serif);color:var(--sun);max-width:790px;margin-top:26px}.cover .cover-meta{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-top:48px}.cover .cover-meta p{color:#b8d0c1;font-size:13px}.cover .cover-meta a{color:#f5f3e9}.cover-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;max-width:1050px}.cover-strip div{border-top:1px solid #6f9885;padding-top:10px;color:#bbd3c4;font-size:12px}.cover-strip strong{display:block;font:700 32px/1.15 var(--serif);color:#fffdf5;margin-bottom:3px}.flow{display:grid;grid-template-columns:1fr 32px 1.35fr 32px 1fr;gap:8px;align-items:stretch;margin-top:25px}.flow .node{border:1px solid var(--line);border-radius:12px;background:#fffefa;padding:17px 18px;display:flex;flex-direction:column;justify-content:center}.flow .node strong{font:700 19px/1.35 var(--serif)}.flow .node span{font-size:13px;color:var(--muted);margin-top:5px}.flow .arrow{display:grid;place-items:center;color:var(--green);font-size:26px}.flow .hub{background:var(--green);border-color:var(--green);color:#fffefa}.flow .hub span{color:#d0e5d9}.flow .agent{border-style:dashed;background:transparent}.quote-block{border-left:4px solid var(--coral);padding:7px 0 7px 18px;margin:22px 0 0;font:600 clamp(20px,2.5vw,32px)/1.45 var(--serif)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px}.table{width:100%;border-collapse:collapse;font-size:14px}.table th{text-align:left;background:var(--mint);color:var(--green);font-size:12px;padding:8px 11px;border-bottom:1px solid var(--line)}.table td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}.table td:first-child{font-weight:650}.view{display:grid;grid-template-columns:145px 1fr 1.1fr;gap:13px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}.view strong{font:700 18px/1.3 var(--serif)}.view span{font-size:13px;color:var(--muted)}.view q{font-size:14px}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:19px}.five article{padding:13px 13px 12px;border:1px solid var(--line);border-radius:10px;background:#fffefa}.five b{display:block;color:var(--green);font-size:13px;margin-bottom:6px}.five p{font-size:12px;color:var(--muted);line-height:1.55}.arch{display:grid;gap:8px;margin-top:20px}.arch .layer{display:grid;grid-template-columns:165px 1fr;gap:15px;border:1px solid var(--line);border-radius:10px;padding:12px 15px;background:#fffefa}.arch .layer b{font:650 15px/1.4 var(--serif);color:var(--green)}.arch .layer span{font-size:13px;color:var(--muted)}.arch .layer.core{background:var(--mint);border-color:#a8c9b3}.arch .layer.api{background:var(--green);border-color:var(--green);color:white}.arch .layer.api b,.arch .layer.api span{color:white}.trust{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.trust span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid #a8c9b3;background:#f5faf5;color:var(--green)}.progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.progress article{border-top:3px solid var(--green);padding:10px 4px 0}.progress h3{font-size:17px}.progress p{font-size:13px;color:var(--muted)}.progress .small{font-size:11px;color:var(--coral);font-weight:700}.status-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.judge{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}.score{display:grid;grid-template-columns:78px 1fr 42px;gap:9px;align-items:center;font-size:13px;margin:10px 0}.bar{height:8px;background:#dfe7df;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:inherit}.verdict{padding:21px 22px;border-radius:14px;background:var(--deep);color:#f6f4e8}.verdict h3{font:700 28px/1.25 var(--serif);margin:8px 0 11px}.verdict p{font-size:14px;color:#d7e6db}.verdict .tag{display:inline-block;color:#e6d28e;font-size:11px;font-weight:700;letter-spacing:.09em}.note{font-size:12px;color:var(--muted);margin-top:14px}.source{font-size:12px;color:var(--muted);margin-top:18px}.source a{color:var(--green)}.end{background:var(--green);color:#fffdf5;border-bottom:0}.end .kicker{color:#d5e6d0}.end .lead{color:#e3eee5}.end h2{color:#fffdf5}.end .linkbox{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.end .linkbox a{padding:9px 13px;border:1px solid #a8c9b3;border-radius:7px;text-decoration:none;font-size:13px}.end .linkbox a:hover{background:#2b6c52}.slide .page{position:absolute;left:clamp(22px,6vw,92px);bottom:20px;color:var(--muted);font:12px/1 var(--sans);letter-spacing:.06em}.cover .page,.end .page{color:#a7c5b3}.slide .label{position:absolute;right:clamp(22px,6vw,92px);bottom:20px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.cover .label,.end .label{color:#a7c5b3}@media(max-width:860px){.flow{grid-template-columns:1fr;gap:6px}.flow .arrow{transform:rotate(90deg);height:22px}.g3,.g4,.five,.cover-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.twocol,.status-grid,.judge{grid-template-columns:1fr}.view{grid-template-columns:1fr;gap:2px}.arch .layer{grid-template-columns:1fr;gap:3px}.slide{min-height:auto;padding-top:60px;padding-bottom:68px}}@media(max-width:520px){.g3,.g4,.five,.cover-strip,.progress{grid-template-columns:1fr}.slide h1{font-size:42px}.slide h2{font-size:32px}nav.deck{display:none}}@media print{html{scroll-snap-type:none}body{background:white}nav.deck{display:none}.slide{min-height:auto;height:100vh;page-break-after:always;padding:32px 42px;border:0}.cover,.end,.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav class="deck" aria-label="切换到路演页"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a></nav>
+
+<section class="slide cover" id="s1">
+  <div class="kicker">Personal OS · Roadshow draft · 2026.12</div>
+  <h1 style="margin-top:22px">Personal OS<small>属于自己的个人知识与上下文引擎</small></h1>
+  <p class="lead" style="margin-top:24px;max-width:690px">把你和 AI、和朋友的长期对话，变成一套存在自己设备上、能被有权读取文件的 Agent 使用的个人知识。让每个模型都能接着你的思路工作。</p>
+  <p class="quote">重点不是“让 AI 记住聊天”。<br>是让它知道：我以前怎么想，今天什么还成立，下一步还需要问你什么。</p>
+  <div class="cover-strip" aria-label="Demo facts">
+    <div><strong>13,609</strong>本地原始记录</div>
+    <div><strong>44</strong>实体 · AI 20 / 微信 23</div>
+    <div><strong>6</strong>可读案例</div>
+    <div><strong>5</strong>同一批证据的五种读法</div>
+  </div>
+  <div class="cover-meta"><p>本地优先 · 证据可回溯 · Agent-ready<br>Roadshow deck · 不是已上线产品说明</p><p><a href="#s2">往下看：WHY → WHO → WHAT → HOW → NOW</a></p></div>
+  <span class="page">01 / 09</span><span class="label">Cover</span>
+</section>
+
+<section class="slide" id="s2">
+  <div class="kicker">01 / WHY · 为什么需要 Personal OS</div>
+  <h2>你换一个模型，<br>思路不该重新开始。</h2>
+  <p class="lead">同一个人，会在 ChatGPT、Claude、Codex、WorkBuddy 里聊不同问题，也会在微信里和朋友讨论。记录分散，模型每次都从空白开始：不知道上次为什么否掉一个方案，不知道你刚改变了一个前提，也不知道哪些旧信息已经不能再用。</p>
+  <div class="rule"></div>
+  <div class="grid g3">
+    <article class="card"><span class="tag">数据分散</span><h3>记忆没有自己的家</h3><p>AI 对答、微信和工作记录在各自的平台里。换平台，历史就断；没有一份可携带的“我的上下文”。</p></article>
+    <article class="card hot"><span class="tag">通用回答</span><h3>模型很懂“通常”，但不了解你的处境</h3><p>没有个人历史，买车、选项目、做取舍只能给通用建议；找到了某段聊天，也未必知道它今天是否还有效。</p></article>
+    <article class="card cool"><span class="tag">信任缺口</span><h3>“记住了”不等于“用对了”</h3><p>把朋友建议写成你的决定、把 AI 解释当成你的观点、把去年的预算当今天现金——这些不是更少遗忘能解决的。</p></article>
+  </div>
+  <blockquote class="quote-block">我们缺的不是更多聊天记录，而是一层把你的历史变成可核对、可更新、可调用的个人上下文。</blockquote>
+  <span class="page">02 / 09</span><span class="label">Why</span>
+</section>
+
+<section class="slide" id="s3">
+  <div class="kicker">02 / WHO · 谁先需要它</div>
+  <h2>先服务“多模型、长项目、<br>要自己掌控数据”的人。</h2>
+  <div class="twocol" style="margin-top:20px">
+    <div>
+      <p class="lead">不是一上来做所有人的“第二大脑”。第一批用户有反复发生的任务、散落的 AI 对话，并且会因为换模型或需要回溯而付出真实成本。</p>
+      <div class="grid g2" style="margin-top:19px">
+        <article class="card"><span class="tag">首批用户</span><h3>多模型重度使用者</h3><p>独立开发者、产品／研究者、长期做个人项目的人；同时用多个 AI，思考和决策持续数月。</p></article>
+        <article class="card hot"><span class="tag">付费动机</span><h3>隐私敏感的知识工作者</h3><p>相关记忆涉及个人经历、关系和未公开决策；不愿意把完整历史永久交给单一平台。</p></article>
+      </div>
+    </div>
+    <div class="card cool" style="padding:23px 26px">
+      <span class="tag">Jobs to be done</span>
+      <h3 style="font:700 26px/1.35 var(--serif);margin:8px 0 16px">当我又碰到同一类问题，我希望……</h3>
+      <div class="view"><strong>找回</strong><span>当时谁说过什么</span><q>“我上次为什么没做这个项目？”</q></div>
+      <div class="view"><strong>理解</strong><span>我实际形成了什么判断</span><q>“我对 AI 辅助决策是怎么看的？”</q></div>
+      <div class="view"><strong>更新</strong><span>什么变了，什么没变</span><q>“这个决定变了吗？为什么？”</q></div>
+      <div class="view"><strong>行动</strong><span>今天要决定，缺什么依据</span><q>“这个选项适合现在的我吗？”</q></div>
+      <p class="note" style="margin-top:15px">首个落点：个人知识管理与决策上下文，不取代通用聊天模型。</p>
+    </div>
+  </div>
+  <span class="page">03 / 09</span><span class="label">Who</span>
+</section>
+
+<section class="slide" id="s4">
+  <div class="kicker">03 / WHAT · 产品是什么</div>
+  <h2>Personal OS<br>是 Agent 的个人上下文层。</h2>
+  <p class="lead">对你是一份可带走的个人知识；对 Agent 是一个可以像读代码一样打开的文本目录。它不替你回答所有问题，而是把“你以前说过什么、现在什么还成立、哪里不知道”交到当前模型手里。</p>
+  <div class="flow" aria-label="Personal OS 产品结构">
+    <div class="node"><strong>我的数字痕迹</strong><span>AI 对话 · 微信群聊 · 工作记录</span></div>
+    <div class="arrow">→</div>
+    <div class="node hub"><strong>Personal OS · 本地</strong><span>原始证据 → 结构化记录 → 实体索引 + 五维索引<br>每条带证据的结论可回到原话</span></div>
+    <div class="arrow">→</div>
+    <div class="node agent"><strong>有文件读取权限的 Agent</strong><span>直接打开记忆目录<br>从索引进入，沿引用核对原话</span></div>
+  </div>
+  <div class="five">
+    <article><b>Memory · 记忆</b><p>发生过什么、谁说过什么。<br>事件页 + 原话。</p></article>
+    <article><b>Knowledge · 知识</b><p>概念、解释、观点、方法、方案。<br>可复用的知识页。</p></article>
+    <article><b>Profile · 当前画像</b><p>只放本人明确说过的状态、目标和约束；标范围和日期。</p></article>
+    <article><b>Evolution · 演变</b><p>同一对象同一方面如何变化；原因未知就说未知。</p></article>
+    <article><b>Relationships · 关系</b><p>真人、参与角色和互动出处；同群不等于朋友。</p></article>
+  </div>
+  <p class="note">五个索引不是五份数据。同一条项目记录可以同时出现在 Memory 与 Knowledge，两处导航仍指向同一份正文。</p>
+  <span class="page">04 / 09</span><span class="label">What</span>
+</section>
+
+<section class="slide" id="s5">
+  <div class="kicker">04 / HOW · 工程结构与架构</div>
+  <h2>离线整理好记忆，<br>使用时直接读文件。</h2>
+  <div class="arch">
+    <div class="layer"><b>L0 原始消息 / L1 处理窗口</b><span>保留说话人、时间和原文定位；窗口按来源规则确定性分批，不等于主题。</span></div>
+    <div class="layer"><b>L2 语义记录</b><span>样本提炼主线、断言、引文和实体。出处能核对，不代表结论一定正确。</span></div>
+    <div class="layer core"><b>L3 可读文件</b><span>条目、画像状态、演变步骤和发言线索写成结构化文本。SQLite 只在构建侧使用。</span></div>
+    <div class="layer api"><b>L4 生成实体与五维索引</b><span>Agent 从普通目录的索引或记录开始，沿类型、ID、路径和行号读回证据，无需查询服务。</span></div>
+  </div>
+  <div class="trust"><span>本地优先</span><span>原文可回链</span><span>人物与观点归属分开</span><span>计划 ≠ 完成</span><span>过期 ≠ 当前</span><span>纠错优先于重跑</span><span>未命中要承认未知</span></div>
+  <p class="note">首版不需要 Neo4j、向量库或多 Agent 编排；先证明一条真实链路。可视化只是审阅入口，不能拿共现连线的图当事实关系。</p>
+  <span class="page">05 / 09</span><span class="label">How</span>
+</section>
+
+<section class="slide" id="s6">
+  <div class="kicker">05 / WHAT WE HAVE · 现在到了哪</div>
+  <h2>最小链路已跑通，<br>自动提炼仍待验证。</h2>
+  <div class="status-grid">
+    <div>
+      <div class="progress">
+        <article><span class="small">已跑通</span><h3>数据进入本地</h3><p>AI 36 条 + 微信 13,573 条样本记录（含旧样本重叠），按窗口组织；不依赖外部数据库。</p></article>
+        <article><span class="small">已跑通</span><h3>五类视图 + 证据回看</h3><p>6 个可读案例；44 个实体（AI 20、微信 23、本人 1）；2 条画像状态、1 条明确的标题演变。</p></article>
+        <article><span class="small">文件引用通过</span><h3>Agent 有一份可读目录</h3><p>一次本地快照中，16,008 个文件引用零断链；从实体与变化索引都能读回原话。</p></article>
+      </div>
+      <div class="note">当前条目和新增实体由当前会话整理并附原话；<strong>不是仓库自动抽取结果</strong>。Agent 回答质量也还没有和“只搜原文”的基线比较。</div>
+    </div>
+    <div class="card hot">
+      <span class="tag">路演中必须诚实说明</span>
+      <h3 style="font:700 24px/1.3 var(--serif);margin:8px 0 12px">哪些还不是答案</h3>
+      <table class="table"><tr><td>自动提炼</td><td>尚未对同一批窗口做盲抽检与错误率</td></tr><tr><td>画像 / 决策</td><td>样本只有身份自述，缺资源与约束；购车式建议尚不能证真</td></tr><tr><td>关系</td><td>群友显示名未做真实身份消歧，不建立好友或同事关系</td></tr><tr><td>多端</td><td>只读文件路线已验证，独立 Agent 的回答质量还未盲测</td></tr></table>
+    </div>
+  </div>
+  <div class="source">公开材料：<a href="./demo.html">虚构样例演示</a> · 本地验证快照仅公布汇总，不包含任何原始记录</div>
+  <span class="page">06 / 09</span><span class="label">Evidence</span>
+</section>
+
+<section class="slide" id="s7">
+  <div class="kicker">06 / HOW WE GET THERE · 路线</div>
+  <h2>先证明“自动整理对”，<br>再证明“辅助决策好”。</h2>
+  <div class="progress" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <article><span class="small">NEXT · 1</span><h3>小样本自动抽取</h3><p>拿同一批 AI 和微信窗口直接跑模型，不预填主题／实体；与现有 6 个案例逐条对照：找对原话、认对人、分清观点归属。</p></article>
+    <article><span class="small">NEXT · 2</span><h3>独立 Agent 读目录</h3><p>不给专用查询服务，只给记忆目录；核对不同 Agent 能否自己找对文件、回到同一版本的证据。</p></article>
+    <article><span class="small">NEXT · 3</span><h3>10 个真实问题对照</h3><p>比较只搜原文 vs 使用 Personal OS 上下文：证据命中、错归属、过期信息、承认未知；测试纠正一条后所有相关回答是否改变。</p></article>
+    <article><span class="small">AFTER</span><h3>再谈多端与规模</h3><p>有证据后再扩向量、图数据库和图谱 UI；先保证隐私、撤回、纠错和可迁移，不反向把工程堆料当产品。</p></article>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><span class="tag">成功标准</span><h3>溯源</h3><p>每条个人断言有 evidence ref；没有引用就明确说不知道。</p></div>
+    <div class="card"><span class="tag">成功标准</span><h3>归属与时效</h3><p>AI 解释 ≠ 本人观点；朋友建议 ≠ 我的决定；过去状态 ≠ 今天状态。</p></div>
+    <div class="card"><span class="tag">成功标准</span><h3>可纠正</h3><p>用户改一条归属或约束，相关条目、画像、演变和下一次回答一起更新。</p></div>
+  </div>
+  <p class="note">路演想要的下一步：找 3–5 位多模型重度使用者，用各自获准的一小批真实对话做 4 周试点；不是现在就卖“全能第二大脑”。</p>
+  <span class="page">07 / 09</span><span class="label">Roadmap</span>
+</section>
+
+<section class="slide" id="s8">
+  <div class="kicker">07 / JUDGE · 3W 与工程判断</div>
+  <h2>可以路演，但要按<br>“早期验证”讲。</h2>
+  <div class="judge">
+    <div>
+      <div class="score"><span>WHY</span><div class="bar"><i style="width:88%"></i></div><strong>4.4</strong></div>
+      <p class="note" style="margin:-2px 0 13px">问题真实，聚焦“个人上下文被模型平台割裂”，比泛泛的“AI 助手”清楚。</p>
+      <div class="score"><span>WHO</span><div class="bar"><i style="width:74%"></i></div><strong>3.7</strong></div>
+      <p class="note" style="margin:-2px 0 13px">首批用户够具体，但市场规模、付费意愿和获得渠道还没实测。</p>
+      <div class="score"><span>WHAT</span><div class="bar"><i style="width:84%"></i></div><strong>4.2</strong></div>
+      <p class="note" style="margin:-2px 0 13px">“Agent 共用的本地上下文层”定位成立，五个视图有清晰的职责边界。</p>
+      <div class="score"><span>EVIDENCE</span><div class="bar"><i style="width:48%"></i></div><strong>2.4</strong></div>
+      <p class="note" style="margin:-2px 0 0">已验证文件引用与两条回源路线；自动提炼、独立 Agent 问答和决策价值仍没有对照数据。</p>
+    </div>
+    <aside class="verdict"><span class="tag">MY VERDICT</span><h3>Pass for prototype.<br>Not yet for product claim.</h3><p><strong>值得讲：</strong>问题、定位、本地证据架构和 Agent 文件阅读方式。</p><p><strong>别讲成：</strong>“已经懂你”“已经能替你决策”“已经自动整理所有聊天”。</p><p><strong>最该补：</strong>同一批真实窗口的自动抽取对照，以及两个端读取同一版本的证据。</p></aside>
+  </div>
+  <span class="page">08 / 09</span><span class="label">Judge</span>
+</section>
+
+<section class="slide end" id="s9">
+  <div class="kicker">下一位用户 · 下一个模型</div>
+  <h2>让每个模型，<br>都能接着你的思路工作。</h2>
+  <p class="lead" style="max-width:780px">Personal OS 不制造一个替你定义自己的人。它保存你说过的话、你做过的选择、你现在仍然保留的约束；当新的问题出现，把这些有出处的上下文交给当前 Agent，剩下的判断仍然由你掌握。</p>
+  <div class="linkbox"><a href="./demo.html">打开虚构样例演示</a><a href="./architecture.html">查看系统架构图</a><a href="./design.md">阅读产品设计</a></div>
+  <p class="note" style="color:#c7dfcf;margin-top:25px">下一步不是再加一张图，而是让真实 Agent 用这套证据回答 10 个真实问题。</p>
+  <span class="page">09 / 09</span><span class="label">Close</span>
+</section>
+</body>
+</html>

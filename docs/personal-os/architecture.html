@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Personal OS · 系统架构</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172e26;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(100%,1080px);margin:auto;padding:28px clamp(16px,4vw,42px)}a{color:#205943;text-underline-offset:3px}a:focus-visible{outline:3px solid #245678;outline-offset:3px}h1{font-size:clamp(35px,6vw,61px);line-height:1.12;margin:12px 0}h2{margin:18px 0 9px}p{margin:.5em 0}nav{display:flex;flex-wrap:wrap;gap:6px 15px}.steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}.steps article,.tile{background:#fffef9;border:1px solid #c4d2c7;border-radius:9px;min-width:0;padding:12px}.steps strong,.tile strong{display:block}.steps code,.tile code{overflow-wrap:anywhere}.arrow{align-self:center;color:#205943;font-weight:700;text-align:center}.bridge{text-align:center;color:#205943;font-weight:700;padding:7px}.repo{padding:12px;border:1px solid #a8c2b2;border-radius:11px;background:#e4efe6}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.reader{padding:12px;border:1px solid #adc5d2;border-radius:9px;background:#e7f0f6}small{color:#4d6157;font-size:.85em}.note{font-size:14px}@media(max-width:740px){.steps{grid-template-columns:1fr}.steps .arrow{transform:rotate(90deg)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:370px){.tiles{grid-template-columns:1fr}}@media print{body{background:white}main{padding:0}nav{display:none}.repo,.reader,.steps{break-inside:avoid}}
+</style></head><body><main>
+<nav aria-label="相关材料"><a href="README.md">目录</a><a href="design.md">数据与产品设计</a><a href="personal-os-pitch.html">路演</a><a href="demo.html">样例演示</a></nav>
+<h1>Personal OS 系统架构</h1><p>上面是离线构建，下面是文件阅读。SQLite 不在 Agent 的依赖路径上。</p>
+<section aria-labelledby="build"><h2 id="build">01 · Python 离线构建</h2><div class="steps">
+<article><strong>采集与归一</strong><code>brain/adapters/</code><p>AI 与微信 → 带定位的原始消息</p></article><div class="arrow" aria-hidden="true">→</div>
+<article><strong>切窗与样本提炼</strong><code>build_windows_all.py</code><br><code>extract_ontology.py</code><p>消息 → 窗口 → 主线、断言、引文</p></article><div class="arrow" aria-hidden="true">→</div>
+<article><strong>本体与 Demo 装配</strong><code>build_final_ontology.py</code><br><code>build_min_demo.py</code><p>样本库 + 人工候选 → <code>demo.db</code></p></article><div class="arrow" aria-hidden="true">→</div>
+<article><strong>导出与回读校验</strong><code>export_memory_repo.py</code><p>只读 SQLite；落盘 JSON / JSONL，检查路径、行号与类型</p></article>
+</div></section>
+<div class="bridge" aria-hidden="true">↓</div>
+<section class="repo" aria-labelledby="repo"><h2 id="repo">02 · 交付目录 <code>memory_repo/</code></h2><div class="tiles">
+<div class="tile"><strong>L0 · <code>sources/</code></strong><small>原话、说话人、时间、来源定位</small></div>
+<div class="tile"><strong>L1 · <code>windows/</code></strong><small>处理批次、时间范围、有序消息引用</small></div>
+<div class="tile"><strong>L2–L3 · <code>records/</code></strong><small>主线、断言、引文、条目、状态、变化</small></div>
+<div class="tile"><strong>L4 · <code>indexes/</code></strong><small>实体索引 + Memory、Knowledge、Profile、Evolution、Relationships</small></div>
+</div></section>
+<div class="bridge" aria-hidden="true">↓</div>
+<section class="reader" aria-labelledby="read"><h2 id="read">03 · Agent 直接读文件</h2><p><code>START.txt</code> → 实体或五维索引 → 结构化记录 → 引文 → 原话所在文件与行号。</p></section>
+<p class="note"><strong>当前边界：</strong>切窗已跑在扩展微信样本上，批量语义提炼尚未完成。图中的本地 Demo 装配与文本导出属于验证原型，可读目录和私有样本不是本目录的发布内容。<a href="demo.html">公开演示用虚构数据</a>。</p>
+</main></body></html>

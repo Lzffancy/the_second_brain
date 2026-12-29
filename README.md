@@ -5,6 +5,10 @@
 
 存储是 **SQLite（检索真相源）+ Markdown（Obsidian 可直接打开）**，全部在本机，不上传。
 
+## Personal OS 文件版
+
+[产品介绍、系统架构、9 页路演和公开演示](docs/personal-os/README.md)。文件版让 Agent 从实体或五维索引沿引用读原话，不依赖下文的旧查询接口。Git 中的演示使用虚构数据，真实记忆目录不入库。
+
 ## 定位：两条采集路径并存
 
 - **CDP 自动采集（webchat 适配器）**：`brain/browser/collect.mjs` 用 Node 22 直连 Chrome DevTools 协议，按 `sites.json` 配方抓取 DeepSeek / Gemini / ChatGPT。浏览器固定用独立配置目录 `data/chrome-profile`，不碰日常 Chrome；每个站点首次用 `python run.py login <site>` 在弹出窗口登录一次，之后无头复用登录态。
